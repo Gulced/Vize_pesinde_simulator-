@@ -33,6 +33,12 @@ class CalendarTab extends StatelessWidget {
           color: gold,
           text: l.appointmentShort,
         ),
+      (
+        day: v.game.nextLeaveDay,
+        icon: Icons.beach_access_outlined,
+        color: good,
+        text: l.leaveRenews,
+      ),
       if (s.trip != null)
         (
           day: s.trip!.departDay,

@@ -1,5 +1,7 @@
 # Changelog
 ## Unreleased
+Three-year career: yearly city targets, annual leave instead of monthly accrual, end-of-career card, visited marks on routes. The manager's extra day is once a year.
+
 People tab with four characters and dialogue; fictional two-week news that changes prices and waits. Fixed a soft lock where a lowered file strength could return "more documents" forever.
 
 Trip planning after approval (dates, length, flight, accommodation) and three lived moments; the interview now asks about real trips; save v8.

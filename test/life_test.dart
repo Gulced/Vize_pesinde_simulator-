@@ -70,7 +70,7 @@ void main() {
     _days(g, 59);
     expect(g.state.monthlyIncome, 1080);
     expect(g.state.family, lessThan(60));
-    expect(g.state.leave, 10);
+    expect(g.state.leave, 8);
   });
 
   test('time with people raises the tie and uses the day', () {

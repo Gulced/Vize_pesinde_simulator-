@@ -47,10 +47,7 @@ void main() {
       await tester.pumpAndSettle();
       final saved = SaveCodec.decode(store.values['visa_quest.slot.1']!);
       expect(saved.friend, 67);
-      expect(
-        find.text('10 gün sonra yeniden konuşabilirsin.'),
-        findsOneWidget,
-      );
+      expect(find.text('10 gün sonra yeniden konuşabilirsin.'), findsOneWidget);
       await show('Sakin bir dönem');
       expect(tester.takeException(), isNull);
     });

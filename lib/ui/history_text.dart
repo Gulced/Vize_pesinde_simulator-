@@ -29,6 +29,7 @@ String historyText(
   'raise' => '${l.raiseEvent}: +${e.amount}',
   'warning' => l.warningEvent,
   'approved' => '${l.approved} (${l.fileScore(e.amount)})',
+  'newYear' => l.newYearEvent(e.amount),
   'moreDocuments' => '${l.moreDocuments} (${l.fileScore(e.amount)})',
   'rejected' => '${l.rejected} (${l.fileScore(e.amount)})',
   _ => switch (e.key.split(':')) {

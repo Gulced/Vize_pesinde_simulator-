@@ -433,5 +433,52 @@
   },
   "inEffect": "şu an geçerli",
   "newsNote": "Haberler kurgusaldır ve yalnızca oyunu etkiler.",
-  "talkEvent": "Sohbet"
+  "talkEvent": "Sohbet",
+  "adviceNoLeave": "İznin bitti. Yıllık izin {day}. günde yenilenecek; o güne kadar randevu alamazsın.",
+  "@adviceNoLeave": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "newYearEvent": "Yeni yıl: {days} gün yıllık izin",
+  "@newYearEvent": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "leaveRenews": "Yıllık izin yenilenir",
+  "career": "Kariyer · {year}. yıl",
+  "@career": {
+    "placeholders": {
+      "year": {
+        "type": "int"
+      }
+    }
+  },
+  "cityGoal": "Yıl sonu hedefi: {done}/{target} şehir",
+  "@cityGoal": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "careerNote": "Üç yılda beş şehri gör. Yolculuk yıllık izin harcar; hangi rotaya ne zaman gideceğini planla.",
+  "careerWon": "Kariyer tamamlandı: beş şehri de gördün.",
+  "careerEnded": "Üç yıl doldu: {done}/5 şehir. İstersen oynamaya devam edebilir ya da yeni kariyer açabilirsin.",
+  "@careerEnded": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      }
+    }
+  },
+  "visited": "Gidildi"
 }

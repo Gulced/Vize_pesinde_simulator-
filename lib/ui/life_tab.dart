@@ -66,6 +66,15 @@ class LifeTab extends StatelessWidget {
         meter(l.relationship, s.relationship, hint: l.relationshipHint),
         meter(l.familyTie, s.family, color: gold, hint: l.familyHint),
         meter(l.friendTie, s.friend, color: gold, hint: l.friendHint),
+        sectionTitle(l.career(v.game.year)),
+        Text(l.cityGoal(v.game.cities.length, v.game.cityTarget)),
+        const SizedBox(height: 6),
+        LinearProgressIndicator(
+          value: (v.game.cities.length / v.game.cityTarget).clamp(0, 1),
+          color: teal,
+        ),
+        const SizedBox(height: 6),
+        Text(l.careerNote, style: const TextStyle(color: muted, fontSize: 12)),
         sectionTitle(l.milestones),
         for (final (text, done) in milestones)
           ListTile(

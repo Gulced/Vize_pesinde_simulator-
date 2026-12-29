@@ -192,7 +192,14 @@ final _manager = <Line>[
         'relationship': 2,
       }),
     ],
-    when: (g) => g.state.leave < 4,
+    // Once a year, so it cannot replace the annual leave.
+    when: (g) =>
+        g.state.leave < 4 &&
+        !g.state.history.any(
+          (e) =>
+              e.key == 'talk:manager:leave:trade' &&
+              (e.day - 1) ~/ yearDays == (g.state.day - 1) ~/ yearDays,
+        ),
   ),
   const Line(
     'hello',

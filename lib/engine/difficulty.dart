@@ -1,6 +1,7 @@
 /// Fictional game pressure only; no level predicts a real visa outcome.
 enum Difficulty {
   relaxed(
+    annualLeave: 12,
     questions: 2,
     startPercent: 100,
     approvedAt: 75,
@@ -14,6 +15,7 @@ enum Difficulty {
     eventGap: 4,
   ),
   balanced(
+    annualLeave: 10,
     questions: 3,
     startPercent: 65,
     approvedAt: 90,
@@ -27,6 +29,7 @@ enum Difficulty {
     eventGap: 3,
   ),
   realistic(
+    annualLeave: 8,
     questions: 4,
     startPercent: 45,
     approvedAt: 95,
@@ -41,6 +44,7 @@ enum Difficulty {
   );
 
   const Difficulty({
+    required this.annualLeave,
     required this.questions,
     required this.startPercent,
     required this.approvedAt,
@@ -63,6 +67,9 @@ enum Difficulty {
 
   /// Share of the character's savings a career starts with.
   final int startPercent;
+
+  /// Leave days granted at the start of each new year.
+  final int annualLeave;
 
   /// Length of the interview.
   final int questions;

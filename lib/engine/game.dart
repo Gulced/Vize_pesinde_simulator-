@@ -19,7 +19,18 @@ enum ActionId {
 }
 
 /// The single most useful thing to do now; the UI turns it into a hint.
-enum Advice { travel, event, attend, plan, rest, earn, prepare, book, wait }
+enum Advice {
+  noLeave,
+  travel,
+  event,
+  attend,
+  plan,
+  rest,
+  earn,
+  prepare,
+  book,
+  wait,
+}
 
 class HistoryEntry {
   const HistoryEntry(this.day, this.key, this.amount);
@@ -87,6 +98,11 @@ class GameState {
   final List<PendingEffect> pending = [];
   final Set<String> appliedDecisions = {};
 }
+
+const yearDays = 360;
+const careerDays = 3 * yearDays;
+const carriedLeave = 3;
+const chapterCities = [1, 3, 5];
 
 class GameEngine {
   GameEngine([
@@ -278,11 +294,15 @@ class GameEngine {
   void _passDay() {
     state.day++;
     state.actedToday = false;
+    if (state.day % yearDays == 1) {
+      final carried = state.leave < carriedLeave ? state.leave : carriedLeave;
+      state.leave = rules.annualLeave + carried;
+      state.history.add(HistoryEntry(state.day, 'newYear', rules.annualLeave));
+    }
     if (state.day % 30 == 0) {
       final net = state.monthlyIncome - expenses;
       state.balance += net;
       state.history.add(HistoryEntry(state.day, 'income', net));
-      if (state.leave < 20) state.leave++;
       if (state.family >= 75) {
         state.balance += 60;
         state.history.add(HistoryEntry(state.day, 'support', 60));
@@ -490,6 +510,7 @@ class GameEngine {
           : Advice.earn;
     }
     if (appointment != null) return Advice.wait;
+    if (state.leave == 0) return Advice.noLeave;
     return state.balance >= fee ? Advice.book : Advice.earn;
   }
 
@@ -509,6 +530,27 @@ class GameEngine {
   }
 
   int get trips => state.history.where((e) => e.key.startsWith('trip:')).length;
+
+  int get year {
+    final passed = (state.day - 1) ~/ yearDays;
+    return passed < 2 ? passed + 1 : 3;
+  }
+
+  int get nextLeaveDay => ((state.day - 1) ~/ yearDays + 1) * yearDays + 1;
+
+  /// Different cities the player should have seen by the end of this year.
+  int get cityTarget => chapterCities[year - 1];
+
+  /// Cities actually visited before the three years ran out.
+  Set<String> get cities => {
+    for (final e in state.history)
+      if (e.key.startsWith('trip:') && e.day <= careerDays) e.key.substring(5),
+  };
+
+  bool get careerWon =>
+      state.day > yearDays && cities.length >= chapterCities.last;
+
+  bool get careerOver => careerWon || state.day > careerDays;
 
   /// True from departure day until the last moment is lived.
   bool get travelling =>

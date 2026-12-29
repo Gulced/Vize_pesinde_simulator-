@@ -12,6 +12,7 @@ class OverviewContent {
   static String advice(ViewContext v) {
     final next = v.game.nextPaper;
     return switch (v.game.advice) {
+      Advice.noLeave => v.l.adviceNoLeave(v.game.nextLeaveDay),
       Advice.travel => v.l.adviceTravel,
       Advice.event => v.l.adviceEvent,
       Advice.attend => v.l.adviceAttend,

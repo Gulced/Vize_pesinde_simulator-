@@ -434,6 +434,9 @@ class _DashboardState extends State<Dashboard> {
                     title: Text(
                       '${route.name(Localizations.localeOf(context).languageCode == 'tr')} · ${route.city(Localizations.localeOf(context).languageCode == 'tr')}',
                     ),
+                    trailing: game.cities.contains(route.id)
+                        ? Text(l.visited)
+                        : null,
                     subtitle: Text(
                       '${l.fee}: ${route.fee} · ${l.wait}: ${route.waitDays} ${l.days}',
                     ),
@@ -700,6 +703,20 @@ class _DashboardState extends State<Dashboard> {
             FilledButton(
               onPressed: v.locked ? null : startInterview,
               child: Text(v.l.submit),
+            ),
+            const SizedBox(height: 12),
+          ],
+          if (game.careerOver) ...[
+            Card(
+              color: panel,
+              child: ListTile(
+                leading: const Icon(Icons.emoji_events_outlined, color: gold),
+                title: Text(
+                  game.careerWon
+                      ? v.l.careerWon
+                      : v.l.careerEnded(game.cities.length),
+                ),
+              ),
             ),
             const SizedBox(height: 12),
           ],

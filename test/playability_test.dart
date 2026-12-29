@@ -7,6 +7,8 @@ import 'package:visa_quest/engine/events.dart';
 import 'package:visa_quest/engine/game.dart';
 import 'package:visa_quest/engine/routes.dart';
 
+import 'package:visa_quest/engine/trip.dart';
+
 import 'support.dart';
 
 String _read(String name) => File('assets/data/$name.json').readAsStringSync();
@@ -16,6 +18,8 @@ void _followAdvice(GameEngine g) {
   final s = g.state;
   final id = 'd${s.day}';
   switch (g.advice) {
+    case Advice.noLeave:
+      g.advanceToNext();
     case Advice.travel:
       g.take(g.moment!.choices.last.id);
     case Advice.event:
@@ -39,6 +43,33 @@ void _followAdvice(GameEngine g) {
     case Advice.wait:
       g.advanceToNext();
   }
+}
+
+/// Follows the hint, takes a short cheap trip after each approval and then
+/// applies somewhere new.
+void _pursueCareer(GameEngine g, RouteCatalog routes) {
+  if (g.advice != Advice.plan) return _followAdvice(g);
+  const plan = TripPlan(
+    departure: Departure.later,
+    length: 3,
+    flight: Flight.connecting,
+    stay: Stay.hostel,
+  );
+  if (g.canPlanTrip && !g.cities.contains(g.state.routeId)) {
+    if (g.bookTrip(plan)) return;
+    g.decide(ActionId.overtime, 'trip${g.state.day}');
+    g.advance();
+    return;
+  }
+  if (g.state.trip != null) {
+    g.advanceToNext();
+    return;
+  }
+  final next = routes.routes.firstWhere(
+    (r) => !g.cities.contains(r.id),
+    orElse: () => routes.routes.first,
+  );
+  g.beginJourney(next);
 }
 
 void main() {
@@ -89,5 +120,34 @@ void main() {
     print('average days to three approvals: $average');
     expect(average[1], greaterThan(average[0] * 1.1));
     expect(average[2], greaterThan(average[1] * 1.05));
+  });
+
+  test('a whole career takes one to three years on every level', () {
+    for (final difficulty in Difficulty.values) {
+      final days = <int>[];
+      var lost = 0;
+      for (final person in people.characters) {
+        for (var seed = 1; seed <= 20; seed++) {
+          final state = GameState()
+            ..difficulty = difficulty
+            ..seed = seed * 7919
+            ..balance = difficulty.startingBalance(person.balance)
+            ..monthlyIncome = person.income
+            ..monthlyExpenses = person.expenses;
+          final g = GameEngine(state, routes.find('italy'), events);
+          var steps = 0;
+          while (!g.careerOver && steps++ < 5000) {
+            _pursueCareer(g, routes);
+          }
+          expect(g.careerOver, isTrue, reason: 'stuck on day ${state.day}');
+          g.careerWon ? days.add(state.day) : lost++;
+        }
+      }
+      final average = days.fold(0, (a, b) => a + b) / days.length;
+      // ignore: avoid_print
+      print('${difficulty.name}: won ${days.length}, lost $lost, day $average');
+      expect(average, greaterThan(yearDays));
+      expect(days.length, greaterThanOrEqualTo(difficulty.index < 2 ? 90 : 60));
+    }
   });
 }

@@ -62,7 +62,8 @@ import 'app_localizations_tr.dart';
 /// be consistent with the languages listed in the AppLocalizations.supportedLocales
 /// property.
 abstract class AppLocalizations {
-  AppLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -70,7 +71,8 @@ abstract class AppLocalizations {
     return Localizations.of<AppLocalizations>(context, AppLocalizations);
   }
 
-  static const LocalizationsDelegate<AppLocalizations> delegate = _AppLocalizationsDelegate();
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -82,17 +84,18 @@ abstract class AppLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
-    delegate,
-    GlobalMaterialLocalizations.delegate,
-    GlobalCupertinoLocalizations.delegate,
-    GlobalWidgetsLocalizations.delegate,
-  ];
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
     Locale('en'),
-    Locale('tr')
+    Locale('tr'),
   ];
 
   /// No description provided for @title.
@@ -1378,9 +1381,64 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Talk'**
   String get talkEvent;
+
+  /// No description provided for @adviceNoLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'You are out of leave. It renews on day {day}; until then you cannot book.'**
+  String adviceNoLeave(int day);
+
+  /// No description provided for @newYearEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'New year: {days} days of annual leave'**
+  String newYearEvent(int days);
+
+  /// No description provided for @leaveRenews.
+  ///
+  /// In en, this message translates to:
+  /// **'Annual leave renews'**
+  String get leaveRenews;
+
+  /// No description provided for @career.
+  ///
+  /// In en, this message translates to:
+  /// **'Career · year {year}'**
+  String career(int year);
+
+  /// No description provided for @cityGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal by year end: {done}/{target} cities'**
+  String cityGoal(int done, int target);
+
+  /// No description provided for @careerNote.
+  ///
+  /// In en, this message translates to:
+  /// **'See all five cities within three years. Trips use annual leave, so plan where and when to go.'**
+  String get careerNote;
+
+  /// No description provided for @careerWon.
+  ///
+  /// In en, this message translates to:
+  /// **'Career complete: you saw all five cities.'**
+  String get careerWon;
+
+  /// No description provided for @careerEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'Three years are up: {done}/5 cities. Keep playing or start a new career.'**
+  String careerEnded(int done);
+
+  /// No description provided for @visited.
+  ///
+  /// In en, this message translates to:
+  /// **'Visited'**
+  String get visited;
 }
 
-class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
   const _AppLocalizationsDelegate();
 
   @override
@@ -1389,25 +1447,26 @@ class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> 
   }
 
   @override
-  bool isSupported(Locale locale) => <String>['en', 'tr'].contains(locale.languageCode);
+  bool isSupported(Locale locale) =>
+      <String>['en', 'tr'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
 }
 
 AppLocalizations lookupAppLocalizations(Locale locale) {
-
-
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
-    case 'en': return AppLocalizationsEn();
-    case 'tr': return AppLocalizationsTr();
+    case 'en':
+      return AppLocalizationsEn();
+    case 'tr':
+      return AppLocalizationsTr();
   }
 
   throw FlutterError(
     'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
     'an issue with the localizations generation tool. Please file an issue '
     'on GitHub with a reproducible sample app and the gen-l10n configuration '
-    'that was used.'
+    'that was used.',
   );
 }

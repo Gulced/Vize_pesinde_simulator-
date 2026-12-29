@@ -55,3 +55,10 @@ It can lengthen or shorten new appointment waits (+7 / -5 days), raise the fee
 
 A "more documents" result clears any negative file note, so the next attempt is
 judged on the papers again.
+
+## Career
+A year is 360 days. Leave no longer accrues monthly: each new year grants 12, 10
+or 8 days (relaxed, balanced, realistic) plus at most 3 carried over. Targets for
+different cities visited are 1, 3 and 5 by the end of years one to three. The
+career is complete once all five are seen and at least a year has passed; after
+day 1080 it has ended either way, and play may continue.
