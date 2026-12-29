@@ -1,5 +1,7 @@
 # Changelog
 ## Unreleased
+Data-driven world events: 32 bilingual events with conditions, cooldowns, delayed consequences that name their cause, seeded replayable timeline, event card UI, save v4 (migrates v1–v3).
+
 Five character presets and monthly finances, sequential journeys, original generated desk scene and vector flags; five selectable fictional data-driven routes and v1-to-v2 save migration; three slots, autosave, previous-snapshot recovery, save failure retry, confirmed reset, browser persistence adapter and iOS storage channel (unverified).
 
 ## 0.1.0 prototype — 2026-12-29

@@ -90,5 +90,21 @@
   "incomeLabel": "Aylık gelir",
   "expensesLabel": "Aylık gider",
   "characterLabel": "Karakter",
-  "characterOrigin": "Yaşadığı ülke"
+  "characterOrigin": "Yaşadığı ülke",
+  "eventTag": "YENİ GELİŞME",
+  "eventWaiting": "Zaman, bir seçim yapana kadar durur.",
+  "followUpHint": "İlerleyen günlerde bir yansıması olacak.",
+  "appointmentShift": "Randevu (gün)",
+  "noImmediateEffect": "Anlık etkisi yok",
+  "because": "{day}. günde “{choice}” seçimini yapmıştın.",
+  "@because": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      },
+      "choice": {
+        "type": "String"
+      }
+    }
+  }
 }

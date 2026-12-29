@@ -5,7 +5,9 @@ import 'game.dart';
 /// Versioned simulation state encoding; storage is managed by SaveRepository.
 class SaveCodec {
   static String encode(GameState s) => jsonEncode({
-    'version': 3,
+    'version': 4,
+    'seed': s.seed,
+    'activeEvent': s.activeEvent,
     'characterId': s.characterId,
     'characterName': s.characterName,
     'monthlyIncome': s.monthlyIncome,
@@ -27,16 +29,20 @@ class SaveCodec {
         {'day': e.day, 'key': e.key, 'amount': e.amount},
     ],
     'pending': [
-      for (final e in s.pending) {'day': e.day, 'sourceDay': e.sourceDay},
+      for (final e in s.pending)
+        {
+          'day': e.day,
+          'sourceDay': e.sourceDay,
+          if (e.eventId != null) 'eventId': e.eventId,
+          if (e.choiceId != null) 'choiceId': e.choiceId,
+        },
     ],
   });
 
   static GameState decode(String json) {
     final data = jsonDecode(json);
     if (data is! Map<String, dynamic> ||
-        (data['version'] != 1 &&
-            data['version'] != 2 &&
-            data['version'] != 3)) {
+        !const [1, 2, 3, 4].contains(data['version'])) {
       throw const FormatException('Unsupported save version');
     }
     int number(String key, {int? min, int? max}) {
@@ -72,7 +78,15 @@ class SaveCodec {
       }
       s.routeId = routeId;
     }
-    if (data['version'] == 3) {
+    if (data['version'] >= 4) {
+      s.seed = number('seed', min: 1, max: 2147483646);
+      final active = data['activeEvent'];
+      if (active != null && (active is! String || active.isEmpty)) {
+        throw const FormatException('Invalid active event');
+      }
+      s.activeEvent = active as String?;
+    }
+    if (data['version'] >= 3) {
       final characterId = data['characterId'];
       final characterName = data['characterName'];
       if (characterId is! String ||
@@ -120,10 +134,20 @@ class SaveCodec {
           item['sourceDay'] is! int ||
           item['day'] <= s.day ||
           item['sourceDay'] < 1 ||
-          item['sourceDay'] > s.day) {
+          item['sourceDay'] > s.day ||
+          item['eventId'] is! String? ||
+          item['choiceId'] is! String? ||
+          (item['eventId'] == null) != (item['choiceId'] == null)) {
         throw const FormatException('Invalid pending effect');
       }
-      s.pending.add(PendingEffect(item['day'], item['sourceDay']));
+      s.pending.add(
+        PendingEffect(
+          item['day'],
+          item['sourceDay'],
+          item['eventId'],
+          item['choiceId'],
+        ),
+      );
     }
     return s;
   }

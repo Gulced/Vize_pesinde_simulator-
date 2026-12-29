@@ -1,8 +1,10 @@
-# Test report — 2026-12-29
-`dart format lib test`: completed. `flutter analyze`: no issues. `flutter test`: 21 passed after allowing local test socket. Coverage: duplicate decision, seven-day causal effect, appointment stop and approval path, one action/day, TR/EN switching at 320x568 and 1024x768. Tests cover in-memory repository reconstruction, backup recovery, corrupted saves and UI retry, but do not prove native iOS persistence, physical device layout, all story paths or long-term balance. `flutter build web --release --no-pub`: successful, with a missing Cupertino icon font warning despite no intentional Cupertino icon usage. Browser manual check: taking a rest changed energy/stress and those values survived a page reload. Other browser flows remain untested. iOS simulator and release build not tested because full Xcode is absent.
+# Test report — 2026-12-29 (event engine)
+`dart format lib test`: completed. `flutter analyze`: no issues. `flutter test`: 34 passed. `flutter build web`: successful (existing Cupertino icon font warning).
 
-Versioned JSON serialization and validation are implemented and tested in `lib/engine/save_codec.dart`, including pending effects and decision IDs. This codec is not connected to persistent storage or UI; it does not save progress yet.
+New coverage: event pauses time and resolves once; delayed consequence on the exact day with its source; unaffordable choice refused; cooldown and maximum; identical replay with and without save/reload; catalog validation; 100 seeds x 3 strategies over 360 days (stats stay in range, never stuck, all 32 events fire); pacing (>=3 days apart, 40–70 per 360 days); v3 migration; event card at 320x568 and 1024x768 in TR/EN; cause shown in history; new event scrolls into view.
 
-Additional tests: five route records, route cost/wait effects, v1 migration, and UI destination selection/persistence. A v1 browser save was seen loading after the web rebuild.
+Browser check on the web build: week advance stops at an event, card shows effects, choice applies and autosaves, state survives reload, a delayed refund appeared with its source day. The save's day was edited in localStorage to reach the due date faster.
 
-Latest checks: `dart format lib test`, `flutter analyze --no-pub` clean, `flutter test --no-pub` 21 passed; `flutter build web --release --no-pub` succeeded with existing Cupertino font warning. Browser overview visually checked with scene and flags. iOS has not been built or tested.
+Found and fixed while playing: events clustered on consecutive days; a new event card could open partly off screen.
+
+Not tested: iOS (no full Xcode or simulator), native storage, app lifecycle.

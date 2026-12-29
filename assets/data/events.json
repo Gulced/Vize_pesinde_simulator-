@@ -1,0 +1,1600 @@
+[
+ {
+  "id": "extra_project",
+  "category": "work",
+  "weight": 10,
+  "cooldown": 60,
+  "max": 3,
+  "when": {
+   "minDay": 5
+  },
+  "title": {
+   "tr": "Ek proje teklifi",
+   "en": "An extra project"
+  },
+  "text": {
+   "tr": "Yöneticin teslim tarihi yakın bir işi senin alıp alamayacağını soruyor.",
+   "en": "Your manager asks whether you can take on work with a close deadline."
+  },
+  "choices": [
+   {
+    "id": "accept",
+    "label": {
+     "tr": "Projeyi al",
+     "en": "Take it on"
+    },
+    "effects": {
+     "energy": -20,
+     "stress": 10
+    },
+    "later": {
+     "days": 14,
+     "effects": {
+      "balance": 260,
+      "relationship": 10
+     },
+     "text": {
+      "tr": "Proje başarıyla teslim edildi; prim ve güven kazandın.",
+      "en": "The project shipped well; you earned a bonus and trust."
+     }
+    }
+   },
+   {
+    "id": "decline",
+    "label": {
+     "tr": "Nazikçe reddet",
+     "en": "Decline politely"
+    },
+    "effects": {
+     "relationship": -4
+    }
+   }
+  ]
+ },
+ {
+  "id": "colleague_sick",
+  "category": "work",
+  "weight": 10,
+  "cooldown": 60,
+  "max": 3,
+  "when": {},
+  "title": {
+   "tr": "İş arkadaşın hasta",
+   "en": "A colleague is ill"
+  },
+  "text": {
+   "tr": "Ekip arkadaşın rapor aldı, vardiyası açıkta.",
+   "en": "A teammate is off sick and their shift is uncovered."
+  },
+  "choices": [
+   {
+    "id": "cover",
+    "label": {
+     "tr": "Yerine bak",
+     "en": "Cover the shift"
+    },
+    "effects": {
+     "energy": -18,
+     "relationship": 6
+    },
+    "later": {
+     "days": 21,
+     "effects": {
+      "leave": 1
+     },
+     "text": {
+      "tr": "Arkadaşın iyiliğini unutmadı ve sana bir izin günü devretti.",
+      "en": "Your colleague remembered and passed you a leave day."
+     }
+    }
+   },
+   {
+    "id": "pass",
+    "label": {
+     "tr": "Kendi işine odaklan",
+     "en": "Stick to your own work"
+    },
+    "effects": {
+     "relationship": -3
+    }
+   }
+  ]
+ },
+ {
+  "id": "training",
+  "category": "work",
+  "weight": 10,
+  "cooldown": 90,
+  "max": 3,
+  "when": {
+   "minDay": 10
+  },
+  "title": {
+   "tr": "Kurum içi eğitim",
+   "en": "In-house training"
+  },
+  "text": {
+   "tr": "Hafta sonu yapılacak bir eğitim için kontenjan açıldı.",
+   "en": "A weekend training course has a free seat."
+  },
+  "choices": [
+   {
+    "id": "join",
+    "label": {
+     "tr": "Katıl",
+     "en": "Attend"
+    },
+    "effects": {
+     "energy": -15
+    },
+    "later": {
+     "days": 30,
+     "effects": {
+      "relationship": 9,
+      "stress": -5
+     },
+     "text": {
+      "tr": "Eğitimde öğrendiklerin fark edildi.",
+      "en": "What you learned got noticed."
+     }
+    }
+   },
+   {
+    "id": "skip",
+    "label": {
+     "tr": "Hafta sonunu dinlen",
+     "en": "Keep your weekend"
+    },
+    "effects": {
+     "energy": 10,
+     "stress": -4
+    }
+   }
+  ]
+ },
+ {
+  "id": "performance_review",
+  "category": "work",
+  "weight": 10,
+  "cooldown": 120,
+  "max": 3,
+  "when": {
+   "minDay": 40,
+   "minRelationship": 55
+  },
+  "title": {
+   "tr": "Performans görüşmesi",
+   "en": "Performance review"
+  },
+  "text": {
+   "tr": "Yöneticinle yılın gidişatını konuşacaksın.",
+   "en": "You sit down with your manager to discuss how things are going."
+  },
+  "choices": [
+   {
+    "id": "raise",
+    "label": {
+     "tr": "Zam iste",
+     "en": "Ask for a raise"
+    },
+    "effects": {
+     "stress": 8
+    },
+    "later": {
+     "days": 20,
+     "effects": {
+      "balance": 300
+     },
+     "text": {
+      "tr": "Zam talebin değerlendirildi: bir defalık iyileştirme ödemesi yattı.",
+      "en": "Your request was considered: a one-off adjustment arrived."
+     }
+    }
+   },
+   {
+    "id": "leave",
+    "label": {
+     "tr": "Ek izin iste",
+     "en": "Ask for extra leave"
+    },
+    "effects": {
+     "leave": 2,
+     "relationship": -5
+    }
+   },
+   {
+    "id": "listen",
+    "label": {
+     "tr": "Sadece geri bildirim al",
+     "en": "Just take feedback"
+    },
+    "effects": {
+     "relationship": 4
+    }
+   }
+  ]
+ },
+ {
+  "id": "tense_meeting",
+  "category": "work",
+  "weight": 16,
+  "cooldown": 30,
+  "max": 3,
+  "when": {
+   "maxRelationship": 62
+  },
+  "title": {
+   "tr": "Gergin toplantı",
+   "en": "A tense meeting"
+  },
+  "text": {
+   "tr": "Yöneticin son zamanlardaki yokluğundan rahatsız.",
+   "en": "Your manager is unhappy about your recent absences."
+  },
+  "choices": [
+   {
+    "id": "explain",
+    "label": {
+     "tr": "Planını açıkça anlat",
+     "en": "Explain your plans openly"
+    },
+    "effects": {
+     "stress": 6,
+     "relationship": 8
+    }
+   },
+   {
+    "id": "defend",
+    "label": {
+     "tr": "Kendini savun",
+     "en": "Push back"
+    },
+    "effects": {
+     "stress": 4,
+     "relationship": -6
+    }
+   },
+   {
+    "id": "extra",
+    "label": {
+     "tr": "Telafi için geç kal",
+     "en": "Stay late to make up"
+    },
+    "effects": {
+     "energy": -20,
+     "relationship": 10
+    }
+   }
+  ]
+ },
+ {
+  "id": "freelance_gig",
+  "category": "work",
+  "weight": 10,
+  "cooldown": 45,
+  "max": 5,
+  "when": {
+   "maxBalance": 4000
+  },
+  "title": {
+   "tr": "Serbest iş fırsatı",
+   "en": "A freelance gig"
+  },
+  "text": {
+   "tr": "Eski bir tanıdık küçük bir iş için yazdı.",
+   "en": "An old contact messages you about a small job."
+  },
+  "choices": [
+   {
+    "id": "take",
+    "label": {
+     "tr": "Akşamları yap",
+     "en": "Do it in the evenings"
+    },
+    "effects": {
+     "energy": -22,
+     "stress": 7
+    },
+    "later": {
+     "days": 10,
+     "effects": {
+      "balance": 340
+     },
+     "text": {
+      "tr": "Serbest işin ödemesi yattı.",
+      "en": "The freelance payment arrived."
+     }
+    }
+   },
+   {
+    "id": "refer",
+    "label": {
+     "tr": "Bir arkadaşına yönlendir",
+     "en": "Refer a friend"
+    },
+    "effects": {
+     "stress": -3
+    }
+   }
+  ]
+ },
+ {
+  "id": "team_dinner",
+  "category": "work",
+  "weight": 10,
+  "cooldown": 60,
+  "max": 3,
+  "when": {},
+  "title": {
+   "tr": "Ekip yemeği",
+   "en": "Team dinner"
+  },
+  "text": {
+   "tr": "Ekip akşam yemeğine çıkıyor.",
+   "en": "The team is going out for dinner."
+  },
+  "choices": [
+   {
+    "id": "go",
+    "label": {
+     "tr": "Katıl",
+     "en": "Go along"
+    },
+    "effects": {
+     "balance": -60,
+     "relationship": 7,
+     "stress": -6
+    }
+   },
+   {
+    "id": "home",
+    "label": {
+     "tr": "Eve git",
+     "en": "Head home"
+    },
+    "effects": {
+     "energy": 8
+    }
+   }
+  ]
+ },
+ {
+  "id": "document_rule",
+  "category": "bureaucracy",
+  "weight": 12,
+  "cooldown": 60,
+  "max": 3,
+  "when": {
+   "minDocuments": 25
+  },
+  "title": {
+   "tr": "Belge listesi güncellendi",
+   "en": "The checklist changed"
+  },
+  "text": {
+   "tr": "Oyun dünyasındaki başvuru merkezi ek bir açıklama yazısı istemeye başladı.",
+   "en": "The fictional application centre now asks for an extra cover letter."
+  },
+  "choices": [
+   {
+    "id": "now",
+    "label": {
+     "tr": "Hemen hazırla",
+     "en": "Prepare it now"
+    },
+    "effects": {
+     "balance": -80,
+     "energy": -8,
+     "documents": 5
+    }
+   },
+   {
+    "id": "later",
+    "label": {
+     "tr": "Sonra bakarım",
+     "en": "Deal with it later"
+    },
+    "effects": {},
+    "later": {
+     "days": 9,
+     "effects": {
+      "documents": -20,
+      "stress": 8
+     },
+     "text": {
+      "tr": "Ertelediğin yazı dosyanda eksik kaldı.",
+      "en": "The letter you postponed left a gap in your file."
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "photo_rejected",
+  "category": "bureaucracy",
+  "weight": 10,
+  "cooldown": 60,
+  "max": 3,
+  "when": {
+   "minDocuments": 25,
+   "maxDocuments": 90
+  },
+  "title": {
+   "tr": "Fotoğraf uygun değil",
+   "en": "Photo not suitable"
+  },
+  "text": {
+   "tr": "Kontrol listesine göre fotoğrafının ışığı yetersiz.",
+   "en": "Your checklist flags the lighting in your photo."
+  },
+  "choices": [
+   {
+    "id": "studio",
+    "label": {
+     "tr": "Stüdyoda yenile",
+     "en": "Redo it at a studio"
+    },
+    "effects": {
+     "balance": -70
+    }
+   },
+   {
+    "id": "diy",
+    "label": {
+     "tr": "Evde kendin çek",
+     "en": "Retake it at home"
+    },
+    "effects": {
+     "energy": -10,
+     "stress": 5
+    }
+   },
+   {
+    "id": "keep",
+    "label": {
+     "tr": "Aynı fotoğrafla devam et",
+     "en": "Keep the same photo"
+    },
+    "effects": {
+     "documents": -15
+    }
+   }
+  ]
+ },
+ {
+  "id": "translator",
+  "category": "bureaucracy",
+  "weight": 10,
+  "cooldown": 60,
+  "max": 3,
+  "when": {
+   "minDocuments": 25,
+   "maxDocuments": 80
+  },
+  "title": {
+   "tr": "Tercüman yoğun",
+   "en": "The translator is busy"
+  },
+  "text": {
+   "tr": "Gelir belgenin çevirisi gecikebilir.",
+   "en": "The translation of your income letter may be late."
+  },
+  "choices": [
+   {
+    "id": "rush",
+    "label": {
+     "tr": "Acil ücretini öde",
+     "en": "Pay the rush fee"
+    },
+    "effects": {
+     "balance": -120,
+     "documents": 10,
+     "stress": -4
+    }
+   },
+   {
+    "id": "wait",
+    "label": {
+     "tr": "Sırayı bekle",
+     "en": "Wait your turn"
+    },
+    "effects": {
+     "stress": 5
+    },
+    "later": {
+     "days": 7,
+     "effects": {
+      "documents": 10
+     },
+     "text": {
+      "tr": "Çeviri sırayla tamamlandı.",
+      "en": "The translation was completed in turn."
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "missing_signature",
+  "category": "bureaucracy",
+  "weight": 18,
+  "cooldown": 60,
+  "max": 3,
+  "when": {
+   "minDocuments": 25,
+   "minStress": 28
+  },
+  "title": {
+   "tr": "Eksik imza",
+   "en": "A missing signature"
+  },
+  "text": {
+   "tr": "Formda bir imza alanını atlamış olabilirsin. Yorgunluk dikkatini dağıtıyor.",
+   "en": "You may have skipped a signature box. Tiredness is getting to your attention."
+  },
+  "choices": [
+   {
+    "id": "check",
+    "label": {
+     "tr": "Baştan kontrol et",
+     "en": "Check from the start"
+    },
+    "effects": {
+     "energy": -12,
+     "documents": 5
+    }
+   },
+   {
+    "id": "trust",
+    "label": {
+     "tr": "Sorun olmaz de",
+     "en": "Assume it is fine"
+    },
+    "effects": {},
+    "later": {
+     "days": 6,
+     "effects": {
+      "documents": -20,
+      "stress": 10
+     },
+     "text": {
+      "tr": "Eksik imza fark edildi; sayfayı yeniden hazırlaman gerekti.",
+      "en": "The missing signature surfaced; you had to redo the page."
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "cancellation_slot",
+  "category": "bureaucracy",
+  "weight": 25,
+  "cooldown": 8,
+  "max": 2,
+  "when": {
+   "appointment": true
+  },
+  "title": {
+   "tr": "İptal randevusu açıldı",
+   "en": "A cancellation slot opened"
+  },
+  "text": {
+   "tr": "Daha erken bir randevu boşaldı.",
+   "en": "An earlier appointment has become free."
+  },
+  "choices": [
+   {
+    "id": "grab",
+    "label": {
+     "tr": "Erken saati al",
+     "en": "Take the earlier slot"
+    },
+    "effects": {
+     "stress": 8,
+     "appointment": -5
+    }
+   },
+   {
+    "id": "keep",
+    "label": {
+     "tr": "Planını koru",
+     "en": "Keep your plan"
+    },
+    "effects": {
+     "stress": -3
+    }
+   }
+  ]
+ },
+ {
+  "id": "centre_capacity",
+  "category": "bureaucracy",
+  "weight": 18,
+  "cooldown": 10,
+  "max": 2,
+  "when": {
+   "appointment": true
+  },
+  "title": {
+   "tr": "Merkez kapasitesi düştü",
+   "en": "Centre capacity reduced"
+  },
+  "text": {
+   "tr": "Kurgusal bir sistem bakımı randevuları erteliyor.",
+   "en": "Fictional system maintenance is pushing appointments back."
+  },
+  "choices": [
+   {
+    "id": "accept",
+    "label": {
+     "tr": "Yeni tarihi kabul et",
+     "en": "Accept the new date"
+    },
+    "effects": {
+     "stress": 6,
+     "appointment": 5
+    }
+   },
+   {
+    "id": "fee",
+    "label": {
+     "tr": "Öncelikli sıra ücreti öde",
+     "en": "Pay for priority handling"
+    },
+    "effects": {
+     "balance": -150
+    }
+   },
+   {
+    "id": "push",
+    "label": {
+     "tr": "Telefonla takip et",
+     "en": "Chase by phone"
+    },
+    "effects": {
+     "energy": -15,
+     "stress": 8,
+     "appointment": 2
+    }
+   }
+  ]
+ },
+ {
+  "id": "phone_broke",
+  "category": "money",
+  "weight": 8,
+  "cooldown": 150,
+  "max": 2,
+  "when": {},
+  "title": {
+   "tr": "Telefonun bozuldu",
+   "en": "Your phone broke"
+  },
+  "text": {
+   "tr": "Ekran tamamen karardı.",
+   "en": "The screen went completely black."
+  },
+  "choices": [
+   {
+    "id": "repair",
+    "label": {
+     "tr": "Tamir ettir",
+     "en": "Get it repaired"
+    },
+    "effects": {
+     "balance": -220
+    }
+   },
+   {
+    "id": "old",
+    "label": {
+     "tr": "Eski telefonu kullan",
+     "en": "Use your old phone"
+    },
+    "effects": {
+     "stress": 9
+    }
+   }
+  ]
+ },
+ {
+  "id": "rent_notice",
+  "category": "money",
+  "weight": 10,
+  "cooldown": 90,
+  "max": 3,
+  "when": {
+   "minDay": 15
+  },
+  "title": {
+   "tr": "Ev sahibinden mesaj",
+   "en": "A message from your landlord"
+  },
+  "text": {
+   "tr": "Aidat farkı istiyor.",
+   "en": "They are asking for an extra building charge."
+  },
+  "choices": [
+   {
+    "id": "pay",
+    "label": {
+     "tr": "Hemen öde",
+     "en": "Pay right away"
+    },
+    "effects": {
+     "balance": -140
+    }
+   },
+   {
+    "id": "negotiate",
+    "label": {
+     "tr": "Taksit iste",
+     "en": "Ask to split it"
+    },
+    "effects": {
+     "stress": 6
+    },
+    "later": {
+     "days": 30,
+     "effects": {
+      "balance": -150
+     },
+     "text": {
+      "tr": "Ertelenen aidat tahsil edildi.",
+      "en": "The deferred charge was collected."
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "tax_refund",
+  "category": "money",
+  "weight": 7,
+  "cooldown": 180,
+  "max": 2,
+  "when": {},
+  "title": {
+   "tr": "Beklenmedik iade",
+   "en": "An unexpected refund"
+  },
+  "text": {
+   "tr": "Fazla ödediğin bir ücret hesabına dönebilir.",
+   "en": "A fee you overpaid can come back to you."
+  },
+  "choices": [
+   {
+    "id": "claim",
+    "label": {
+     "tr": "Başvuruyu yap",
+     "en": "File the claim"
+    },
+    "effects": {
+     "energy": -8
+    },
+    "later": {
+     "days": 12,
+     "effects": {
+      "balance": 190
+     },
+     "text": {
+      "tr": "İade hesabına geçti.",
+      "en": "The refund reached your account."
+     }
+    }
+   },
+   {
+    "id": "ignore",
+    "label": {
+     "tr": "Uğraşma",
+     "en": "Do not bother"
+    },
+    "effects": {}
+   }
+  ]
+ },
+ {
+  "id": "second_hand",
+  "category": "money",
+  "weight": 18,
+  "cooldown": 75,
+  "max": 3,
+  "when": {
+   "maxBalance": 1500
+  },
+  "title": {
+   "tr": "Eşya satışı",
+   "en": "Selling things"
+  },
+  "text": {
+   "tr": "Kullanmadığın eşyaları satmayı düşünüyorsun.",
+   "en": "You consider selling things you no longer use."
+  },
+  "choices": [
+   {
+    "id": "sell",
+    "label": {
+     "tr": "İlan ver",
+     "en": "List them"
+    },
+    "effects": {
+     "energy": -12
+    },
+    "later": {
+     "days": 8,
+     "effects": {
+      "balance": 160,
+      "stress": -3
+     },
+     "text": {
+      "tr": "Eşyaların satıldı.",
+      "en": "Your things sold."
+     }
+    }
+   },
+   {
+    "id": "keep",
+    "label": {
+     "tr": "Vazgeç",
+     "en": "Keep them"
+    },
+    "effects": {}
+   }
+  ]
+ },
+ {
+  "id": "flight_sale",
+  "category": "travel",
+  "weight": 10,
+  "cooldown": 90,
+  "max": 3,
+  "when": {
+   "minBalance": 600,
+   "minDocuments": 25
+  },
+  "title": {
+   "tr": "Uçuş kampanyası",
+   "en": "A flight sale"
+  },
+  "text": {
+   "tr": "Rotan için sınırlı süreli, iadesiz bir fiyat çıktı.",
+   "en": "A limited, non-refundable fare appeared for your route."
+  },
+  "choices": [
+   {
+    "id": "buy",
+    "label": {
+     "tr": "Şimdi al",
+     "en": "Buy now"
+    },
+    "effects": {
+     "balance": -300
+    },
+    "later": {
+     "days": 18,
+     "effects": {
+      "stress": -12,
+      "documents": 10
+     },
+     "text": {
+      "tr": "Erken aldığın bilet sayesinde için rahatladı.",
+      "en": "Buying early paid off: you feel settled."
+     }
+    }
+   },
+   {
+    "id": "watch",
+    "label": {
+     "tr": "Takip et",
+     "en": "Watch the price"
+    },
+    "effects": {
+     "stress": 3
+    }
+   }
+  ]
+ },
+ {
+  "id": "insurance_offer",
+  "category": "travel",
+  "weight": 10,
+  "cooldown": 90,
+  "max": 3,
+  "when": {
+   "minDocuments": 25,
+   "maxDocuments": 90
+  },
+  "title": {
+   "tr": "Sigorta seçeneği",
+   "en": "Insurance option"
+  },
+  "text": {
+   "tr": "Seyahat sigortası dosyanı güçlendirebilir.",
+   "en": "Travel insurance can round out your file."
+  },
+  "choices": [
+   {
+    "id": "flex",
+    "label": {
+     "tr": "Esnek poliçe al",
+     "en": "Buy the flexible policy"
+    },
+    "effects": {
+     "balance": -110,
+     "documents": 10,
+     "stress": -5
+    }
+   },
+   {
+    "id": "basic",
+    "label": {
+     "tr": "Sonraya bırak",
+     "en": "Leave it for later"
+    },
+    "effects": {}
+   }
+  ]
+ },
+ {
+  "id": "family_wedding",
+  "category": "social",
+  "weight": 10,
+  "cooldown": 180,
+  "max": 2,
+  "when": {
+   "minDay": 20
+  },
+  "title": {
+   "tr": "Aile düğünü",
+   "en": "A family wedding"
+  },
+  "text": {
+   "tr": "Şehir dışındaki bir düğüne davetlisin.",
+   "en": "You are invited to an out-of-town wedding."
+  },
+  "choices": [
+   {
+    "id": "attend",
+    "label": {
+     "tr": "Git",
+     "en": "Go"
+    },
+    "effects": {
+     "balance": -180,
+     "leave": -1,
+     "stress": -15,
+     "energy": 10
+    }
+   },
+   {
+    "id": "gift",
+    "label": {
+     "tr": "Hediye gönder",
+     "en": "Send a gift"
+    },
+    "effects": {
+     "balance": -60,
+     "stress": 4
+    }
+   },
+   {
+    "id": "skip",
+    "label": {
+     "tr": "Gidemeyeceğini söyle",
+     "en": "Say you cannot make it"
+    },
+    "effects": {
+     "stress": 10
+    }
+   }
+  ]
+ },
+ {
+  "id": "friend_visit",
+  "category": "social",
+  "weight": 10,
+  "cooldown": 90,
+  "max": 3,
+  "when": {},
+  "title": {
+   "tr": "Arkadaşın şehirde",
+   "en": "A friend is in town"
+  },
+  "text": {
+   "tr": "Uzun süredir görmediğin biri uğramak istiyor.",
+   "en": "Someone you have not seen in ages wants to drop by."
+  },
+  "choices": [
+   {
+    "id": "host",
+    "label": {
+     "tr": "Ağırla",
+     "en": "Host them"
+    },
+    "effects": {
+     "balance": -50,
+     "stress": -14,
+     "energy": -6
+    },
+    "later": {
+     "days": 25,
+     "effects": {
+      "balance": 120,
+      "stress": -5
+     },
+     "text": {
+      "tr": "Arkadaşın gideceğin yerde kalacak bir tanıdık ayarladı.",
+      "en": "Your friend connected you with a place to stay at your destination."
+     }
+    }
+   },
+   {
+    "id": "short",
+    "label": {
+     "tr": "Kısa bir kahve",
+     "en": "A quick coffee"
+    },
+    "effects": {
+     "stress": -5
+    }
+   },
+   {
+    "id": "no",
+    "label": {
+     "tr": "Ertele",
+     "en": "Postpone"
+    },
+    "effects": {
+     "stress": 3
+    }
+   }
+  ]
+ },
+ {
+  "id": "family_help",
+  "category": "social",
+  "weight": 22,
+  "cooldown": 120,
+  "max": 2,
+  "when": {
+   "maxBalance": 1200
+  },
+  "title": {
+   "tr": "Aileden destek",
+   "en": "Family support"
+  },
+  "text": {
+   "tr": "Ailen hazırlığın için yardım öneriyor.",
+   "en": "Your family offers to help with your preparations."
+  },
+  "choices": [
+   {
+    "id": "accept",
+    "label": {
+     "tr": "Kabul et",
+     "en": "Accept"
+    },
+    "effects": {
+     "balance": 250,
+     "stress": -4
+    },
+    "later": {
+     "days": 35,
+     "effects": {
+      "energy": -15
+     },
+     "text": {
+      "tr": "Ailen senden bir hafta sonunu onlara ayırmanı istedi.",
+      "en": "Your family asked for a weekend in return."
+     }
+    }
+   },
+   {
+    "id": "decline",
+    "label": {
+     "tr": "Kendin halledeceğini söyle",
+     "en": "Say you will manage"
+    },
+    "effects": {
+     "stress": 4
+    }
+   }
+  ]
+ },
+ {
+  "id": "neighbor_noise",
+  "category": "social",
+  "weight": 7,
+  "cooldown": 60,
+  "max": 3,
+  "when": {},
+  "title": {
+   "tr": "Gürültülü gece",
+   "en": "A noisy night"
+  },
+  "text": {
+   "tr": "Komşu tadilatı uykunu bölüyor.",
+   "en": "Renovation next door is wrecking your sleep."
+  },
+  "choices": [
+   {
+    "id": "talk",
+    "label": {
+     "tr": "Konuş",
+     "en": "Have a word"
+    },
+    "effects": {
+     "stress": 4,
+     "energy": 5
+    }
+   },
+   {
+    "id": "cafe",
+    "label": {
+     "tr": "Kafede çalış",
+     "en": "Work from a café"
+    },
+    "effects": {
+     "balance": -45,
+     "stress": -3
+    }
+   },
+   {
+    "id": "endure",
+    "label": {
+     "tr": "Katlan",
+     "en": "Put up with it"
+    },
+    "effects": {
+     "energy": -15,
+     "stress": 6
+    }
+   }
+  ]
+ },
+ {
+  "id": "language_group",
+  "category": "education",
+  "weight": 10,
+  "cooldown": 100,
+  "max": 3,
+  "when": {},
+  "title": {
+   "tr": "Dil pratik grubu",
+   "en": "Language practice group"
+  },
+  "text": {
+   "tr": "Haftalık bir konuşma grubu yeni üye alıyor.",
+   "en": "A weekly conversation group is taking new members."
+  },
+  "choices": [
+   {
+    "id": "join",
+    "label": {
+     "tr": "Katıl",
+     "en": "Join"
+    },
+    "effects": {
+     "balance": -40,
+     "energy": -8
+    },
+    "later": {
+     "days": 28,
+     "effects": {
+      "stress": -14,
+      "documents": 5
+     },
+     "text": {
+      "tr": "Pratik sayesinde görüşme fikri seni eskisi kadar germiyor.",
+      "en": "Practice means an interview no longer worries you so much."
+     }
+    }
+   },
+   {
+    "id": "no",
+    "label": {
+     "tr": "Şimdilik geç",
+     "en": "Not right now"
+    },
+    "effects": {}
+   }
+  ]
+ },
+ {
+  "id": "scholarship",
+  "category": "education",
+  "weight": 10,
+  "cooldown": 150,
+  "max": 2,
+  "when": {
+   "minDay": 12,
+   "minDocuments": 25
+  },
+  "title": {
+   "tr": "Kısa burs çağrısı",
+   "en": "A small grant call"
+  },
+  "text": {
+   "tr": "Seyahat amacına uygun küçük bir destek açıklandı.",
+   "en": "A small grant that fits your trip was announced."
+  },
+  "choices": [
+   {
+    "id": "apply",
+    "label": {
+     "tr": "Başvur",
+     "en": "Apply"
+    },
+    "effects": {
+     "energy": -18,
+     "stress": 5
+    },
+    "later": {
+     "days": 30,
+     "effects": {
+      "balance": 420
+     },
+     "text": {
+      "tr": "Burs başvurun desteklendi.",
+      "en": "Your grant application was funded."
+     }
+    }
+   },
+   {
+    "id": "pass",
+    "label": {
+     "tr": "Bu sefer geç",
+     "en": "Skip this round"
+    },
+    "effects": {}
+   }
+  ]
+ },
+ {
+  "id": "conference_invite",
+  "category": "education",
+  "weight": 10,
+  "cooldown": 90,
+  "max": 3,
+  "when": {
+   "maxDocuments": 80,
+   "minDay": 8
+  },
+  "title": {
+   "tr": "Etkinlik daveti",
+   "en": "An event invitation"
+  },
+  "text": {
+   "tr": "Gideceğin ülkede ilgini çeken bir etkinlik için davet yazısı alabilirsin.",
+   "en": "You could get an invitation letter for an event at your destination."
+  },
+  "choices": [
+   {
+    "id": "request",
+    "label": {
+     "tr": "Daveti iste",
+     "en": "Request the letter"
+    },
+    "effects": {
+     "stress": 3
+    },
+    "later": {
+     "days": 11,
+     "effects": {
+      "documents": 15
+     },
+     "text": {
+      "tr": "Davet mektubu geldi ve dosyanı güçlendirdi.",
+      "en": "The invitation arrived and strengthened your file."
+     }
+    }
+   },
+   {
+    "id": "skip",
+    "label": {
+     "tr": "İsteme",
+     "en": "Do not ask"
+    },
+    "effects": {}
+   }
+  ]
+ },
+ {
+  "id": "burnout",
+  "category": "personal",
+  "weight": 30,
+  "cooldown": 30,
+  "max": 6,
+  "when": {
+   "minStress": 55
+  },
+  "title": {
+   "tr": "Tükenmişlik sinyali",
+   "en": "Signs of burnout"
+  },
+  "text": {
+   "tr": "Uzun süredir yüksek tempodasın.",
+   "en": "You have been running hot for a long time."
+  },
+  "choices": [
+   {
+    "id": "day_off",
+    "label": {
+     "tr": "Bir gün izin al",
+     "en": "Take a day off"
+    },
+    "effects": {
+     "leave": -1,
+     "stress": -25,
+     "energy": 30
+    }
+   },
+   {
+    "id": "doctor",
+    "label": {
+     "tr": "Destek al",
+     "en": "Get support"
+    },
+    "effects": {
+     "balance": -90,
+     "stress": -18
+    }
+   },
+   {
+    "id": "push",
+    "label": {
+     "tr": "Devam et",
+     "en": "Push through"
+    },
+    "effects": {
+     "energy": -10,
+     "stress": 8
+    }
+   }
+  ]
+ },
+ {
+  "id": "good_sleep",
+  "category": "personal",
+  "weight": 8,
+  "cooldown": 60,
+  "max": 5,
+  "when": {},
+  "title": {
+   "tr": "Sakin bir hafta",
+   "en": "A quiet week"
+  },
+  "text": {
+   "tr": "Takvimin beklenmedik şekilde boşaldı.",
+   "en": "Your calendar unexpectedly cleared."
+  },
+  "choices": [
+   {
+    "id": "recharge",
+    "label": {
+     "tr": "Dinlen",
+     "en": "Recharge"
+    },
+    "effects": {
+     "energy": 25,
+     "stress": -8
+    }
+   },
+   {
+    "id": "organise",
+    "label": {
+     "tr": "Evrakını düzenle",
+     "en": "Sort your papers"
+    },
+    "effects": {
+     "documents": 10,
+     "energy": -8
+    }
+   }
+  ]
+ },
+ {
+  "id": "cold",
+  "category": "personal",
+  "weight": 16,
+  "cooldown": 75,
+  "max": 3,
+  "when": {
+   "maxEnergy": 70
+  },
+  "title": {
+   "tr": "Soğuk algınlığı",
+   "en": "A cold"
+  },
+  "text": {
+   "tr": "Kendini halsiz hissediyorsun.",
+   "en": "You feel run down."
+  },
+  "choices": [
+   {
+    "id": "rest",
+    "label": {
+     "tr": "Evde kal",
+     "en": "Stay home"
+    },
+    "effects": {
+     "leave": -1,
+     "energy": 20
+    }
+   },
+   {
+    "id": "meds",
+    "label": {
+     "tr": "İlaç al, devam et",
+     "en": "Take medicine and carry on"
+    },
+    "effects": {
+     "balance": -35,
+     "energy": -12
+    }
+   },
+   {
+    "id": "ignore",
+    "label": {
+     "tr": "Umursama",
+     "en": "Ignore it"
+    },
+    "effects": {
+     "energy": -25,
+     "stress": 5
+    }
+   }
+  ]
+ },
+ {
+  "id": "transit_strike",
+  "category": "transport",
+  "weight": 8,
+  "cooldown": 60,
+  "max": 5,
+  "when": {},
+  "title": {
+   "tr": "Ulaşım aksaması",
+   "en": "Transport disruption"
+  },
+  "text": {
+   "tr": "Oyun dünyasında hatlar aksıyor.",
+   "en": "Lines are disrupted in the game world."
+  },
+  "choices": [
+   {
+    "id": "taxi",
+    "label": {
+     "tr": "Taksiye bin",
+     "en": "Take a taxi"
+    },
+    "effects": {
+     "balance": -65
+    }
+   },
+   {
+    "id": "walk",
+    "label": {
+     "tr": "Yürü",
+     "en": "Walk"
+    },
+    "effects": {
+     "energy": -16,
+     "stress": 4
+    }
+   }
+  ]
+ },
+ {
+  "id": "summer_rush",
+  "category": "season",
+  "weight": 14,
+  "cooldown": 300,
+  "max": 2,
+  "when": {
+   "minDay": 60,
+   "minBalance": 200
+  },
+  "title": {
+   "tr": "Yaz yoğunluğu",
+   "en": "Summer rush"
+  },
+  "text": {
+   "tr": "Kurgusal takvimde yaz dönemi başladı; herkes plan yapıyor.",
+   "en": "Summer has started in the fictional calendar and everyone is planning."
+  },
+  "choices": [
+   {
+    "id": "early",
+    "label": {
+     "tr": "Konaklamayı şimdiden ayırt",
+     "en": "Reserve a room now"
+    },
+    "effects": {
+     "balance": -160,
+     "stress": -10
+    }
+   },
+   {
+    "id": "gamble",
+    "label": {
+     "tr": "Son dakikayı bekle",
+     "en": "Wait for last minute"
+    },
+    "effects": {},
+    "later": {
+     "days": 21,
+     "effects": {
+      "balance": -260,
+      "stress": 8
+     },
+     "text": {
+      "tr": "Son dakika fiyatları yükseldi.",
+      "en": "Last-minute prices went up."
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "job_offer",
+  "category": "work",
+  "weight": 10,
+  "cooldown": 240,
+  "max": 2,
+  "when": {
+   "minDay": 90,
+   "minRelationship": 50
+  },
+  "title": {
+   "tr": "İş teklifi",
+   "en": "A job offer"
+  },
+  "text": {
+   "tr": "Başka bir ekip seni istiyor; geçiş yorucu olacak.",
+   "en": "Another team wants you; the switch would be demanding."
+  },
+  "choices": [
+   {
+    "id": "move",
+    "label": {
+     "tr": "Geçişi kabul et",
+     "en": "Make the move"
+    },
+    "effects": {
+     "stress": 18,
+     "leave": -2
+    },
+    "later": {
+     "days": 30,
+     "effects": {
+      "balance": 600,
+      "relationship": 15
+     },
+     "text": {
+      "tr": "Yeni ekibin imza primi yattı ve ilişkiler taze başladı.",
+      "en": "The signing bonus arrived and you start with a clean slate."
+     }
+    }
+   },
+   {
+    "id": "stay",
+    "label": {
+     "tr": "Kal ve bunu söyle",
+     "en": "Stay, and say so"
+    },
+    "effects": {
+     "relationship": 12
+    }
+   },
+   {
+    "id": "quiet",
+    "label": {
+     "tr": "Sessizce reddet",
+     "en": "Quietly decline"
+    },
+    "effects": {}
+   }
+  ]
+ }
+]

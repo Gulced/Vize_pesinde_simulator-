@@ -583,6 +583,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Country of residence'**
   String get characterOrigin;
+
+  /// No description provided for @eventTag.
+  ///
+  /// In en, this message translates to:
+  /// **'NEW DEVELOPMENT'**
+  String get eventTag;
+
+  /// No description provided for @eventWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Time is paused until you choose.'**
+  String get eventWaiting;
+
+  /// No description provided for @followUpHint.
+  ///
+  /// In en, this message translates to:
+  /// **'This will have a consequence later.'**
+  String get followUpHint;
+
+  /// No description provided for @appointmentShift.
+  ///
+  /// In en, this message translates to:
+  /// **'Appointment (days)'**
+  String get appointmentShift;
+
+  /// No description provided for @noImmediateEffect.
+  ///
+  /// In en, this message translates to:
+  /// **'No immediate effect'**
+  String get noImmediateEffect;
+
+  /// No description provided for @because.
+  ///
+  /// In en, this message translates to:
+  /// **'On day {day} you chose “{choice}”.'**
+  String because(int day, String choice);
 }
 
 class _AppLocalizationsDelegate

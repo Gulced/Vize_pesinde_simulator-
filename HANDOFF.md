@@ -1,14 +1,29 @@
 # Handoff — 2026-12-29
-Status: early prototype, not a finished or store-ready game. Full request: PROJECT_BRIEF.md. Latest commit: run `git log -1 --oneline`; Git history is authoritative.
+Status: early prototype, not finished or store-ready. Full request: PROJECT_BRIEF.md. Branch: `feature/event-engine` (not merged into the original branch). Last commit: `git log -1 --oneline`.
 
-Completed: five selectable fictional routes in a limited career loop, one action/day, delayed leave consequence linked to source day, appointment stop, fictional result, dark responsive dashboard and TR/EN translations. Incomplete: iOS device validation and lifecycle testing, detailed character creator, dynamic country systems, seeded random engine, real calendar, multi-application career, NPC systems, content catalogue, analytics, audio, production artwork and almost all release requirements. Three save slots autosave to browser localStorage or an iOS UserDefaults channel. Browser save was checked across reload; iOS storage has not been built or tested. Slot 1 always opens initially. Existing two outcomes are deterministic simplifications, not a realistic visa model. New career requires a confirmation and overwrites the active slot. Known build warning: Cupertino font expectation in web build. Browser tested for save reload and current overview; iOS has not been tested. Small-device widget tests cover only initial dashboard and language switch, not every scroll position.
+## Completed
+UI-independent simulation; four daily actions; five fictional routes and five character presets; appointment and two fictional outcomes; sequential journeys; 32 bilingual world events with delayed, explained consequences and a saved seed; three autosave slots with backup recovery; save v4 (migrates v1–v3); TR/EN dashboard.
 
-Graphics: original scenes, characters, logo, icon and splash required; current gradients/icons are placeholders. TR/EN parity exists only for implemented prototype; all missing content remains untranslated. Tests: 21 pass, analyze clean; see TEST_REPORT.md. iOS: no full Xcode or simulator, no build or signing. App Store tasks and official links: IOS_RELEASE.md. Environment/network: ENVIRONMENT_DOCTOR.txt; OS Apple Silicon, 268 GiB free at inspection, RAM query denied, Flutter 3.47.7 stable, Android SDK and Chrome detected; network DNS blocked; adb local socket blocked in sandbox. No quota information available.
+## Not completed
+Character creator, real calendar, documents, travel planning, career, NPCs, interviews, news, charts, achievements, game modes, dynamic country statistics, audio, app icon/splash, portraits and scenes, tutorial, settings, about/privacy screens.
 
-Next: verify native save/lifecycle on iOS, then build data-driven deterministic decisions, route and character systems. Remaining ordered tasks: TASKS.md. Commands: `flutter pub get`, `flutter gen-l10n`, `dart format lib test`, `flutter analyze`, `flutter test`, `flutter run -d chrome`, `flutter build web`; iOS requires full Xcode and an available simulator. Default bundle ID is a placeholder. Never publish without explicit authorization.
+## Known limits
+Events are not yet character- or route-specific and do not chain. History shows only the last 8 entries. Slot 1 always opens first. New career overwrites the active slot after confirmation. Web build warns about a Cupertino icon font.
 
-Versioned JSON serialization and validation are implemented and tested in `lib/engine/save_codec.dart`, including pending effects and decision IDs. The codec now feeds three-slot storage; browser reload was verified, iOS remains unverified.
+## Graphics and content
+One generated desk scene and vector flags exist; everything else is placeholder. TR/EN parity holds for implemented content only.
 
-Routes: five data-driven destinations with fictional values; only fee and appointment wait affect play. Version 1 saves migrate to Italy. Browser reload confirmed v1 migration and retained previous state. Other metrics, dynamic country changes, real journeys and full country detail remain unfinished. See COUNTRY_SYSTEM.md.
+## Tests
+34 pass, analyze clean, web build succeeds. See TEST_REPORT.md.
 
-Latest work: five data-driven character presets affect starting funds and monthly income/expenses; after an application a new destination can be chosen without resetting the career. Save v3 migrates v1/v2 records. A generated travel-desk scene and vector route flags are displayed. Character customization, career depth and other requested systems remain unfinished. Test suite: 21 passed; web release build completed. iOS storage channel and app have not been compiled or tested. See CHARACTER_SYSTEM.md and ASSETS.md.
+## iOS and App Store
+No full Xcode or simulator (only Command Line Tools): never built or run on iOS. No signing, bundle ID is a placeholder. See IOS_RELEASE.md. Never publish without explicit authorization.
+
+## Blockers
+Full Xcode must be installed by the user before any iOS work can be verified.
+
+## Next
+Most important: a real calendar with documents that have validity dates and feed the application result. Then character creator, career/relationship system, route-specific and chained events. Order: TASKS.md.
+
+## Commands
+`flutter pub get`, `flutter gen-l10n`, `python3 tool/build_events.py`, `dart format lib test`, `flutter analyze`, `flutter test`, `flutter run -d chrome`, `flutter build web`. Flutter is at `~/develop/flutter/bin`.

@@ -257,4 +257,24 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get characterOrigin => 'Yaşadığı ülke';
+
+  @override
+  String get eventTag => 'YENİ GELİŞME';
+
+  @override
+  String get eventWaiting => 'Zaman, bir seçim yapana kadar durur.';
+
+  @override
+  String get followUpHint => 'İlerleyen günlerde bir yansıması olacak.';
+
+  @override
+  String get appointmentShift => 'Randevu (gün)';
+
+  @override
+  String get noImmediateEffect => 'Anlık etkisi yok';
+
+  @override
+  String because(int day, String choice) {
+    return '$day. günde “$choice” seçimini yapmıştın.';
+  }
 }

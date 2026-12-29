@@ -262,4 +262,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get characterOrigin => 'Country of residence';
+
+  @override
+  String get eventTag => 'NEW DEVELOPMENT';
+
+  @override
+  String get eventWaiting => 'Time is paused until you choose.';
+
+  @override
+  String get followUpHint => 'This will have a consequence later.';
+
+  @override
+  String get appointmentShift => 'Appointment (days)';
+
+  @override
+  String get noImmediateEffect => 'No immediate effect';
+
+  @override
+  String because(int day, String choice) {
+    return 'On day $day you chose “$choice”.';
+  }
 }

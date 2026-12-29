@@ -90,5 +90,21 @@
   "incomeLabel": "Monthly income",
   "expensesLabel": "Monthly expenses",
   "characterLabel": "Character",
-  "characterOrigin": "Country of residence"
+  "characterOrigin": "Country of residence",
+  "eventTag": "NEW DEVELOPMENT",
+  "eventWaiting": "Time is paused until you choose.",
+  "followUpHint": "This will have a consequence later.",
+  "appointmentShift": "Appointment (days)",
+  "noImmediateEffect": "No immediate effect",
+  "because": "On day {day} you chose “{choice}”.",
+  "@because": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      },
+      "choice": {
+        "type": "String"
+      }
+    }
+  }
 }

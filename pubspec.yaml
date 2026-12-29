@@ -21,4 +21,5 @@ flutter:
   assets:
     - assets/data/routes.json
     - assets/data/characters.json
+    - assets/data/events.json
     - assets/art/travel_desk.png

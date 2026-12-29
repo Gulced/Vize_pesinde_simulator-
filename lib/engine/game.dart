@@ -1,3 +1,4 @@
+import 'events.dart';
 import 'routes.dart';
 
 /// Pure simulation. All amounts and routes are fictional.
@@ -10,13 +11,18 @@ class HistoryEntry {
   final int amount;
 }
 
+/// A consequence waiting for its day. Without an event it is the manager's
+/// reaction to leave; otherwise it is the named choice's delayed outcome.
 class PendingEffect {
-  const PendingEffect(this.day, this.sourceDay);
+  const PendingEffect(this.day, this.sourceDay, [this.eventId, this.choiceId]);
   final int day;
   final int sourceDay;
+  final String? eventId, choiceId;
 }
 
 class GameState {
+  int seed = 1;
+  String? activeEvent;
   String routeId = 'italy';
   String characterId = 'deniz';
   String characterName = 'Deniz';
@@ -38,11 +44,19 @@ class GameState {
 }
 
 class GameEngine {
-  GameEngine([GameState? state, RouteDefinition? route])
-    : state = state ?? GameState(),
-      route = route ?? RouteDefinition.defaultItaly;
+  GameEngine([
+    GameState? state,
+    RouteDefinition? route,
+    this.events = EventCatalog.empty,
+  ]) : state = state ?? GameState(),
+       route = route ?? RouteDefinition.defaultItaly;
   final GameState state;
+  final EventCatalog events;
   RouteDefinition route;
+
+  static const _firstEventDay = 3;
+  static const _eventChancePercent = 28;
+  static const _minDaysBetweenEvents = 3;
 
   bool canDo(ActionId action) =>
       !state.actedToday &&
@@ -87,9 +101,10 @@ class GameEngine {
     return true;
   }
 
-  /// Advance one day at a time; stop at the appointment until resolved.
+  /// Advance one day at a time; stop for appointments and open events.
   bool advance() {
     if (state.appointmentDay == state.day && !state.applied) return false;
+    if (state.activeEvent != null) return false;
     state.day++;
     state.actedToday = false;
     if (state.day % 30 == 0) {
@@ -99,9 +114,138 @@ class GameEngine {
     }
     final due = state.pending.where((e) => e.day <= state.day).toList();
     for (final effect in due) {
+      _applyDue(effect);
+      state.pending.remove(effect);
+    }
+    _drawEvent();
+    return true;
+  }
+
+  void _applyDue(PendingEffect effect) {
+    final eventId = effect.eventId;
+    if (eventId == null) {
       state.relationship = (state.relationship - 8).clamp(0, 100);
       state.history.add(HistoryEntry(state.day, 'manager', effect.sourceDay));
-      state.pending.remove(effect);
+      return;
+    }
+    final outcome = events.find(eventId).choice(effect.choiceId!)?.later;
+    if (outcome == null) return;
+    _apply(outcome.effects);
+    state.history.add(
+      HistoryEntry(
+        state.day,
+        'followup:$eventId:${effect.choiceId}',
+        effect.sourceDay,
+      ),
+    );
+  }
+
+  void _apply(Effects effects) {
+    int change(String key) => effects[key] ?? 0;
+    final balance = state.balance + change('balance');
+    state.balance = balance < 0 ? 0 : balance;
+    final leave = state.leave + change('leave');
+    state.leave = leave < 0 ? 0 : leave;
+    state.energy = (state.energy + change('energy')).clamp(0, 100);
+    state.stress = (state.stress + change('stress')).clamp(0, 100);
+    state.documents = (state.documents + change('documents')).clamp(0, 100);
+    state.relationship = (state.relationship + change('relationship')).clamp(
+      0,
+      100,
+    );
+    final appointment = state.appointmentDay;
+    final shift = change('appointment');
+    if (shift != 0 && appointment != null && appointment > state.day) {
+      final moved = appointment + shift;
+      state.appointmentDay = moved > state.day ? moved : state.day + 1;
+    }
+  }
+
+  /// Deterministic draw that depends only on the seed and the day, so a
+  /// reloaded save follows the same timeline. Stays exact on the web, where
+  /// integers above 2^53 lose precision.
+  int _roll(int salt) {
+    const modulus = 2147483647;
+    var value =
+        (state.seed % 1000003 * 2029 + state.day * 7919 + salt * 104729) %
+            (modulus - 1) +
+        1;
+    for (var i = 0; i < 4; i++) {
+      value = value * 48271 % modulus;
+      value ^= value >> 13;
+    }
+    return value;
+  }
+
+  bool _eligible(EventDefinition event) {
+    final appointment = state.appointmentDay != null && !state.applied;
+    for (final MapEntry(:key, :value) in event.when.entries) {
+      final met = switch (key) {
+        'appointment' => appointment == value,
+        'minDay' => state.day >= (value as int),
+        'minBalance' => state.balance >= (value as int),
+        'maxBalance' => state.balance <= (value as int),
+        'minStress' => state.stress >= (value as int),
+        'maxEnergy' => state.energy <= (value as int),
+        'minDocuments' => state.documents >= (value as int),
+        'maxDocuments' => state.documents <= (value as int),
+        'minRelationship' => state.relationship >= (value as int),
+        'maxRelationship' => state.relationship <= (value as int),
+        _ => false,
+      };
+      if (!met) return false;
+    }
+    final prefix = 'event:${event.id}:';
+    final past = state.history.where((e) => e.key.startsWith(prefix));
+    return past.length < event.max &&
+        past.every((e) => state.day - e.day >= event.cooldown);
+  }
+
+  void _drawEvent() {
+    if (state.day < _firstEventDay || state.appointmentDay == state.day) return;
+    final tooSoon = state.history.any(
+      (e) =>
+          e.key.startsWith('event:') &&
+          state.day - e.day < _minDaysBetweenEvents,
+    );
+    if (tooSoon) return;
+    if (_roll(0) % 100 >= _eventChancePercent) return;
+    final pool = events.events.where(_eligible).toList();
+    if (pool.isEmpty) return;
+    var ticket = _roll(1) % pool.fold(0, (sum, e) => sum + e.weight);
+    for (final event in pool) {
+      ticket -= event.weight;
+      if (ticket < 0) {
+        state.activeEvent = event.id;
+        return;
+      }
+    }
+  }
+
+  bool affordable(EventChoice choice) =>
+      state.balance + (choice.effects['balance'] ?? 0) >= 0 &&
+      state.leave + (choice.effects['leave'] ?? 0) >= 0;
+
+  bool canChoose(String choiceId) {
+    final active = state.activeEvent;
+    if (active == null) return false;
+    final choice = events.find(active).choice(choiceId);
+    return choice != null && affordable(choice);
+  }
+
+  /// Applies one choice of the open event and closes it.
+  bool resolve(String choiceId) {
+    if (!canChoose(choiceId)) return false;
+    final id = state.activeEvent!;
+    final choice = events.find(id).choice(choiceId)!;
+    state.activeEvent = null;
+    _apply(choice.effects);
+    state.history.add(HistoryEntry(state.day, 'event:$id:$choiceId', 0));
+    final later = choice.later;
+    if (later != null) {
+      state.pending.add(
+        PendingEffect(state.day + later.days, state.day, id, choiceId),
+      );
     }
     return true;
   }

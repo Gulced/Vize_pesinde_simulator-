@@ -1,19 +1,30 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'l10n/app_localizations.dart';
 import 'engine/game.dart';
 import 'engine/characters.dart';
+import 'engine/events.dart';
 import 'engine/routes.dart';
 import 'storage/key_value_store.dart';
 import 'storage/platform_store.dart';
 import 'storage/save_repository.dart';
+import 'ui/event_card.dart';
 import 'ui/route_flag.dart';
 
 void main() => runApp(const VisaQuest());
 
 class VisaQuest extends StatefulWidget {
-  const VisaQuest({super.key, this.store, this.catalog, this.characters});
+  const VisaQuest({
+    super.key,
+    this.store,
+    this.catalog,
+    this.characters,
+    this.events,
+  });
+  final EventCatalog? events;
   final KeyValueStore? store;
   final RouteCatalog? catalog;
   final CharacterCatalog? characters;
@@ -42,6 +53,7 @@ class _VisaQuestState extends State<VisaQuest> {
       store: widget.store,
       catalog: widget.catalog,
       characters: widget.characters,
+      events: widget.events,
       onLanguage: () => setState(
         () => locale = Locale(locale.languageCode == 'tr' ? 'en' : 'tr'),
       ),
@@ -56,7 +68,9 @@ class Dashboard extends StatefulWidget {
     this.store,
     this.catalog,
     this.characters,
+    this.events,
   });
+  final EventCatalog? events;
   final VoidCallback onLanguage;
   final KeyValueStore? store;
   final RouteCatalog? catalog;
@@ -70,6 +84,8 @@ class _DashboardState extends State<Dashboard> {
   late final SaveRepository repository;
   RouteCatalog? catalog;
   CharacterCatalog? characters;
+  EventCatalog events = EventCatalog.empty;
+  int eventViews = 0;
   int slot = 1;
   bool busy = true;
   bool ready = false;
@@ -88,6 +104,8 @@ class _DashboardState extends State<Dashboard> {
     load(1);
   }
 
+  static int newSeed() => Random().nextInt(2147483645) + 1;
+
   Future<void> load(int target) async {
     setState(() {
       busy = true;
@@ -104,15 +122,30 @@ class _DashboardState extends State<Dashboard> {
           CharacterCatalog.fromJson(
             await rootBundle.loadString('assets/data/characters.json'),
           );
+      // Uncached: a cached future from one widget test never completes in the
+      // next test's fake-async zone.
+      final world =
+          widget.events ??
+          EventCatalog.fromJson(
+            await rootBundle.loadString(
+              'assets/data/events.json',
+              cache: false,
+            ),
+          );
       final result = await repository.load(target);
-      final state = result.state ?? GameState();
+      final state = result.state ?? (GameState()..seed = newSeed());
       final route = routes.find(state.routeId);
       people.find(state.characterId);
+      if (state.activeEvent != null) world.find(state.activeEvent!);
+      for (final effect in state.pending) {
+        if (effect.eventId != null) world.find(effect.eventId!);
+      }
       if (!mounted) return;
       setState(() {
         catalog = routes;
         characters = people;
-        game = GameEngine(state, route);
+        events = world;
+        game = GameEngine(state, route, world);
         slot = target;
         recovered = result.recovered;
         ready = true;
@@ -170,9 +203,19 @@ class _DashboardState extends State<Dashboard> {
       changed = true;
     }
     if (changed) {
-      setState(() {});
+      // A new list starts at the top, where the event card is. Jumping an
+      // existing list does not: inserting the card shifts its offset.
+      setState(() {
+        if (game.state.activeEvent != null) eventViews++;
+      });
       persist();
     }
+  }
+
+  void resolveEvent(String choiceId) {
+    if (busy || dirty || !game.resolve(choiceId)) return;
+    setState(() {});
+    persist();
   }
 
   Future<void> slotsDialog() async {
@@ -230,6 +273,7 @@ class _DashboardState extends State<Dashboard> {
     final person = await selectCharacter();
     if (person != null && mounted) {
       final state = GameState()
+        ..seed = newSeed()
         ..routeId = selected.id
         ..characterId = person.id
         ..characterName = person.name
@@ -237,7 +281,7 @@ class _DashboardState extends State<Dashboard> {
         ..monthlyIncome = person.income
         ..monthlyExpenses = person.expenses;
       setState(() {
-        game = GameEngine(state, selected);
+        game = GameEngine(state, selected, events);
       });
       await persist();
     }
@@ -384,6 +428,7 @@ class _DashboardState extends State<Dashboard> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
     final s = game.state;
+    final turkish = Localizations.localeOf(context).languageCode == 'tr';
     String event(HistoryEntry e) => switch (e.key) {
       'prepare' => l.prepareEvent,
       'overtime' => l.overtimeEvent,
@@ -393,10 +438,20 @@ class _DashboardState extends State<Dashboard> {
       'income' => '${l.income}: ${e.amount >= 0 ? '+' : ''}${e.amount}',
       'approved' => l.approved,
       'moreDocuments' => l.moreDocuments,
-      _ =>
-        e.key.startsWith('journey:')
-            ? '${l.journeyEvent}: ${catalog!.find(e.key.substring(8)).name(Localizations.localeOf(context).languageCode == 'tr')}'
-            : e.key,
+      _ => switch (e.key.split(':')) {
+        ['journey', final id] =>
+          '${l.journeyEvent}: ${catalog!.find(id).name(turkish)}',
+        ['event' || 'followup', final id, final choiceId] => () {
+          final definition = events.find(id);
+          final choice = definition.choice(choiceId)!;
+          if (e.key.startsWith('event:')) {
+            return '${definition.title.of(turkish)}: ${choice.label.of(turkish)}';
+          }
+          final outcome = choice.later!;
+          return '${outcome.text.of(turkish)} ${l.because(e.amount, choice.label.of(turkish))} (${EventCard.describe(l, outcome.effects)})';
+        }(),
+        _ => e.key,
+      },
     };
     return Scaffold(
       appBar: AppBar(
@@ -446,6 +501,7 @@ class _DashboardState extends State<Dashboard> {
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: 950),
                   child: ListView(
+                    key: ValueKey(eventViews),
                     padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
                     children: [
                       Text(
@@ -486,6 +542,15 @@ class _DashboardState extends State<Dashboard> {
                           fontSize: 11,
                         ),
                       ),
+                      if (s.activeEvent != null) ...[
+                        const SizedBox(height: 12),
+                        EventCard(
+                          event: events.find(s.activeEvent!),
+                          canChoose: (id) =>
+                              !busy && !dirty && game.canChoose(id),
+                          onChoose: resolveEvent,
+                        ),
+                      ],
                       const SizedBox(height: 8),
                       Text(
                         l.intro,
@@ -670,12 +735,16 @@ class _DashboardState extends State<Dashboard> {
                         runSpacing: 8,
                         children: [
                           FilledButton.icon(
-                            onPressed: busy || dirty ? null : () => advance(1),
+                            onPressed: busy || dirty || s.activeEvent != null
+                                ? null
+                                : () => advance(1),
                             icon: const Icon(Icons.arrow_forward),
                             label: Text(l.advance),
                           ),
                           OutlinedButton(
-                            onPressed: busy || dirty ? null : () => advance(7),
+                            onPressed: busy || dirty || s.activeEvent != null
+                                ? null
+                                : () => advance(7),
                             child: Text(l.week),
                           ),
                         ],
