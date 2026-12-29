@@ -29,7 +29,7 @@ enum Doodle {
   help,
 }
 
-/// One icon per idea, tinted to sit on a dark surface.
+/// One icon per idea, in a single ink.
 class DoodleIcon extends StatelessWidget {
   const DoodleIcon(
     this.kind, {
@@ -75,9 +75,7 @@ class DoodleIcon extends StatelessWidget {
         Doodle.help => Icons.help_outline,
       },
       size: size,
-      color: color != ink || fill == null || fill == panel
-          ? color
-          : Color.lerp(fill, Colors.white, .6),
+      color: color,
     ),
   );
 }

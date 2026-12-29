@@ -113,7 +113,7 @@ class OverviewContent {
       const SizedBox(height: 14),
       Container(
         padding: const EdgeInsets.all(12),
-        decoration: card(coral, radius: 18, by: 4),
+        decoration: card(panel),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -164,7 +164,7 @@ class OverviewContent {
       const SizedBox(height: 10),
       Container(
         padding: const EdgeInsets.all(12),
-        decoration: card(butter),
+        decoration: card(panel),
         child: Row(
           children: [
             const DoodleIcon(Doodle.bulb, size: 28, fill: panel),
@@ -286,7 +286,7 @@ class _Development extends StatelessWidget {
             width: 40,
             height: 40,
             alignment: Alignment.center,
-            decoration: card(color, radius: 20, by: 1),
+            decoration: card(panelDark, radius: 20),
             child: DoodleIcon(doodle, size: 24, fill: panel),
           ),
           const SizedBox(width: 12),

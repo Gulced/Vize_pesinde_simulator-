@@ -37,11 +37,7 @@ class LifeTab extends StatelessWidget {
     ];
     return TabList(
       children: [
-        PageBanner(
-          title: l.tabLife,
-          art: BannerArt.passport,
-          color: const Color(0xff7d353b),
-        ),
+        PageBanner(title: l.tabLife),
         Container(
           padding: const EdgeInsets.all(14),
           decoration: card(panel, radius: 14, by: 4),
@@ -152,17 +148,17 @@ class LifeTab extends StatelessWidget {
           spacing: 8,
           runSpacing: 8,
           children: [
-            for (final (name, key, color) in [
-              (l.organisation, 'organisation', sky),
-              (l.communication, 'communication', butter),
-              (l.stamina, 'stamina', mint),
+            for (final (name, key) in [
+              (l.organisation, 'organisation'),
+              (l.communication, 'communication'),
+              (l.stamina, 'stamina'),
             ])
               Container(
                 padding: const EdgeInsets.symmetric(
                   horizontal: 12,
                   vertical: 8,
                 ),
-                decoration: card(color, radius: 10, by: 2),
+                decoration: card(panel),
                 child: Text(
                   '$name ${s.traits[key]}',
                   style: const TextStyle(fontWeight: FontWeight.w700),

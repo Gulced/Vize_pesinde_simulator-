@@ -63,7 +63,7 @@ class _StatChipState extends State<StatChip>
         Container(
           width: double.infinity,
           padding: const EdgeInsets.fromLTRB(3, 6, 3, 6),
-          decoration: card(widget.color, radius: 12, by: 2.5),
+          decoration: card(panel),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [

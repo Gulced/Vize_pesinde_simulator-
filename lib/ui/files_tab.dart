@@ -19,11 +19,7 @@ class FilesTab extends StatelessWidget {
     final short = MediaQuery.sizeOf(context).height < 650;
     return TabList(
       children: [
-        PageBanner(
-          title: l.tabFiles,
-          art: BannerArt.folder,
-          color: const Color(0xff9a7437),
-        ),
+        PageBanner(title: l.tabFiles),
         meter(
           l.fileStrength,
           game.readiness,

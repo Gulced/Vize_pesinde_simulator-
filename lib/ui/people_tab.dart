@@ -53,11 +53,7 @@ class PeopleTab extends StatelessWidget {
     final l = v.l;
     return TabList(
       children: [
-        PageBanner(
-          title: l.tabPeople,
-          art: BannerArt.people,
-          color: const Color(0xff3f6b77),
-        ),
+        PageBanner(title: l.tabPeople),
         sectionTitle(l.people),
         for (final person in Person.values)
           Card(

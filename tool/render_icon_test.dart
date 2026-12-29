@@ -21,91 +21,73 @@ void main() {
   });
 }
 
-/// A passport on a sunset page, a plane leaving it. No words.
+/// A gold passport emblem on deep navy, circled by one flight. No words.
 void _draw(Canvas canvas) {
   canvas.scale(10.24);
-  final pen = Paint()
-    ..color = ink
-    ..style = PaintingStyle.stroke
-    ..strokeWidth = 2.4
-    ..strokeJoin = StrokeJoin.round
-    ..strokeCap = StrokeCap.round;
-  void shape(Path path, Color color) {
-    canvas.drawPath(path, Paint()..color = color);
-    canvas.drawPath(path, pen);
-  }
-
-  Path box(double l, double t, double r, double b, double corner) =>
-      Path()..addRRect(RRect.fromLTRBR(l, t, r, b, Radius.circular(corner)));
-
-  // A sunset sky with rays, so the mark reads at any size.
   const page = Rect.fromLTWH(0, 0, 100, 100);
   canvas.drawRect(
     page,
     Paint()
-      ..shader = const LinearGradient(
-        begin: Alignment.topCenter,
-        end: Alignment.bottomCenter,
-        colors: [Color(0xffff5d73), Color(0xffffa63d)],
+      ..shader = const RadialGradient(
+        center: Alignment(0, -.4),
+        radius: .95,
+        colors: [Color(0xff1d2742), Color(0xff0b101a)],
       ).createShader(page),
   );
-  for (var i = 0; i < 16; i += 2) {
-    canvas.drawArc(
-      Rect.fromCircle(center: const Offset(50, 56), radius: 90),
-      i * pi / 8,
-      pi / 8,
-      true,
-      Paint()..color = const Color(0x22ffffff),
-    );
-  }
-  // The flight's dashed trail.
-  for (var i = 0; i < 5; i++) {
-    canvas.drawCircle(
-      Offset(12 + i * 9.0, 22 - sin(i / 4 * pi) * 9),
-      1.8,
-      Paint()..color = panel,
-    );
-  }
-  canvas.save();
-  canvas.translate(46, 56);
-  canvas.rotate(-8 * pi / 180);
-  canvas.drawPath(box(-22, -30, 30, 36, 6), Paint()..color = ink);
-  shape(box(-26, -34, 26, 32, 6), navy);
-  canvas.drawLine(const Offset(-18, -33), const Offset(-18, 31), pen);
-  shape(Path()..addOval(const Rect.fromLTRB(-10, -20, 18, 8)), butter);
-  canvas
-    ..drawLine(const Offset(-10, -6), const Offset(18, -6), pen)
-    ..drawOval(const Rect.fromLTRB(-2, -20, 10, 8), pen);
-  shape(box(-9, 16, 17, 22, 2), panel);
-  canvas.restore();
+  Paint gilt(double width) => Paint()
+    ..color = gold
+    ..style = PaintingStyle.stroke
+    ..strokeWidth = width
+    ..strokeCap = StrokeCap.round;
 
-  // A top view of an airliner, climbing to the upper right.
-  canvas.save();
-  canvas.translate(70, 27);
-  canvas.rotate(52 * pi / 180);
-  shape(
-    Path()
-      ..moveTo(0, -22)
-      ..quadraticBezierTo(4, -20, 4, -13)
-      ..lineTo(4, -6)
-      ..lineTo(21, 5)
-      ..lineTo(21, 10)
-      ..lineTo(4, 5)
-      ..lineTo(3, 14)
-      ..lineTo(9, 19)
-      ..lineTo(9, 22)
-      ..lineTo(0, 20)
-      ..lineTo(-9, 22)
-      ..lineTo(-9, 19)
-      ..lineTo(-3, 14)
-      ..lineTo(-4, 5)
-      ..lineTo(-21, 10)
-      ..lineTo(-21, 5)
-      ..lineTo(-4, -6)
-      ..lineTo(-4, -13)
-      ..quadraticBezierTo(-4, -20, 0, -22)
-      ..close(),
-    panel,
+  // The globe of a passport cover.
+  const centre = Offset(50, 52);
+  canvas
+    ..drawCircle(centre, 21, gilt(3.2))
+    ..drawOval(
+      Rect.fromCenter(center: centre, width: 18, height: 42),
+      gilt(2.2),
+    )
+    ..drawLine(const Offset(29, 52), const Offset(71, 52), gilt(2.2))
+    ..drawLine(const Offset(33, 41), const Offset(67, 41), gilt(1.6))
+    ..drawLine(const Offset(33, 63), const Offset(67, 63), gilt(1.6));
+
+  // One orbit, open where the plane is.
+  canvas.drawArc(
+    Rect.fromCircle(center: centre, radius: 34),
+    -pi * .12,
+    pi * 1.72,
+    false,
+    gilt(2),
   );
-  canvas.restore();
+  canvas
+    ..save()
+    ..translate(
+      centre.dx + 34 * cos(-pi * .29),
+      centre.dy + 34 * sin(-pi * .29),
+    )
+    ..rotate(pi * .21)
+    ..scale(.62)
+    ..drawPath(
+      Path()
+        ..moveTo(18, 0)
+        ..lineTo(3, -3)
+        ..lineTo(-4, -17)
+        ..lineTo(-9, -17)
+        ..lineTo(-5, -3)
+        ..lineTo(-13, -2)
+        ..lineTo(-17, -8)
+        ..lineTo(-20, -8)
+        ..lineTo(-18, 0)
+        ..lineTo(-20, 8)
+        ..lineTo(-17, 8)
+        ..lineTo(-13, 2)
+        ..lineTo(-5, 3)
+        ..lineTo(-9, 17)
+        ..lineTo(-4, 17)
+        ..lineTo(3, 3)
+        ..close(),
+      Paint()..color = chalk,
+    )
+    ..restore();
 }

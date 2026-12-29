@@ -45,212 +45,35 @@ class InkStamp extends StatelessWidget {
   );
 }
 
-enum BannerArt { folder, calendar, passport, people }
-
-/// The cover of a page: its name over a still life of the things on it.
+/// A page's name over a short gold rule.
 class PageBanner extends StatelessWidget {
-  const PageBanner({
-    super.key,
-    required this.title,
-    required this.art,
-    required this.color,
-  });
+  const PageBanner({super.key, required this.title});
   final String title;
-  final BannerArt art;
-  final Color color;
 
   @override
   Widget build(BuildContext context) =>
       // A short screen keeps its room for the page itself.
       MediaQuery.sizeOf(context).height < 650
       ? const SizedBox()
-      : Container(
-          constraints: const BoxConstraints(minHeight: 108),
-          margin: const EdgeInsets.only(bottom: 14),
-          clipBehavior: Clip.antiAlias,
-          decoration: card(color, radius: 16, by: 4),
-          child: Stack(
+      : Padding(
+          padding: const EdgeInsets.only(bottom: 14),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Positioned(
-                right: 6,
-                top: 0,
-                bottom: 0,
-                width: 130,
-                child: ExcludeSemantics(
-                  child: CustomPaint(painter: _ArtPainter(art)),
+              Text(
+                title,
+                style: const TextStyle(
+                  fontFamily: displayFont,
+                  fontWeight: FontWeight.w700,
+                  fontSize: 28,
+                  color: ink,
                 ),
               ),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(18, 18, 140, 18),
-                child: Text(
-                  title,
-                  style: const TextStyle(
-                    fontFamily: displayFont,
-                    fontWeight: FontWeight.w700,
-                    fontSize: 26,
-                    height: 1.15,
-                    color: ink,
-                    shadows: [Shadow(color: Color(0x80000000), blurRadius: 4)],
-                  ),
-                ),
-              ),
+              const SizedBox(height: 6),
+              Container(width: 32, height: 2, color: gold),
             ],
           ),
         );
-}
-
-/// Draws a sheet, card or cover with its shadow.
-void _object(
-  Canvas canvas,
-  Rect rect,
-  Color color, {
-  double radius = 4,
-  double turn = 0,
-}) {
-  canvas
-    ..save()
-    ..translate(rect.center.dx, rect.center.dy)
-    ..rotate(turn);
-  final shape = RRect.fromRectAndRadius(
-    Rect.fromCenter(
-      center: Offset.zero,
-      width: rect.width,
-      height: rect.height,
-    ),
-    Radius.circular(radius),
-  );
-  canvas
-    ..drawRRect(
-      shape.shift(const Offset(2, 4)),
-      Paint()
-        ..color = const Color(0x55000000)
-        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 4),
-    )
-    ..drawRRect(
-      shape,
-      Paint()..shader = sheen(color).createShader(shape.outerRect),
-    )
-    ..restore();
-}
-
-class _ArtPainter extends CustomPainter {
-  _ArtPainter(this.art);
-  final BannerArt art;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final h = size.height;
-    canvas.translate(0, (h - 100) / 2);
-    final line = Paint()
-      ..color = const Color(0x66382a18)
-      ..strokeWidth = 2;
-    void lines(double x, double y, double w, int count) {
-      for (var i = 0; i < count; i++) {
-        canvas.drawLine(
-          Offset(x, y + i * 7),
-          Offset(x + (i == count - 1 ? w * .6 : w), y + i * 7),
-          line,
-        );
-      }
-    }
-
-    switch (art) {
-      case BannerArt.folder:
-        _object(
-          canvas,
-          const Rect.fromLTWH(24, 16, 82, 74),
-          manila,
-          turn: -.08,
-        );
-        _object(canvas, const Rect.fromLTWH(38, 12, 60, 72), chalk, turn: .06);
-        lines(48, 30, 40, 5);
-        _object(
-          canvas,
-          const Rect.fromLTWH(20, 48, 90, 46),
-          manila,
-          turn: -.03,
-        );
-        canvas.drawCircle(
-          const Offset(88, 72),
-          11,
-          Paint()
-            ..color = bad
-            ..style = PaintingStyle.stroke
-            ..strokeWidth = 3,
-        );
-      case BannerArt.calendar:
-        _object(canvas, const Rect.fromLTWH(26, 16, 84, 74), chalk, turn: .05);
-        _object(canvas, const Rect.fromLTWH(26, 16, 84, 18), bad, turn: .05);
-        for (var row = 0; row < 3; row++) {
-          for (var col = 0; col < 5; col++) {
-            _object(
-              canvas,
-              Rect.fromLTWH(34 + col * 14, 42 + row * 14 + col * .7, 10, 10),
-              row == 1 && col == 2 ? coral : panelDark,
-              radius: 2,
-            );
-          }
-        }
-        for (var x = 42.0; x < 105; x += 18) {
-          _object(
-            canvas,
-            Rect.fromLTWH(x, 8, 5, 16),
-            const Color(0xff1a1410),
-            radius: 3,
-          );
-        }
-      case BannerArt.passport:
-        _object(
-          canvas,
-          const Rect.fromLTWH(36, 12, 62, 80),
-          burgundy,
-          turn: .1,
-        );
-        final gilt = Paint()
-          ..color = butter
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 1.6;
-        const globe = Offset(67, 50);
-        canvas
-          ..drawCircle(globe, 15, gilt)
-          ..drawOval(
-            Rect.fromCenter(center: globe, width: 14, height: 30),
-            gilt,
-          )
-          ..drawLine(const Offset(52, 50), const Offset(82, 50), gilt)
-          ..drawLine(const Offset(52, 76), const Offset(80, 79), gilt);
-      case BannerArt.people:
-        for (final (at, color) in const [
-          (Offset(48, 46), sky),
-          (Offset(92, 40), butter),
-          (Offset(72, 66), mint),
-        ]) {
-          _object(
-            canvas,
-            Rect.fromCircle(center: at, radius: 19),
-            color,
-            radius: 19,
-          );
-          final face = Paint()..color = const Color(0x99382a18);
-          canvas
-            ..drawCircle(at + const Offset(0, -4), 6, face)
-            ..drawArc(
-              Rect.fromCenter(
-                center: at + const Offset(0, 13),
-                width: 22,
-                height: 18,
-              ),
-              pi,
-              pi,
-              true,
-              face,
-            );
-        }
-    }
-  }
-
-  @override
-  bool shouldRepaint(covariant _ArtPainter old) => old.art != art;
 }
 
 /// An invented skyline for one destination, under an evening-to-day sky.

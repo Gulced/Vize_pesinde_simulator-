@@ -64,7 +64,7 @@ class CoachCard extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.fromLTRB(10, 4, 12, 8),
       padding: const EdgeInsets.all(10),
-      decoration: card(mint),
+      decoration: card(panelDark),
       // Short screens scroll the words; the buttons stay where they are.
       constraints: BoxConstraints(
         maxHeight: max(150, MediaQuery.sizeOf(context).height * .28),

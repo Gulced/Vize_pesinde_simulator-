@@ -101,7 +101,7 @@ class CharacterPicker extends StatelessWidget {
   ) => GestureDetector(
     onTap: () => Navigator.pop(context, person),
     child: Container(
-      decoration: card(color),
+      decoration: card(panel),
       clipBehavior: Clip.antiAlias,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

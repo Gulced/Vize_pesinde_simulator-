@@ -84,11 +84,7 @@ class CalendarTab extends StatelessWidget {
     final first = today - (today - 1) % 7;
     return TabList(
       children: [
-        PageBanner(
-          title: l.tabCalendar,
-          art: BannerArt.calendar,
-          color: const Color(0xff5c7350),
-        ),
+        PageBanner(title: l.tabCalendar),
         sectionTitle(l.nextFourWeeks),
         for (var week = 0; week < 4; week++)
           Row(

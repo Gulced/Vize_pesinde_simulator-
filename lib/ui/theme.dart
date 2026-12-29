@@ -52,22 +52,13 @@ List<BoxShadow> lift([double by = 3]) => [
   ),
 ];
 
-/// A surface catching light from above.
-LinearGradient sheen(Color color) => LinearGradient(
-  begin: Alignment.topLeft,
-  end: Alignment.bottomRight,
-  colors: [
-    Color.lerp(color, Colors.white, .07)!,
-    Color.lerp(color, Colors.black, .14)!,
-  ],
-);
-
-BoxDecoration card(Color color, {double radius = 14, double by = 3}) =>
+/// A flat surface with a hairline edge. [by] lifts it off the page a little.
+BoxDecoration card(Color color, {double radius = 12, double by = 0}) =>
     BoxDecoration(
-      gradient: sheen(color),
+      color: color,
       borderRadius: BorderRadius.circular(radius),
-      border: Border.all(color: const Color(0x1fffffff)),
-      boxShadow: lift(by),
+      border: Border.all(color: const Color(0x17ffffff)),
+      boxShadow: by == 0 ? null : lift(by / 2),
     );
 
 ThemeData printTheme() {
@@ -243,7 +234,7 @@ Widget meter(String label, int value, {Color color = teal, String? hint}) =>
               heightFactor: 1,
               child: DecoratedBox(
                 decoration: BoxDecoration(
-                  gradient: sheen(color),
+                  color: color,
                   borderRadius: BorderRadius.circular(8),
                 ),
               ),
