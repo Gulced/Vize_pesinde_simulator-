@@ -24,7 +24,7 @@ Nothing here has been submitted. Fields marked **you** need the account owner.
 
 ## Still needed
 - **you:** Apple Developer membership, and a bundle identifier of your own to
-  replace `com.example.visaQuest` (it cannot change after the first upload)
+  register `com.gulcedurukoc.vizepesinde` (it cannot change after the first upload)
 - **you:** host `PRIVACY.md` at a public address; give a support address
 - **you:** signing, upload and submission
 - Screenshots: 6.9" iPhone and 13" iPad, to be captured from the final design
