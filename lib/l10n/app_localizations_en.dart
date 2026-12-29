@@ -1224,7 +1224,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reviewNote =>
-      'Keep playing meanwhile; the clock runs even with the app closed. Watching is never required.';
+      'Keep playing meanwhile; the clock runs even with the app closed. The video that shortens the wait is optional.';
 
   @override
   String get reviewReady => 'The decision is ready.';
@@ -1232,11 +1232,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String boostAd(String time) {
     return 'Watch a video: −$time';
-  }
-
-  @override
-  String boostPremium(String time) {
-    return 'Speed up: −$time';
   }
 
   @override
@@ -1266,4 +1261,18 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get whatsNewBody =>
       '• Visa types: tourist, business, family visit, study\n• A fork after a refusal, with appeals\n• Passport stamps and your career path\n• Decisions now take real time\n• New opening, calmer design and euros';
+
+  @override
+  String get offlineTitle => 'An internet connection is needed';
+
+  @override
+  String get offlineBody =>
+      'Visa Quest is free thanks to adverts; connect to play. Your progress is saved.';
+
+  @override
+  String get breakNote => 'An advert plays before the envelope opens.';
+
+  @override
+  String get adviceReview =>
+      'Your decision is on its way. Meanwhile, get on with your life.';
 }

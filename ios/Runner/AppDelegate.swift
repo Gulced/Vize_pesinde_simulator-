@@ -1,12 +1,14 @@
 import AudioToolbox
 import AVFoundation
 import Flutter
+import Network
 import UIKit
 import UserNotifications
 
 @main
 @objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate {
   private var music: AVAudioPlayer?
+  private let path = NWPathMonitor()
 
   override func application(
     _ application: UIApplication,
@@ -80,6 +82,12 @@ import UserNotifications
         result(nil)
       default: result(FlutterMethodNotImplemented)
       }
+    }
+    path.start(queue: DispatchQueue(label: "visa_quest.network"))
+    let network = FlutterMethodChannel(name: "visa_quest/network", binaryMessenger: registrar.messenger())
+    network.setMethodCallHandler { [weak self] call, result in
+      guard call.method == "online" else { result(FlutterMethodNotImplemented); return }
+      result(self?.path.currentPath.status == .satisfied)
     }
     let channel = FlutterMethodChannel(name: "visa_quest/storage", binaryMessenger: registrar.messenger())
     channel.setMethodCallHandler { call, result in

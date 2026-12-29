@@ -2261,7 +2261,7 @@ abstract class AppLocalizations {
   /// No description provided for @reviewNote.
   ///
   /// In en, this message translates to:
-  /// **'Keep playing meanwhile; the clock runs even with the app closed. Watching is never required.'**
+  /// **'Keep playing meanwhile; the clock runs even with the app closed. The video that shortens the wait is optional.'**
   String get reviewNote;
 
   /// No description provided for @reviewReady.
@@ -2275,12 +2275,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Watch a video: −{time}'**
   String boostAd(String time);
-
-  /// No description provided for @boostPremium.
-  ///
-  /// In en, this message translates to:
-  /// **'Speed up: −{time}'**
-  String boostPremium(String time);
 
   /// No description provided for @boostNote.
   ///
@@ -2329,6 +2323,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'• Visa types: tourist, business, family visit, study\n• A fork after a refusal, with appeals\n• Passport stamps and your career path\n• Decisions now take real time\n• New opening, calmer design and euros'**
   String get whatsNewBody;
+
+  /// No description provided for @offlineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'An internet connection is needed'**
+  String get offlineTitle;
+
+  /// No description provided for @offlineBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Visa Quest is free thanks to adverts; connect to play. Your progress is saved.'**
+  String get offlineBody;
+
+  /// No description provided for @breakNote.
+  ///
+  /// In en, this message translates to:
+  /// **'An advert plays before the envelope opens.'**
+  String get breakNote;
+
+  /// No description provided for @adviceReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Your decision is on its way. Meanwhile, get on with your life.'**
+  String get adviceReview;
 }
 
 class _AppLocalizationsDelegate

@@ -27,7 +27,7 @@ class WaitingCard extends StatefulWidget {
   });
   final Review review;
   final DateTime Function() clock;
-  final RewardedAds ads;
+  final Ads ads;
   final VoidCallback? onBoost, onRemind, onOpen;
 
   @override
@@ -91,6 +91,13 @@ class _WaitingCardState extends State<WaitingCard> {
           if (ready) ...[
             const SizedBox(height: 8),
             Text(l.reviewReady),
+            if (widget.ads is! NoAds) ...[
+              const SizedBox(height: 4),
+              Text(
+                l.breakNote,
+                style: const TextStyle(color: muted, fontSize: 12),
+              ),
+            ],
             const SizedBox(height: 10),
             FilledButton(onPressed: widget.onOpen, child: Text(l.openEnvelope)),
           ] else ...[
@@ -110,14 +117,8 @@ class _WaitingCardState extends State<WaitingCard> {
               const SizedBox(height: 10),
               OutlinedButton.icon(
                 onPressed: widget.onBoost,
-                icon: Icon(
-                  widget.ads.premium ? Icons.bolt : Icons.play_circle_outline,
-                ),
-                label: Text(
-                  widget.ads.premium
-                      ? l.boostPremium(clockText(review.saving(now)))
-                      : l.boostAd(clockText(review.saving(now))),
-                ),
+                icon: const Icon(Icons.play_circle_outline),
+                label: Text(l.boostAd(clockText(review.saving(now)))),
               ),
               Text(
                 l.boostNote(Waits.maxBoosts - review.boosts),

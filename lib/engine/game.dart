@@ -25,6 +25,7 @@ enum ActionId {
 
 /// The single most useful thing to do now; the UI turns it into a hint.
 enum Advice {
+  review,
   noLeave,
   travel,
   event,
@@ -618,6 +619,7 @@ class GameEngine {
     if (state.activeEvent != null) return Advice.event;
     if (travelling) return Advice.travel;
     if (state.applied) return Advice.plan;
+    if (state.review != null) return Advice.review;
     final appointment = state.appointmentDay;
     if (appointment == state.day) return Advice.attend;
     if (state.energy < 20) return Advice.rest;

@@ -8,6 +8,7 @@ import 'package:visa_quest/engine/game.dart';
 import 'package:visa_quest/engine/routes.dart';
 import 'package:visa_quest/engine/save_codec.dart';
 import 'package:visa_quest/main.dart';
+import 'package:visa_quest/network.dart';
 
 import 'support.dart';
 
@@ -35,12 +36,18 @@ GameEngine _underReview() {
   return g;
 }
 
-class _Ads implements RewardedAds {
-  int shown = 0;
+class _Network implements Network {
+  bool up = true;
+  @override
+  Future<bool> online() async => up;
+}
+
+class _Ads implements Ads {
+  int shown = 0, breaks = 0;
   @override
   bool get available => true;
   @override
-  bool get premium => false;
+  Future<void> showBreak() async => breaks++;
   @override
   Future<bool> show() async {
     shown++;
@@ -61,6 +68,10 @@ void main() {
       expect(g.collect(_start.add(_ten))!.result, review.result);
       expect(g.state.review, isNull);
       expect(g.state.history.last.key, review.result);
+    });
+
+    test('advice is to wait, not to book again', () {
+      expect(_underReview().advice, Advice.review);
     });
 
     test('the game calendar runs on by itself meanwhile', () {
@@ -102,7 +113,7 @@ void main() {
     final ads = _Ads();
     final store = playedStore()
       ..values['visa_quest.slot.1'] = SaveCodec.encode(_underReview().state);
-    Widget app(RewardedAds provider) => VisaQuest(
+    Widget app(Ads provider) => VisaQuest(
       store: store,
       catalog: _routes,
       characters: CharacterCatalog.fromJson(_read('characters')),
@@ -130,9 +141,36 @@ void main() {
     // The card may have scrolled just above the screen.
     await tester.ensureVisible(find.text('Zarfı aç', skipOffstage: false));
     await tester.pumpAndSettle();
+    expect(ads.breaks, 0);
     await tester.tap(find.text('Zarfı aç'));
     await tester.pumpAndSettle();
+    // One advert stands between the player and the envelope.
+    expect(ads.breaks, 1);
     expect(find.text('Devam'), findsNothing); // Still sealed in the dialog.
     expect(find.text('Zarfı aç'), findsOneWidget);
+  });
+
+  testWidgets('without a connection the game stops until it returns', (
+    tester,
+  ) async {
+    final network = _Network()..up = false;
+    await tester.pumpWidget(
+      VisaQuest(
+        store: playedStore(),
+        catalog: _routes,
+        characters: CharacterCatalog.fromJson(_read('characters')),
+        network: network,
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('İnternet bağlantısı gerekli'), findsOneWidget);
+    // Nothing underneath can be pressed.
+    expect(find.text('Belgeler').hitTestable(), findsNothing);
+
+    network.up = true;
+    await tester.pump(const Duration(seconds: 3));
+    await tester.pumpAndSettle();
+    expect(find.text('İnternet bağlantısı gerekli'), findsNothing);
+    expect(find.text('Belgeler').hitTestable(), findsOneWidget);
   });
 }

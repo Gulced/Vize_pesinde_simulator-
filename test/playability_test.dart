@@ -41,6 +41,7 @@ void _followAdvice(GameEngine g) {
     case Advice.book:
       if (!g.decide(ActionId.earlyAppointment, id)) g.advance();
     case Advice.wait:
+    case Advice.review:
       g.advanceToNext();
   }
 }

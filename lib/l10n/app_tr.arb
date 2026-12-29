@@ -710,10 +710,9 @@
   "reviewStory": "Oyun içi süre",
   "reviewStoryDays": "{days} gün",
   "reviewReal": "Gerçek bekleme",
-  "reviewNote": "Bu sırada oynamaya devam edebilirsin; uygulama kapalıyken de süre işler. Reklam izlemek zorunlu değil.",
+  "reviewNote": "Bu sırada oynamaya devam edebilirsin; uygulama kapalıyken de süre işler. Süreyi kısaltan video isteğe bağlıdır.",
   "reviewReady": "Karar hazır.",
   "boostAd": "Video izle: −{time}",
-  "boostPremium": "Hızlandır: −{time}",
   "boostNote": "Yalnızca süreyi kısaltır, sonucu değiştirmez. Kalan hak: {left}.",
   "remindMe": "Hazır olunca haber ver",
   "reminderSet": "Bildirim kuruldu",
@@ -736,18 +735,15 @@
       }
     }
   },
-  "@boostPremium": {
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
   "@boostNote": {
     "placeholders": {
       "left": {
         "type": "int"
       }
     }
-  }
+  },
+  "offlineTitle": "İnternet bağlantısı gerekli",
+  "offlineBody": "Vize Peşinde reklamlarla ücretsiz; oynamak için internete bağlan. İlerlemen kayıtlı.",
+  "breakNote": "Zarf açılmadan önce bir reklam gösterilir.",
+  "adviceReview": "Kararın yolda. Beklerken başka işlerine bakabilirsin."
 }

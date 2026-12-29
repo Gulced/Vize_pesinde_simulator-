@@ -6,6 +6,8 @@ import 'package:flutter/services.dart';
 import 'audio/music.dart';
 import 'audio/sound.dart';
 import 'ads.dart';
+import 'network.dart';
+import 'ui/online_gate.dart';
 import 'admob_ads.dart';
 import 'engine/waits.dart';
 import 'reminders.dart';
@@ -65,10 +67,12 @@ class VisaQuest extends StatefulWidget {
     this.clock = DateTime.now,
     this.ads = const NoAds(),
     this.reminders = const SystemReminders(),
+    this.network = const SystemNetwork(),
   });
+  final Network network;
   final Waits waits;
   final DateTime Function() clock;
-  final RewardedAds ads;
+  final Ads ads;
   final Reminders reminders;
   final SoundPlayer? sound;
   final MusicPlayer? music;
@@ -93,17 +97,20 @@ class _VisaQuestState extends State<VisaQuest> {
     supportedLocales: AppLocalizations.supportedLocales,
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     theme: printTheme(),
-    builder: (context, child) => Stack(
-      children: [
-        child!,
-        if (intro)
-          Positioned.fill(
-            child: Splash(
-              key: const Key('intro'),
-              onDone: () => setState(() => intro = false),
+    builder: (context, child) => OnlineGate(
+      network: widget.network,
+      child: Stack(
+        children: [
+          child!,
+          if (intro)
+            Positioned.fill(
+              child: Splash(
+                key: const Key('intro'),
+                onDone: () => setState(() => intro = false),
+              ),
             ),
-          ),
-      ],
+        ],
+      ),
     ),
     home: Dashboard(
       music: widget.music,
@@ -140,7 +147,7 @@ class Dashboard extends StatefulWidget {
   });
   final Waits waits;
   final DateTime Function() clock;
-  final RewardedAds ads;
+  final Ads ads;
   final Reminders reminders;
   final SoundPlayer? sound;
   final MusicPlayer? music;
@@ -480,7 +487,7 @@ class _DashboardState extends State<Dashboard> {
   Future<void> boostWait() async {
     if (busy || dirty || game.state.review == null) return;
     final running = game;
-    if (!widget.ads.premium && !await widget.ads.show()) return;
+    if (!await widget.ads.show()) return;
     if (!mounted || running != game || !game.boost(widget.clock())) return;
     final review = game.state.review!;
     if (review.remind) await remind(review.remaining(widget.clock()));
@@ -513,8 +520,16 @@ class _DashboardState extends State<Dashboard> {
     persist();
   }
 
+  bool opening = false;
+
   Future<void> openReview() async {
-    if (busy || dirty) return;
+    if (busy || dirty || opening) return;
+    final running = game;
+    if (!(game.state.review?.ready(widget.clock()) ?? false)) return;
+    opening = true;
+    await widget.ads.showBreak();
+    opening = false;
+    if (!mounted || running != game) return;
     final review = game.collect(widget.clock());
     if (review == null) return;
     widget.reminders.cancel(reminderId);

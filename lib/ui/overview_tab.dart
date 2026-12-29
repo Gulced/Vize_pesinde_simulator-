@@ -33,6 +33,7 @@ class OverviewContent {
               ),
       Advice.book => v.l.adviceBook,
       Advice.wait => v.l.adviceWait,
+      Advice.review => v.l.adviceReview,
     };
   }
 

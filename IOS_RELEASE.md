@@ -10,7 +10,8 @@ The scaffold has iOS files and a placeholder `com.example` organization; choose 
 ## Ads
 `lib/admob_ads.dart` shows AdMob rewarded videos on iOS. Debug builds use
 Google's test unit. A release build shows **no ads** unless built with
-`--dart-define=ADMOB_REWARDED_IOS=<your unit id>`.
+both `--dart-define=ADMOB_REWARDED_IOS=<rewarded unit>` and
+`--dart-define=ADMOB_INTERSTITIAL_IOS=<interstitial unit>`.
 
 Before release:
 - **you:** AdMob account, app id and rewarded unit id
@@ -19,4 +20,6 @@ Before release:
 - add Google's `SKAdNetworkItems` to Info.plist
 - host `store/PRIVACY.md`; answer App Privacy and age rating for advertising
 
-Ad-free premium (not built) needs `in_app_purchase` and an App Store Connect product.
+The interstitial before a decision is the only unskippable advert; AdMob policy
+forbids forcing rewarded ones. There is no premium. The game is online only
+(`lib/network.dart`): say so in the store description and review notes.

@@ -14,7 +14,7 @@ Numbers have only been checked by simulation, not by human players. A simulated 
 Printed paper-and-ink look (`lib/ui/theme.dart`): hand-inked portraits, own icon set (`lib/ui/doodle_icon.dart`), character choice cards, animated room, invented world map, result stamp, app icon drawn from code. Fonts are iOS system fonts (American Typewriter, Avenir Next); web and Android fall back to their own. Nothing downloaded. Animations stop when reduced motion is on. TR/EN parity for implemented content.
 
 ## Tests
-191 pass, analyze clean, web build succeeds. See TEST_REPORT.md.
+194 pass, analyze clean, web build succeeds. See TEST_REPORT.md.
 
 ## iOS and App Store
 Xcode 27.3 installed. Debug build runs on the iPhone 18 Pro simulator; save survives relaunch. Never run on a physical device; iOS sound not listened to. Bundle ID is a placeholder, no signing. See IOS_RELEASE.md. Never publish without explicit authorization.
@@ -34,5 +34,5 @@ Visa types, the refusal fork with appeals, passport stamps and the career path
 slot dialog and rejection letter checked on the iPhone simulator. Not checked: iPad,
 a physical device, a human playtest.
 Real-time waits, local notifications (delivery not yet seen), What's new, save 12.
-AdMob rewarded video runs with test ids (see IOS_RELEASE.md); premium is an interface only; the no-ads note in the original brief was
+AdMob rewarded video runs with test ids (see IOS_RELEASE.md); there is no premium (owner's choice, 2026-12-29), an interstitial precedes each decision and the game is online only; the no-ads note in the original brief was
 changed by the owner on 2026-12-29. iPad overview and character page checked.

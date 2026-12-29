@@ -6,17 +6,17 @@ Nothing here has been submitted. Fields marked **you** need the account owner.
 - Ad: Vize Peşinde
 - Alt başlık: Kurgu vize ve hayat oyunu
 - Anahtar kelimeler: simülasyon,yönetim,karar,seyahat,pasaport,hikaye,kariyer,strateji
-- Açıklama: Vize Peşinde tamamen kurgu bir yönetim oyunudur. İşini, paranı, enerjini ve ailenle ilişkilerini yönetirken dosyanı hazırla, görüşmeye gir ve kararını bekle. Her karar sonraki yolunu değiştirir. Gerçek vize süreçleri hakkında bilgi vermez.
+- Açıklama: Vize Peşinde tamamen kurgu bir yönetim oyunudur. İşini, paranı, enerjini ve ailenle ilişkilerini yönetirken dosyanı hazırla, görüşmeye gir ve kararını bekle. Her karar sonraki yolunu değiştirir. Gerçek vize süreçleri hakkında bilgi vermez. Reklam içerir ve internet bağlantısı gerektirir.
 
 ## English
 - Name: Visa Quest
 - Subtitle: A fictional visa life sim
 - Keywords: simulation,management,choices,travel,passport,story,career,strategy
-- Description: Visa Quest is an entirely fictional management game. Juggle work, money, energy and family while you build your file, sit the interview and wait for the answer. Every decision changes what comes next. It tells you nothing about real visa procedures.
+- Description: Visa Quest is an entirely fictional management game. Juggle work, money, energy and family while you build your file, sit the interview and wait for the answer. Every decision changes what comes next. It tells you nothing about real visa procedures. Contains ads and needs an internet connection.
 
 ## Settings
 - Primary category: Games / Simulation
-- Price: free, with optional rewarded video ads; no in-app purchases yet
+- Price: free, with optional rewarded video ads; no in-app purchases; needs an internet connection
 - Age rating questionnaire: no violence, gambling or user content; declare that it shows advertising
 - App Privacy: declare what the Google Mobile Ads SDK collects (see Google's
   "data disclosure" page for iOS); "Data Not Collected" no longer applies

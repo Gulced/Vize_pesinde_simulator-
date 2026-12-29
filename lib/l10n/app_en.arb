@@ -710,10 +710,9 @@
   "reviewStory": "Time in the story",
   "reviewStoryDays": "{days} days",
   "reviewReal": "Real waiting time",
-  "reviewNote": "Keep playing meanwhile; the clock runs even with the app closed. Watching is never required.",
+  "reviewNote": "Keep playing meanwhile; the clock runs even with the app closed. The video that shortens the wait is optional.",
   "reviewReady": "The decision is ready.",
   "boostAd": "Watch a video: −{time}",
-  "boostPremium": "Speed up: −{time}",
   "boostNote": "Shortens the wait only, never the result. Left: {left}.",
   "remindMe": "Tell me when it is ready",
   "reminderSet": "Reminder set",
@@ -736,18 +735,15 @@
       }
     }
   },
-  "@boostPremium": {
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
   "@boostNote": {
     "placeholders": {
       "left": {
         "type": "int"
       }
     }
-  }
+  },
+  "offlineTitle": "An internet connection is needed",
+  "offlineBody": "Visa Quest is free thanks to adverts; connect to play. Your progress is saved.",
+  "breakNote": "An advert plays before the envelope opens.",
+  "adviceReview": "Your decision is on its way. Meanwhile, get on with your life."
 }

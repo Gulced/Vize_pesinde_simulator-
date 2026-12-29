@@ -1220,7 +1220,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get reviewNote =>
-      'Bu sırada oynamaya devam edebilirsin; uygulama kapalıyken de süre işler. Reklam izlemek zorunlu değil.';
+      'Bu sırada oynamaya devam edebilirsin; uygulama kapalıyken de süre işler. Süreyi kısaltan video isteğe bağlıdır.';
 
   @override
   String get reviewReady => 'Karar hazır.';
@@ -1228,11 +1228,6 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String boostAd(String time) {
     return 'Video izle: −$time';
-  }
-
-  @override
-  String boostPremium(String time) {
-    return 'Hızlandır: −$time';
   }
 
   @override
@@ -1262,4 +1257,18 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get whatsNewBody =>
       '• Vize türleri: turist, iş, aile ziyareti, öğrenci\n• Ret sonrası yol ayrımı ve itiraz\n• Pasaport damgaları ve kariyer yolu\n• Kararlar artık gerçek zamanla bekliyor\n• Yeni açılış, sade tasarım ve euro';
+
+  @override
+  String get offlineTitle => 'İnternet bağlantısı gerekli';
+
+  @override
+  String get offlineBody =>
+      'Vize Peşinde reklamlarla ücretsiz; oynamak için internete bağlan. İlerlemen kayıtlı.';
+
+  @override
+  String get breakNote => 'Zarf açılmadan önce bir reklam gösterilir.';
+
+  @override
+  String get adviceReview =>
+      'Kararın yolda. Beklerken başka işlerine bakabilirsin.';
 }

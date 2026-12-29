@@ -1,22 +1,23 @@
-/// Where rewarded videos come from. A boost only ever shortens a wait.
-abstract class RewardedAds {
-  /// False hides every offer to watch.
+/// Where adverts come from. Neither kind ever touches a result.
+abstract class Ads {
+  /// True while a rewarded video is ready; false hides the offer.
   bool get available;
 
-  /// A premium player gets the same boost without a video.
-  bool get premium;
-
-  /// Completes true only if the video was watched to the reward.
+  /// An optional video. Completes true only if watched to the reward.
   Future<bool> show();
+
+  /// The advert every player sees at a natural pause, before an envelope.
+  /// Completes when it is closed, or at once if there is none to show.
+  Future<void> showBreak();
 }
 
-/// Used until an ad service is wired in.
-class NoAds implements RewardedAds {
+/// Where no ad service exists.
+class NoAds implements Ads {
   const NoAds();
   @override
   bool get available => false;
   @override
-  bool get premium => false;
-  @override
   Future<bool> show() async => false;
+  @override
+  Future<void> showBreak() async {}
 }
