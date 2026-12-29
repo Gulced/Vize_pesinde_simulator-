@@ -257,14 +257,14 @@ class _DeskPainter extends CustomPainter {
         book.center,
         7,
         Paint()
-          ..color = gold
+          ..color = accent
           ..style = PaintingStyle.stroke
           ..strokeWidth = 1.5,
       );
       canvas.drawLine(
         Offset(book.center.dx - 7, book.center.dy),
         Offset(book.center.dx + 7, book.center.dy),
-        Paint()..color = gold,
+        Paint()..color = accent,
       );
     }
     // Mug with rising steam.

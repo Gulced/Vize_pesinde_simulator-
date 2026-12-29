@@ -170,8 +170,8 @@ class LifeTab extends StatelessWidget {
         sectionTitle(l.workAndTies),
         meter(l.performance, s.performance, hint: l.performanceHint),
         meter(l.relationship, s.relationship, hint: l.relationshipHint),
-        meter(l.familyTie, s.family, color: gold, hint: l.familyHint),
-        meter(l.friendTie, s.friend, color: gold, hint: l.friendHint),
+        meter(l.familyTie, s.family, color: accent, hint: l.familyHint),
+        meter(l.friendTie, s.friend, color: accent, hint: l.friendHint),
         sectionTitle(l.historyCharts),
         for (final (title, value) in <(String, int Function(Sample))>[
           (l.balance, (s) => s.balance),
@@ -210,7 +210,7 @@ class LifeTab extends StatelessWidget {
         Card(
           color: panel,
           child: ListTile(
-            leading: const Icon(Icons.auto_awesome_outlined, color: gold),
+            leading: const Icon(Icons.auto_awesome_outlined, color: accent),
             title: Text(l.whatsNew),
             trailing: const Icon(Icons.chevron_right),
             onTap: () => showDialog<void>(

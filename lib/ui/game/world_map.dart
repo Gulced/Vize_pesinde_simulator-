@@ -75,7 +75,7 @@ class WorldMap extends StatelessWidget {
                           child: Container(
                             padding: const EdgeInsets.all(3),
                             decoration: BoxDecoration(
-                              color: visited.contains(id) ? gold : chalk,
+                              color: visited.contains(id) ? accent : chalk,
                               borderRadius: BorderRadius.circular(6),
                               border: Border.all(color: line, width: 1.4),
                               boxShadow: lift(2),
@@ -164,7 +164,7 @@ class _MapPainter extends CustomPainter {
         canvas.drawPath(
           metric.extractPath(d, d + 4),
           Paint()
-            ..color = gold.withValues(alpha: .7)
+            ..color = accent.withValues(alpha: .7)
             ..style = PaintingStyle.stroke
             ..strokeWidth = 1.2,
         );
@@ -172,7 +172,7 @@ class _MapPainter extends CustomPainter {
       final along = metric.getTangentForOffset(
         metric.length * ((phase + i / pins.length) % 1),
       )!;
-      canvas.drawCircle(along.position, 3.2, Paint()..color = gold);
+      canvas.drawCircle(along.position, 3.2, Paint()..color = accent);
     }
     canvas.drawCircle(home, 6, Paint()..color = chalk);
     canvas.drawCircle(home, 3, Paint()..color = bad);

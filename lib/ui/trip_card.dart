@@ -82,7 +82,7 @@ class _TripPlannerState extends State<TripPlanner> {
             decoration: card(navy, radius: 12, by: 3),
             child: Row(
               children: [
-                const DoodleIcon(Doodle.plane, size: 36, fill: butter),
+                const DoodleIcon(Doodle.plane, size: 36, color: Colors.white),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Text(
@@ -91,7 +91,7 @@ class _TripPlannerState extends State<TripPlanner> {
                       fontFamily: displayFont,
                       fontSize: 21,
                       fontWeight: FontWeight.w700,
-                      color: ink,
+                      color: Colors.white,
                     ),
                   ),
                 ),

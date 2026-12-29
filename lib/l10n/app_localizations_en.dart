@@ -1286,4 +1286,58 @@ class AppLocalizationsEn extends AppLocalizations {
   String showAll(int count) {
     return 'Show all ($count)';
   }
+
+  @override
+  String get noteDay => 'The calendar won’t wait.';
+
+  @override
+  String get noteMoneyLow => 'Wallet on a diet.';
+
+  @override
+  String get noteMoneyMid => 'Getting by.';
+
+  @override
+  String get noteMoneyHigh => 'Wallet is smiling.';
+
+  @override
+  String get noteEnergyLow => 'Battery nearly flat.';
+
+  @override
+  String get noteEnergyMid => 'Tea would help.';
+
+  @override
+  String get noteEnergyHigh => 'Fresh as a daisy.';
+
+  @override
+  String get noteStressHigh => 'Dreaming of paperwork.';
+
+  @override
+  String get noteStressMid => 'A bit tense.';
+
+  @override
+  String get noteStressLow => 'Calm as a pond.';
+
+  @override
+  String get noteLeaveNone => 'The boss says no.';
+
+  @override
+  String get noteLeaveFew => 'Spend them wisely.';
+
+  @override
+  String get noteLeaveMany => 'Holiday in the air.';
+
+  @override
+  String get bagCalm => 'I’m ready. Wheels oiled.';
+
+  @override
+  String get bagHappy => 'At this rate you’ll take me along!';
+
+  @override
+  String get bagWorried => 'Deep breath. Even my zip is tense.';
+
+  @override
+  String get bagTired => 'Sleep, I’ll guard the papers. I can’t, but still.';
+
+  @override
+  String get bagSurprised => 'Uh-oh, something’s up!';
 }

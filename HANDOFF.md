@@ -36,3 +36,5 @@ a physical device, a human playtest.
 Real-time waits, local notifications (delivery not yet seen), What's new, save 12.
 AdMob rewarded video runs with test ids (see IOS_RELEASE.md); there is no premium (owner's choice, 2026-12-29), an interstitial precedes each decision and the game is online only; the no-ads note in the original brief was
 changed by the owner on 2026-12-29. iPad overview and character page checked.
+
+2026-12-29: travel-journal theme (see ART_DIRECTION, current look). Checked in the simulator: title page, overview, documents, calendar, character, people, event card, interview, trip planner, approval, overview during an appeal. Not looked at since the recolour: refusal letter, offline cover, country page, pickers for a new career. The interview screen shows the chance panel twice (older than this change).

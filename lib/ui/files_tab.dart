@@ -38,7 +38,7 @@ class FilesTab extends StatelessWidget {
         if (appointment != null)
           Text(
             l.onAppointmentDay(game.readinessOn(appointment)),
-            style: const TextStyle(color: gold),
+            style: const TextStyle(color: accent),
           ),
         const SizedBox(height: 10),
         if (!short)

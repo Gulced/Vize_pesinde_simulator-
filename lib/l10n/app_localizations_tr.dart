@@ -1282,4 +1282,58 @@ class AppLocalizationsTr extends AppLocalizations {
   String showAll(int count) {
     return 'Tümünü göster ($count)';
   }
+
+  @override
+  String get noteDay => 'Takvim beklemiyor.';
+
+  @override
+  String get noteMoneyLow => 'Cüzdan diyette.';
+
+  @override
+  String get noteMoneyMid => 'İdare eder.';
+
+  @override
+  String get noteMoneyHigh => 'Cüzdanın keyfi yerinde.';
+
+  @override
+  String get noteEnergyLow => 'Pil bitmek üzere.';
+
+  @override
+  String get noteEnergyMid => 'Bir çay iyi gider.';
+
+  @override
+  String get noteEnergyHigh => 'Turp gibisin.';
+
+  @override
+  String get noteStressHigh => 'Rüyanda evrak görüyorsun.';
+
+  @override
+  String get noteStressMid => 'Azıcık gerginsin.';
+
+  @override
+  String get noteStressLow => 'Keyfine diyecek yok.';
+
+  @override
+  String get noteLeaveNone => 'Patron kapıda bekliyor.';
+
+  @override
+  String get noteLeaveFew => 'İdareli kullan.';
+
+  @override
+  String get noteLeaveMany => 'Tatil kokusu var.';
+
+  @override
+  String get bagCalm => 'Ben hazırım, tekerleklerim yağlı.';
+
+  @override
+  String get bagHappy => 'Bu gidişle beni de götüreceksin!';
+
+  @override
+  String get bagWorried => 'Derin nefes. Fermuarım bile gerildi.';
+
+  @override
+  String get bagTired => 'Sen uyu, evraklara ben bakarım. Bakamam ama olsun.';
+
+  @override
+  String get bagSurprised => 'Eyvah, bir şeyler oluyor!';
 }

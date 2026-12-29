@@ -2365,6 +2365,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Show all ({count})'**
   String showAll(int count);
+
+  /// No description provided for @noteDay.
+  ///
+  /// In en, this message translates to:
+  /// **'The calendar won’t wait.'**
+  String get noteDay;
+
+  /// No description provided for @noteMoneyLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Wallet on a diet.'**
+  String get noteMoneyLow;
+
+  /// No description provided for @noteMoneyMid.
+  ///
+  /// In en, this message translates to:
+  /// **'Getting by.'**
+  String get noteMoneyMid;
+
+  /// No description provided for @noteMoneyHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'Wallet is smiling.'**
+  String get noteMoneyHigh;
+
+  /// No description provided for @noteEnergyLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Battery nearly flat.'**
+  String get noteEnergyLow;
+
+  /// No description provided for @noteEnergyMid.
+  ///
+  /// In en, this message translates to:
+  /// **'Tea would help.'**
+  String get noteEnergyMid;
+
+  /// No description provided for @noteEnergyHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'Fresh as a daisy.'**
+  String get noteEnergyHigh;
+
+  /// No description provided for @noteStressHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'Dreaming of paperwork.'**
+  String get noteStressHigh;
+
+  /// No description provided for @noteStressMid.
+  ///
+  /// In en, this message translates to:
+  /// **'A bit tense.'**
+  String get noteStressMid;
+
+  /// No description provided for @noteStressLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Calm as a pond.'**
+  String get noteStressLow;
+
+  /// No description provided for @noteLeaveNone.
+  ///
+  /// In en, this message translates to:
+  /// **'The boss says no.'**
+  String get noteLeaveNone;
+
+  /// No description provided for @noteLeaveFew.
+  ///
+  /// In en, this message translates to:
+  /// **'Spend them wisely.'**
+  String get noteLeaveFew;
+
+  /// No description provided for @noteLeaveMany.
+  ///
+  /// In en, this message translates to:
+  /// **'Holiday in the air.'**
+  String get noteLeaveMany;
+
+  /// No description provided for @bagCalm.
+  ///
+  /// In en, this message translates to:
+  /// **'I’m ready. Wheels oiled.'**
+  String get bagCalm;
+
+  /// No description provided for @bagHappy.
+  ///
+  /// In en, this message translates to:
+  /// **'At this rate you’ll take me along!'**
+  String get bagHappy;
+
+  /// No description provided for @bagWorried.
+  ///
+  /// In en, this message translates to:
+  /// **'Deep breath. Even my zip is tense.'**
+  String get bagWorried;
+
+  /// No description provided for @bagTired.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep, I’ll guard the papers. I can’t, but still.'**
+  String get bagTired;
+
+  /// No description provided for @bagSurprised.
+  ///
+  /// In en, this message translates to:
+  /// **'Uh-oh, something’s up!'**
+  String get bagSurprised;
 }
 
 class _AppLocalizationsDelegate

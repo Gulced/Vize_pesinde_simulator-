@@ -755,5 +755,23 @@
         "type": "int"
       }
     }
-  }
+  },
+  "noteDay": "The calendar won’t wait.",
+  "noteMoneyLow": "Wallet on a diet.",
+  "noteMoneyMid": "Getting by.",
+  "noteMoneyHigh": "Wallet is smiling.",
+  "noteEnergyLow": "Battery nearly flat.",
+  "noteEnergyMid": "Tea would help.",
+  "noteEnergyHigh": "Fresh as a daisy.",
+  "noteStressHigh": "Dreaming of paperwork.",
+  "noteStressMid": "A bit tense.",
+  "noteStressLow": "Calm as a pond.",
+  "noteLeaveNone": "The boss says no.",
+  "noteLeaveFew": "Spend them wisely.",
+  "noteLeaveMany": "Holiday in the air.",
+  "bagCalm": "I’m ready. Wheels oiled.",
+  "bagHappy": "At this rate you’ll take me along!",
+  "bagWorried": "Deep breath. Even my zip is tense.",
+  "bagTired": "Sleep, I’ll guard the papers. I can’t, but still.",
+  "bagSurprised": "Uh-oh, something’s up!"
 }

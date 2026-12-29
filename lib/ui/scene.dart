@@ -82,7 +82,7 @@ class _ScenePainter extends CustomPainter {
         Paint()..color = i == 0 ? good : line,
       );
     }
-    _fill(canvas, Rect.fromLTWH(0, h - 9, w, 9), gold);
+    _fill(canvas, Rect.fromLTWH(0, h - 9, w, 9), accent);
   }
 
   void _city(Canvas canvas, Size size) {

@@ -755,5 +755,23 @@
         "type": "int"
       }
     }
-  }
+  },
+  "noteDay": "Takvim beklemiyor.",
+  "noteMoneyLow": "Cüzdan diyette.",
+  "noteMoneyMid": "İdare eder.",
+  "noteMoneyHigh": "Cüzdanın keyfi yerinde.",
+  "noteEnergyLow": "Pil bitmek üzere.",
+  "noteEnergyMid": "Bir çay iyi gider.",
+  "noteEnergyHigh": "Turp gibisin.",
+  "noteStressHigh": "Rüyanda evrak görüyorsun.",
+  "noteStressMid": "Azıcık gerginsin.",
+  "noteStressLow": "Keyfine diyecek yok.",
+  "noteLeaveNone": "Patron kapıda bekliyor.",
+  "noteLeaveFew": "İdareli kullan.",
+  "noteLeaveMany": "Tatil kokusu var.",
+  "bagCalm": "Ben hazırım, tekerleklerim yağlı.",
+  "bagHappy": "Bu gidişle beni de götüreceksin!",
+  "bagWorried": "Derin nefes. Fermuarım bile gerildi.",
+  "bagTired": "Sen uyu, evraklara ben bakarım. Bakamam ama olsun.",
+  "bagSurprised": "Eyvah, bir şeyler oluyor!"
 }

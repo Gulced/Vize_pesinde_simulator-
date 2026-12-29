@@ -67,7 +67,7 @@ class _Tile extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                DoodleIcon(action.icon, size: 30, color: open ? gold : muted),
+                DoodleIcon(action.icon, size: 30, color: open ? accent : muted),
                 const SizedBox(height: 8),
                 Text(
                   action.title,

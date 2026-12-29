@@ -103,7 +103,7 @@ class CrossroadsCard extends StatelessWidget {
           decoration: card(onTap == null ? panel : panelDark, by: 2),
           child: ListTile(
             enabled: onTap != null,
-            leading: Icon(icon, color: onTap == null ? muted : gold),
+            leading: Icon(icon, color: onTap == null ? muted : accent),
             title: Text(title),
             subtitle: Text(hint),
             trailing: const Icon(Icons.chevron_right),
@@ -193,7 +193,7 @@ class CareerPath extends StatelessWidget {
                           ? good
                           : e.key == 'rejected' || e.key == 'appealLost'
                           ? bad
-                          : gold,
+                          : accent,
                     ),
                     if (i < steps.length - 1 && i < 11)
                       Expanded(child: Container(width: 2, color: panelDark)),

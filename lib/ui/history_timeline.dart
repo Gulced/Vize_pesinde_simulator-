@@ -49,8 +49,8 @@ class _HistoryTimelineState extends State<HistoryTimeline> {
   }
 }
 
-const _air = Color(0xff8fb8ff), _rose = Color(0xffff9ab5);
-const _violet = Color(0xffb9a5ff);
+const _air = Color(0xff3f6fc4), _rose = Color(0xffa4506b);
+const _violet = Color(0xff7457c9);
 
 /// The picture and colour that tell an entry's kind at a glance. A key is the
 /// kind, sometimes followed by details after a colon.
@@ -64,11 +64,11 @@ const _violet = Color(0xffb9a5ff);
   'trip' || 'moment' || 'journey' || 'booking' => (Icons.flight_rounded, _air),
   'overtime' || 'manager' || 'warning' => (Icons.work_rounded, _violet),
   'raise' => (Icons.trending_up_rounded, good),
-  'income' || 'support' => (Icons.savings_rounded, gold),
+  'income' || 'support' => (Icons.savings_rounded, accent),
   'rest' => (Icons.bedtime_rounded, _air),
   'talk' => (Icons.chat_bubble_rounded, _rose),
   'event' || 'followup' => (Icons.bolt_rounded, _rose),
-  _ => (Icons.star_rounded, gold),
+  _ => (Icons.star_rounded, accent),
 };
 
 class TimelineRow extends StatelessWidget {

@@ -101,6 +101,8 @@ void main() {
       80,
       scrollable: find.byType(Scrollable).first,
     );
+    await tester.ensureVisible(find.byTooltip('Rota ayrıntıları'));
+    await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Rota ayrıntıları'));
     await tester.pumpAndSettle();
     final page = find.byType(Scrollable).last;

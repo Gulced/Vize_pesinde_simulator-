@@ -98,10 +98,10 @@ class _SplashState extends State<Splash> with SingleTickerProviderStateMixin {
                                                 fontSize: 62 * scale,
                                                 height: .98,
                                                 letterSpacing: 4,
-                                                color: i == 0 ? chalk : gold,
+                                                color: i == 0 ? ink : accent,
                                                 shadows: const [
                                                   Shadow(
-                                                    color: Color(0x99000000),
+                                                    color: Color(0x2217656b),
                                                     blurRadius: 18,
                                                   ),
                                                 ],
@@ -117,7 +117,7 @@ class _SplashState extends State<Splash> with SingleTickerProviderStateMixin {
                                   l.splashTagline,
                                   textAlign: TextAlign.center,
                                   style: TextStyle(
-                                    color: chalk,
+                                    color: ink,
                                     fontSize: 15 * scale,
                                     letterSpacing: 1,
                                   ),
@@ -150,8 +150,8 @@ class _SplashState extends State<Splash> with SingleTickerProviderStateMixin {
                                       width: double.infinity,
                                       child: FilledButton(
                                         style: FilledButton.styleFrom(
-                                          backgroundColor: gold,
-                                          foregroundColor: paper,
+                                          backgroundColor: accent,
+                                          foregroundColor: Colors.white,
                                           minimumSize: const Size(48, 54),
                                         ),
                                         onPressed: widget.onDone,
@@ -168,7 +168,7 @@ class _SplashState extends State<Splash> with SingleTickerProviderStateMixin {
                                           textAlign: TextAlign.center,
                                           style: TextStyle(
                                             color: language == languages.first
-                                                ? const Color(0xffd5dbea)
+                                                ? ink
                                                 : muted,
                                             fontSize:
                                                 language == languages.first

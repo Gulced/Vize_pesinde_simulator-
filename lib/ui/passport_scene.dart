@@ -4,7 +4,10 @@ import 'package:flutter/material.dart';
 
 import 'theme.dart';
 
-/// A calm night-blue field with the faint lines of a globe.
+/// Gold leaf on the passport cover and the flight's dots.
+const _foil = Color(0xfff2c25b);
+
+/// A sea-mist field with the faint lines of a globe.
 class SkyPainter extends CustomPainter {
   const SkyPainter();
 
@@ -16,14 +19,14 @@ class SkyPainter extends CustomPainter {
         ..shader = const LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [Color(0xff16233d), paper],
+          colors: [Color(0xffd3e6e2), paper],
           stops: [0, .85],
         ).createShader(Offset.zero & size),
     );
     final line = Paint()
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1
-      ..color = const Color(0x14ffffff);
+      ..color = const Color(0x2217656b);
     final centre = Offset(size.width / 2, size.height * .5);
     final r = size.longestSide * .46;
     canvas.drawCircle(centre, r, line);
@@ -58,7 +61,7 @@ class PassportPainter extends CustomPainter {
 
   static const _w = 108.0, _h = 148.0;
   static const _ink = Color(0xff233049), _page = Color(0xfff3ecdc);
-  static const _leather = Color(0xff7a2233), _red = Color(0xffb23a48);
+  static const _leather = Color(0xff14565c), _red = Color(0xffb23a48);
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -81,7 +84,7 @@ class PassportPainter extends CustomPainter {
         112,
         Paint()
           ..shader = RadialGradient(
-            colors: [gold.withValues(alpha: .2), gold.withValues(alpha: 0)],
+            colors: [_foil.withValues(alpha: .2), _foil.withValues(alpha: 0)],
           ).createShader(Rect.fromCircle(center: Offset.zero, radius: 112)),
       );
     _flight(canvas, angle, behind: true);
@@ -188,7 +191,7 @@ class PassportPainter extends CustomPainter {
       final foil = Paint()
         ..style = PaintingStyle.stroke
         ..strokeWidth = 1.4
-        ..color = gold;
+        ..color = _foil;
       const globe = Offset(_w / 2, -4);
       canvas
         ..drawCircle(globe, 26, foil)
@@ -199,7 +202,7 @@ class PassportPainter extends CustomPainter {
           Offset(_w / 2 + 26, -4),
           foil,
         );
-      _write(canvas, cover, const Offset(_w / 2, 48), 12, gold, spacing: 3);
+      _write(canvas, cover, const Offset(_w / 2, 48), 12, _foil, spacing: 3);
     } else {
       // Seen from behind, so mirrored back to read correctly.
       canvas
@@ -281,12 +284,12 @@ class PassportPainter extends CustomPainter {
       canvas.drawCircle(
         _orbit(a),
         1.5,
-        Paint()..color = gold.withValues(alpha: .75 * (1 - i / 30)),
+        Paint()..color = accent.withValues(alpha: .75 * (1 - i / 30)),
       );
     }
     if ((sin(angle) < 0) != behind) return;
     final here = _orbit(angle), ahead = _orbit(angle + .02) - here;
-    _plane(canvas, here, ahead.direction, behind ? .8 : 1.1, chalk);
+    _plane(canvas, here, ahead.direction, behind ? .8 : 1.1, ink);
   }
 
   void _plane(Canvas canvas, Offset at, double heading, double s, Color color) {

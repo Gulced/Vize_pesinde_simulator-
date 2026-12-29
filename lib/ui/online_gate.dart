@@ -54,7 +54,7 @@ class _OnlineGateState extends State<OnlineGate> {
                     padding: const EdgeInsets.all(32),
                     child: Column(
                       children: [
-                        const Icon(Icons.wifi_off, size: 56, color: gold),
+                        const Icon(Icons.wifi_off, size: 56, color: accent),
                         const SizedBox(height: 16),
                         Text(
                           l.offlineTitle,

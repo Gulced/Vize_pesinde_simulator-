@@ -21,7 +21,7 @@ void main() {
   });
 }
 
-/// A gold passport emblem on deep navy, circled by one flight. No words.
+/// A gold passport emblem on petrol, circled by one flight. No words.
 void _draw(Canvas canvas) {
   canvas.scale(10.24);
   const page = Rect.fromLTWH(0, 0, 100, 100);
@@ -31,7 +31,7 @@ void _draw(Canvas canvas) {
       ..shader = const RadialGradient(
         center: Alignment(0, -.4),
         radius: .95,
-        colors: [Color(0xff1d2742), Color(0xff0b101a)],
+        colors: [Color(0xff1f7d82), Color(0xff0e3f46)],
       ).createShader(page),
   );
   Paint gilt(double width) => Paint()

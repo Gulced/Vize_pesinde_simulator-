@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../doodle_icon.dart';
+import '../stitched.dart';
 import '../theme.dart';
 import '../money.dart';
 import '../../l10n/app_localizations.dart';
@@ -16,7 +17,11 @@ class StatChip extends StatefulWidget {
     this.gauge = false,
     this.risingIsBad = false,
     this.money = false,
+    this.note,
   });
+
+  /// A plain or wry word on what the number means right now.
+  final String? note;
 
   /// Whether the value is an amount of money.
   final bool money;
@@ -60,52 +65,72 @@ class _StatChipState extends State<StatChip>
     return Stack(
       clipBehavior: Clip.none,
       children: [
-        Container(
-          width: double.infinity,
-          padding: const EdgeInsets.fromLTRB(3, 6, 3, 6),
-          decoration: card(panel),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              DoodleIcon(widget.icon, size: 22, fill: panel),
-              FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Text(
-                  widget.money
-                      ? euro(AppLocalizations.of(context)!, widget.value)
-                      : '${widget.value}',
-                  style: const TextStyle(
-                    fontFamily: numberFont,
-                    fontSize: 22,
-                    fontWeight: FontWeight.w700,
+        Stitched(
+          child: Container(
+            width: double.infinity,
+            padding: const EdgeInsets.fromLTRB(10, 12, 10, 12),
+            decoration: card(widget.color, radius: 20),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      DoodleIcon(widget.icon, size: 22, fill: panel),
+                      const SizedBox(width: 5),
+                      Text(
+                        widget.label,
+                        style: const TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
-              ),
-              FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Text(widget.label, style: const TextStyle(fontSize: 10)),
-              ),
-              const SizedBox(height: 3),
-              // Every chip keeps room for a gauge, so the row stays level.
-              Container(
-                width: 40,
-                height: 6,
-                decoration: widget.gauge
-                    ? BoxDecoration(
-                        color: panel,
-                        border: Border.all(color: ink, width: 1),
-                      )
-                    : null,
-                alignment: Alignment.centerLeft,
-                child: widget.gauge
-                    ? FractionallySizedBox(
-                        widthFactor: (widget.value / 100).clamp(0, 1),
-                        heightFactor: 1,
-                        child: const ColoredBox(color: ink),
-                      )
-                    : null,
-              ),
-            ],
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    widget.money
+                        ? euro(AppLocalizations.of(context)!, widget.value)
+                        : '${widget.value}',
+                    style: const TextStyle(
+                      fontFamily: numberFont,
+                      fontSize: 34,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+                if (widget.gauge)
+                  Container(
+                    height: 10,
+                    margin: const EdgeInsets.only(bottom: 4),
+                    decoration: BoxDecoration(
+                      color: panel,
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    alignment: Alignment.centerLeft,
+                    child: FractionallySizedBox(
+                      widthFactor: (widget.value / 100).clamp(0, 1),
+                      heightFactor: 1,
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          color: accent,
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                      ),
+                    ),
+                  ),
+                if (widget.note case final note?)
+                  Text(
+                    note,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(fontSize: 13, height: 1.25),
+                  ),
+              ],
+            ),
           ),
         ),
         Positioned(

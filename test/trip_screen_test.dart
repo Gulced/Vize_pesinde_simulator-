@@ -58,6 +58,12 @@ void main() {
         await tester.pumpAndSettle();
       }
 
+      // The title sits on a dark panel, so it has to be light.
+      final title = tester.widget<Text>(
+        find.textContaining('Yolculuğunu planla'),
+      );
+      expect(title.style!.color!.computeLuminance(), greaterThan(.7));
+
       await tap('Aktarmalı');
       await tap('Bileti ve odayı ayırt');
       expect(saved().trip!.plan.flight.name, 'connecting');

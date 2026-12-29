@@ -7,6 +7,7 @@ import 'game/action_grid.dart';
 import 'game/hud.dart';
 import 'game/stage.dart';
 import 'doodle_icon.dart';
+import 'mascot.dart';
 import 'chance.dart';
 import 'route_flag.dart';
 import 'theme.dart';
@@ -57,55 +58,83 @@ class OverviewContent {
       onTap: !v.locked && v.game.canDo(id) ? () => v.decide(id) : null,
     );
 
+    final counters = [
+      StatChip(
+        label: l.day,
+        value: s.day,
+        icon: Doodle.sun,
+        color: sky,
+        note: l.noteDay,
+      ),
+      StatChip(
+        label: l.balance,
+        value: s.balance,
+        money: true,
+        icon: Doodle.coin,
+        color: butter,
+        note: s.balance < 500
+            ? l.noteMoneyLow
+            : s.balance < 3000
+            ? l.noteMoneyMid
+            : l.noteMoneyHigh,
+      ),
+      StatChip(
+        label: l.energy,
+        value: s.energy,
+        icon: Doodle.bolt,
+        color: mint,
+        gauge: true,
+        note: s.energy < 25
+            ? l.noteEnergyLow
+            : s.energy < 60
+            ? l.noteEnergyMid
+            : l.noteEnergyHigh,
+      ),
+      StatChip(
+        label: l.stress,
+        value: s.stress,
+        icon: Doodle.heart,
+        color: coral,
+        gauge: true,
+        risingIsBad: true,
+        note: s.stress > 70
+            ? l.noteStressHigh
+            : s.stress > 40
+            ? l.noteStressMid
+            : l.noteStressLow,
+      ),
+      StatChip(
+        label: l.leave,
+        value: s.leave,
+        icon: Doodle.parasol,
+        color: lilac,
+        note: s.leave == 0
+            ? l.noteLeaveNone
+            : s.leave < 5
+            ? l.noteLeaveFew
+            : l.noteLeaveMany,
+      ),
+    ];
+    Widget row(List<Widget> tiles) => IntrinsicHeight(
+      child: Row(
+        spacing: 8,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [for (final tile in tiles) Expanded(child: tile)],
+      ),
+    );
+
     return [
-      Row(
-        spacing: 6,
-        children: [
-          Expanded(
-            child: StatChip(
-              label: l.day,
-              value: s.day,
-              icon: Doodle.sun,
-              color: sky,
-            ),
-          ),
-          Expanded(
-            child: StatChip(
-              label: l.balance,
-              value: s.balance,
-              money: true,
-              icon: Doodle.coin,
-              color: butter,
-            ),
-          ),
-          Expanded(
-            child: StatChip(
-              label: l.energy,
-              value: s.energy,
-              icon: Doodle.bolt,
-              color: mint,
-              gauge: true,
-            ),
-          ),
-          Expanded(
-            child: StatChip(
-              label: l.stress,
-              value: s.stress,
-              icon: Doodle.heart,
-              color: coral,
-              gauge: true,
-              risingIsBad: true,
-            ),
-          ),
-          Expanded(
-            child: StatChip(
-              label: l.leave,
-              value: s.leave,
-              icon: Doodle.parasol,
-              color: lilac,
-            ),
-          ),
-        ],
+      // Two rows on a phone, so every counter is large enough to read.
+      LayoutBuilder(
+        builder: (context, box) => box.maxWidth >= 700
+            ? row(counters)
+            : Column(
+                spacing: 8,
+                children: [
+                  row(counters.sublist(0, 2)),
+                  row(counters.sublist(2)),
+                ],
+              ),
       ),
       const SizedBox(height: 14),
       ProcessSteps(v.game),
@@ -163,17 +192,7 @@ class OverviewContent {
         ),
       ),
       const SizedBox(height: 10),
-      Container(
-        padding: const EdgeInsets.all(12),
-        decoration: card(panel),
-        child: Row(
-          children: [
-            const DoodleIcon(Doodle.bulb, size: 28, fill: panel),
-            const SizedBox(width: 10),
-            Expanded(child: Text(advice(v))),
-          ],
-        ),
-      ),
+      SuitcaseSays(advice(v), mood: v.mood),
       if (v.game.news != NewsItem.quiet)
         Padding(
           padding: const EdgeInsets.only(top: 10),

@@ -45,7 +45,7 @@ class InkStamp extends StatelessWidget {
   );
 }
 
-/// A page's name over a short gold rule.
+/// A page's name over a short accent rule.
 class PageBanner extends StatelessWidget {
   const PageBanner({super.key, required this.title});
   final String title;
@@ -70,7 +70,7 @@ class PageBanner extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 6),
-              Container(width: 32, height: 2, color: gold),
+              Container(width: 32, height: 2, color: accent),
             ],
           ),
         );

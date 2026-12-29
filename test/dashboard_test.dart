@@ -43,6 +43,11 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Kariyere başla'));
     await tester.pumpAndSettle();
+    // The route card sits below the counters.
+    await tester.scrollUntilVisible(
+      find.textContaining('Japonya · Tokyo'),
+      200,
+    );
     expect(find.textContaining('Japonya · Tokyo'), findsOneWidget);
     expect(store.values['visa_quest.slot.1'], contains('"routeId":"japan"'));
     await tester.scrollUntilVisible(find.text('Erken randevu al'), 200);
