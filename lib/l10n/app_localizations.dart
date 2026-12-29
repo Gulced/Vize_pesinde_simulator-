@@ -1415,13 +1415,13 @@ abstract class AppLocalizations {
   /// No description provided for @careerNote.
   ///
   /// In en, this message translates to:
-  /// **'See all five cities within three years. Trips use annual leave, so plan where and when to go.'**
+  /// **'See five different cities within three years. Trips use annual leave, so plan where and when to go.'**
   String get careerNote;
 
   /// No description provided for @careerWon.
   ///
   /// In en, this message translates to:
-  /// **'Career complete: you saw all five cities.'**
+  /// **'Career complete: you saw five different cities.'**
   String get careerWon;
 
   /// No description provided for @careerEnded.
@@ -1879,6 +1879,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Student: family support counts.'**
   String get professionStudent;
+
+  /// No description provided for @conditionRested.
+  ///
+  /// In en, this message translates to:
+  /// **'At least 6 days of annual leave unused.'**
+  String get conditionRested;
+
+  /// No description provided for @conditionTravelled.
+  ///
+  /// In en, this message translates to:
+  /// **'At least one application approved before.'**
+  String get conditionTravelled;
+
+  /// No description provided for @fictionNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'This game is entirely fiction. It tells you nothing about real visa applications: the rules, fees and percentages are invented and predict no real outcome.'**
+  String get fictionNotice;
+
+  /// No description provided for @fictionAccept.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it, start'**
+  String get fictionAccept;
 }
 
 class _AppLocalizationsDelegate

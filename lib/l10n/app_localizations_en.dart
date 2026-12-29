@@ -750,10 +750,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get careerNote =>
-      'See all five cities within three years. Trips use annual leave, so plan where and when to go.';
+      'See five different cities within three years. Trips use annual leave, so plan where and when to go.';
 
   @override
-  String get careerWon => 'Career complete: you saw all five cities.';
+  String get careerWon => 'Career complete: you saw five different cities.';
 
   @override
   String careerEnded(int done) {
@@ -1006,4 +1006,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get professionStudent => 'Student: family support counts.';
+
+  @override
+  String get conditionRested => 'At least 6 days of annual leave unused.';
+
+  @override
+  String get conditionTravelled => 'At least one application approved before.';
+
+  @override
+  String get fictionNotice =>
+      'This game is entirely fiction. It tells you nothing about real visa applications: the rules, fees and percentages are invented and predict no real outcome.';
+
+  @override
+  String get fictionAccept => 'Got it, start';
 }

@@ -74,27 +74,27 @@ void main() {
     expect(music.calls, isNot(contains('start')));
   });
 
-  testWidgets('the opening screen leaves by itself or on a tap', (
+  testWidgets('the game opens on the fiction notice until it is accepted', (
     tester,
   ) async {
-    Widget app() => VisaQuest(
-      key: UniqueKey(),
-      store: playedStore(),
-      music: FakeMusic(),
-      intro: true,
-      catalog: RouteCatalog.fromJson(_read('routes')),
-      characters: CharacterCatalog.fromJson(_read('characters')),
+    await tester.pumpWidget(
+      VisaQuest(
+        store: playedStore(),
+        music: FakeMusic(),
+        intro: true,
+        catalog: RouteCatalog.fromJson(_read('routes')),
+        characters: CharacterCatalog.fromJson(_read('characters')),
+      ),
     );
-    await tester.pumpWidget(app());
     await tester.pump();
-    expect(find.byKey(const Key('intro')), findsOneWidget);
-    await tester.pump(const Duration(seconds: 3));
+    expect(find.textContaining('tamamen kurgu'), findsOneWidget);
+    // It does not slip away unread.
+    await tester.pump(const Duration(seconds: 30));
+    await tester.tapAt(const Offset(10, 10));
     await tester.pumpAndSettle();
-    expect(find.byKey(const Key('intro')), findsNothing);
-
-    await tester.pumpWidget(app());
-    await tester.pump();
-    await tester.tap(find.byKey(const Key('intro')));
+    expect(find.byKey(const Key('intro')), findsOneWidget);
+    await tester.ensureVisible(find.text('Anladım, başla'));
+    await tester.tap(find.text('Anladım, başla'));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('intro')), findsNothing);
   });

@@ -11,8 +11,10 @@ import 'support.dart';
 void main() {
   final source = File('assets/data/routes.json').readAsStringSync();
   final catalog = RouteCatalog.fromJson(source);
-  test('five valid distinct bilingual fictional routes', () {
-    expect(catalog.routes.length, 5);
+  test('seven valid distinct bilingual fictional routes', () {
+    expect(catalog.routes.length, 7);
+    expect(catalog.find('uk').cityEn, 'London');
+    expect(catalog.find('usa').cityEn, 'New York');
     expect(catalog.routes.every((r) => r.metrics.length == 10), isTrue);
     expect(() => catalog.find('unknown'), throwsFormatException);
     expect(() => RouteCatalog.fromJson('[]'), throwsFormatException);

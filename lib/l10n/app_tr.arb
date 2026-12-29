@@ -470,8 +470,8 @@
       }
     }
   },
-  "careerNote": "Üç yılda beş şehri gör. Yolculuk yıllık izin harcar; hangi rotaya ne zaman gideceğini planla.",
-  "careerWon": "Kariyer tamamlandı: beş şehri de gördün.",
+  "careerNote": "Üç yılda beş farklı şehri gör. Yolculuk yıllık izin harcar; hangi rotaya ne zaman gideceğini planla.",
+  "careerWon": "Kariyer tamamlandı: beş farklı şehri gördün.",
   "careerEnded": "Üç yıl doldu: {done}/5 şehir. İstersen oynamaya devam edebilir ya da yeni kariyer açabilirsin.",
   "@careerEnded": {
     "placeholders": {
@@ -588,5 +588,9 @@
         "type": "int"
       }
     }
-  }
+  },
+  "conditionRested": "En az 6 gün kullanılmamış yıllık izin.",
+  "conditionTravelled": "Daha önce en az bir onaylanmış başvuru.",
+  "fictionNotice": "Bu tamamen kurgu bir oyundur. Gerçek vize başvuruları hakkında hiçbir bilgi vermez: kurallar, ücretler ve yüzdeler uydurmadır ve gerçek bir sonucu tahmin etmez.",
+  "fictionAccept": "Anladım, başla"
 }

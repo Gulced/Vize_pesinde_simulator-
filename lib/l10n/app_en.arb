@@ -470,8 +470,8 @@
       }
     }
   },
-  "careerNote": "See all five cities within three years. Trips use annual leave, so plan where and when to go.",
-  "careerWon": "Career complete: you saw all five cities.",
+  "careerNote": "See five different cities within three years. Trips use annual leave, so plan where and when to go.",
+  "careerWon": "Career complete: you saw five different cities.",
   "careerEnded": "Three years are up: {done}/5 cities. Keep playing or start a new career.",
   "@careerEnded": {
     "placeholders": {
@@ -588,5 +588,9 @@
         "type": "int"
       }
     }
-  }
+  },
+  "conditionRested": "At least 6 days of annual leave unused.",
+  "conditionTravelled": "At least one application approved before.",
+  "fictionNotice": "This game is entirely fiction. It tells you nothing about real visa applications: the rules, fees and percentages are invented and predict no real outcome.",
+  "fictionAccept": "Got it, start"
 }

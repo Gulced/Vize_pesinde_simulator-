@@ -1,5 +1,7 @@
 # Changelog
 ## Unreleased
+Two new routes, London and New York, with their own conditions, flags, skylines and events. The opening page now states in Turkish and English that the game is fiction and stays until accepted.
+
 The chance also weighs how you earn, time in the job and one condition per route. Characters now have their own work histories. Fixed: the new-career pickers judged the previous career's money and country. Save format 10.
 
 The visa chance is now the heart of the game: shown with its reasons, per character and per country, and the decision is drawn from it. Interview, event and trip screens restyled.

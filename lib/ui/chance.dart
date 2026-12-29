@@ -190,6 +190,8 @@ String conditionText(AppLocalizations l, RouteCondition c) => switch (c) {
   RouteCondition.freshBank => l.conditionFreshBank,
   RouteCondition.cleanRecord => l.conditionCleanRecord,
   RouteCondition.homeTies => l.conditionHomeTies,
+  RouteCondition.rested => l.conditionRested,
+  RouteCondition.travelled => l.conditionTravelled,
 };
 
 /// The route's own condition and whether the player meets it today.

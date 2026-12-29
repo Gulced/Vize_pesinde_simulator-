@@ -746,10 +746,10 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get careerNote =>
-      'Üç yılda beş şehri gör. Yolculuk yıllık izin harcar; hangi rotaya ne zaman gideceğini planla.';
+      'Üç yılda beş farklı şehri gör. Yolculuk yıllık izin harcar; hangi rotaya ne zaman gideceğini planla.';
 
   @override
-  String get careerWon => 'Kariyer tamamlandı: beş şehri de gördün.';
+  String get careerWon => 'Kariyer tamamlandı: beş farklı şehri gördün.';
 
   @override
   String careerEnded(int done) {
@@ -1000,4 +1000,17 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get professionStudent => 'Öğrenci: aile desteği önemli.';
+
+  @override
+  String get conditionRested => 'En az 6 gün kullanılmamış yıllık izin.';
+
+  @override
+  String get conditionTravelled => 'Daha önce en az bir onaylanmış başvuru.';
+
+  @override
+  String get fictionNotice =>
+      'Bu tamamen kurgu bir oyundur. Gerçek vize başvuruları hakkında hiçbir bilgi vermez: kurallar, ücretler ve yüzdeler uydurmadır ve gerçek bir sonucu tahmin etmez.';
+
+  @override
+  String get fictionAccept => 'Anladım, başla';
 }

@@ -33,6 +33,49 @@ class _FlagPainter extends CustomPainter {
       rect(const Color(0xff111111), 0, 0, 1, 1 / 3);
       rect(const Color(0xffd12c32), 0, 1 / 3, 1, 1 / 3);
       rect(const Color(0xffffce42), 0, 2 / 3, 1, 1 / 3);
+    } else if (id == 'uk') {
+      rect(const Color(0xff21356e), 0, 0, 1, 1);
+      final line = Paint()..style = PaintingStyle.stroke;
+      final corners = [
+        (Offset.zero, Offset(size.width, size.height)),
+        (Offset(size.width, 0), Offset(0, size.height)),
+      ];
+      for (final (color, width) in [
+        (Colors.white, .24),
+        (const Color(0xffc8202f), .1),
+      ]) {
+        for (final (a, b) in corners) {
+          canvas.drawLine(
+            a,
+            b,
+            line
+              ..color = color
+              ..strokeWidth = size.height * width,
+          );
+        }
+      }
+      rect(Colors.white, .39, 0, .22, 1);
+      rect(Colors.white, 0, .33, 1, .34);
+      rect(const Color(0xffc8202f), .44, 0, .12, 1);
+      rect(const Color(0xffc8202f), 0, .4, 1, .2);
+    } else if (id == 'usa') {
+      rect(Colors.white, 0, 0, 1, 1);
+      for (var i = 0; i < 7; i += 2) {
+        rect(const Color(0xffbf2b3a), 0, i / 7, 1, 1 / 7);
+      }
+      rect(const Color(0xff24386f), 0, 0, .46, 4 / 7);
+      for (var row = 0; row < 3; row++) {
+        for (var col = 0; col < 4; col++) {
+          canvas.drawCircle(
+            Offset(
+              (.06 + col * .11) * size.width,
+              (.09 + row * .19) * size.height,
+            ),
+            size.height * .035,
+            paint..color = Colors.white,
+          );
+        }
+      }
     } else if (id == 'japan') {
       rect(Colors.white, 0, 0, 1, 1);
       canvas.drawCircle(

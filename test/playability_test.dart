@@ -72,6 +72,8 @@ void _pursueCareer(GameEngine g, RouteCatalog routes) {
   g.beginJourney(next);
 }
 
+double _mean(List<int> days) => days.fold(0, (a, b) => a + b) / days.length;
+
 void main() {
   final routes = RouteCatalog.fromJson(_read('routes'));
   final people = CharacterCatalog.fromJson(_read('characters'));
@@ -115,7 +117,7 @@ void main() {
         (Difficulty.balanced, 720),
         (Difficulty.realistic, 1080),
       ])
-        campaigns(difficulty, limit).fold(0, (a, b) => a + b) / 250,
+        _mean(campaigns(difficulty, limit)),
     ];
     // ignore: avoid_print
     print('average days to three approvals: $average');

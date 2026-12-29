@@ -83,6 +83,12 @@ void main() {
       (s) {},
       (s) => s.history.add(const HistoryEntry(1, 'rejected', 20)),
     );
+    both('uk', (s) => s.leave = 8, (s) => s.leave = 3);
+    both(
+      'usa',
+      (s) => s.history.add(const HistoryEntry(1, 'approved', 90)),
+      (s) {},
+    );
     both('canada', (s) => s.family = 80, (s) => s.family = 20);
   });
 

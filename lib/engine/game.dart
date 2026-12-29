@@ -898,6 +898,8 @@ class GameEngine {
       RouteCondition.cleanRecord =>
         refusals() == 0 && _trait('organisation') >= 2,
       RouteCondition.homeTies => state.family >= 60,
+      RouteCondition.rested => state.leave >= 6,
+      RouteCondition.travelled => state.history.any((e) => e.key == 'approved'),
     };
   }
 

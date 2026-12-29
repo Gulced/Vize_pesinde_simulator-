@@ -264,6 +264,17 @@ ev("canada_invite", "route", t("Davet gecikiyor", "The invitation is late"),
     ch("wait", "Bekle", "Wait", stress=8)],
    when={"route": "canada"}, weight=16, cooldown=90)
 
+ev("uk_centre", "route", t("Randevu merkezi taşındı", "The centre has moved"),
+   t("Londra rotasının başvuru merkezi adres değiştirdi; belgelerin yeniden sıralanması isteniyor.", "The application centre for the London route has moved and wants files reordered."),
+   [ch("today", "Bugün git ve düzenle", "Go and sort it today", energy=-14, documents=8),
+    ch("later", "Sonraya bırak", "Leave it for later", stress=8)],
+   when={"route": "uk"}, weight=16, cooldown=120, max=2)
+ev("usa_queue", "route", t("Görüşme sırası uzuyor", "The queue is growing"),
+   t("New York rotasında bekleyenler artıyor; bir forumda hazırlık grubu kuruluyor.", "More people are waiting on the New York route, and a preparation group is forming."),
+   [ch("join", "Gruba katıl", "Join the group", energy=-10, stress=-6, friend=4),
+    ch("alone", "Kendi başına hazırlan", "Prepare alone", stress=6, documents=5)],
+   when={"route": "usa"}, weight=16, cooldown=120, max=2)
+
 # --- Chains: earlier choices open later doors ---
 ev("manager_trust", "work", t("Güvenilen kişi", "The one they rely on"),
    t("Projede gösterdiğin çabayı hatırlayan yöneticin yeni bir sorumluluk öneriyor.", "Remembering the project you took on, your manager offers a bigger role."),

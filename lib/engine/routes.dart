@@ -3,7 +3,15 @@ import 'dart:convert';
 import 'documents.dart';
 
 /// One thing a route looks for beyond the papers. Invented for the game.
-enum RouteCondition { cushion, steady, freshBank, cleanRecord, homeTies }
+enum RouteCondition {
+  cushion,
+  steady,
+  freshBank,
+  cleanRecord,
+  homeTies,
+  rested,
+  travelled,
+}
 
 /// Fictional gameplay route parameters, never real visa statistics.
 class RouteDefinition {

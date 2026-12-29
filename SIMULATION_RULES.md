@@ -46,7 +46,8 @@ predicts nothing. Never a factor: looks, name, nationality.
 - Country: (predictability + capacity − complexity − density) × score / 200.
 - Route condition: +5 met, −5 missed. Italy: savings of five fees. Germany: 24
   months in the job (student: family 60). France: statement issued within 14
-  days. Japan: no refusal and organisation 2. Canada: family 60.
+  days. Japan: no refusal and organisation 2. Canada: family 60. United Kingdom:
+  6 leave days unused. United States: one approved application before.
 - Work situation: salaried 0; owner +5 with six fees saved, else −2; student +4
   with family 60, else −3.
 - Time in job (not students): +4 from 36 months, −5 under 12. Accepting the job

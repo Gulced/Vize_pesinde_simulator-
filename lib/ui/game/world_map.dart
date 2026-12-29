@@ -27,6 +27,8 @@ class WorldMap extends StatelessWidget {
     'france': Offset(.3, .3),
     'japan': Offset(.86, .4),
     'canada': Offset(.12, .2),
+    'uk': Offset(.34, .09),
+    'usa': Offset(.16, .5),
   };
 
   @override

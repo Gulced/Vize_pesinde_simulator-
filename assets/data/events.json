@@ -1816,6 +1816,90 @@
   ]
  },
  {
+  "id": "uk_centre",
+  "category": "route",
+  "weight": 16,
+  "cooldown": 120,
+  "max": 2,
+  "when": {
+   "route": "uk"
+  },
+  "title": {
+   "tr": "Randevu merkezi taşındı",
+   "en": "The centre has moved"
+  },
+  "text": {
+   "tr": "Londra rotasının başvuru merkezi adres değiştirdi; belgelerin yeniden sıralanması isteniyor.",
+   "en": "The application centre for the London route has moved and wants files reordered."
+  },
+  "choices": [
+   {
+    "id": "today",
+    "label": {
+     "tr": "Bugün git ve düzenle",
+     "en": "Go and sort it today"
+    },
+    "effects": {
+     "energy": -14,
+     "documents": 8
+    }
+   },
+   {
+    "id": "later",
+    "label": {
+     "tr": "Sonraya bırak",
+     "en": "Leave it for later"
+    },
+    "effects": {
+     "stress": 8
+    }
+   }
+  ]
+ },
+ {
+  "id": "usa_queue",
+  "category": "route",
+  "weight": 16,
+  "cooldown": 120,
+  "max": 2,
+  "when": {
+   "route": "usa"
+  },
+  "title": {
+   "tr": "Görüşme sırası uzuyor",
+   "en": "The queue is growing"
+  },
+  "text": {
+   "tr": "New York rotasında bekleyenler artıyor; bir forumda hazırlık grubu kuruluyor.",
+   "en": "More people are waiting on the New York route, and a preparation group is forming."
+  },
+  "choices": [
+   {
+    "id": "join",
+    "label": {
+     "tr": "Gruba katıl",
+     "en": "Join the group"
+    },
+    "effects": {
+     "energy": -10,
+     "stress": -6,
+     "friend": 4
+    }
+   },
+   {
+    "id": "alone",
+    "label": {
+     "tr": "Kendi başına hazırlan",
+     "en": "Prepare alone"
+    },
+    "effects": {
+     "stress": 6,
+     "documents": 5
+    }
+   }
+  ]
+ },
+ {
   "id": "manager_trust",
   "category": "work",
   "weight": 25,

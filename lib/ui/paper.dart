@@ -433,6 +433,52 @@ class _CityPainter extends CustomPainter {
         ]) {
           canvas.drawRect(rect, red);
         }
+      case 'uk': // A clock tower beside a long hall.
+        box(cx - 66, ground - 34, 62, 34);
+        for (var x = cx - 64; x < cx - 8; x += 12) {
+          box(x, ground - 46, 4, 12);
+        }
+        box(cx - 4, h * .26, 26, ground - h * .26);
+        final roof = Path()
+          ..moveTo(cx - 6, h * .26)
+          ..lineTo(cx + 9, h * .04)
+          ..lineTo(cx + 24, h * .26)
+          ..close();
+        canvas.drawPath(roof, dark);
+        canvas.drawCircle(Offset(cx + 9, h * .36), 9, Paint()..color = panel);
+        canvas.drawLine(Offset(cx + 9, h * .36), Offset(cx + 9, h * .31), edge);
+      case 'usa': // Stepped towers and a lady with a torch.
+        for (final (dx, top) in const [
+          (-70.0, .42),
+          (-42.0, .24),
+          (-12.0, .5),
+        ]) {
+          box(cx + dx, h * top, 24, ground - h * top);
+          box(cx + dx + 6, h * top - 10, 12, 10);
+        }
+        canvas.drawLine(
+          Offset(cx - 30, h * .02),
+          Offset(cx - 30, h * .2),
+          edge,
+        );
+        final robe = Path()
+          ..moveTo(cx + 40, ground)
+          ..lineTo(cx + 52, h * .42)
+          ..lineTo(cx + 62, h * .42)
+          ..lineTo(cx + 74, ground)
+          ..close();
+        canvas.drawPath(robe, dark);
+        canvas.drawCircle(Offset(cx + 57, h * .36), 7, dark);
+        canvas.drawLine(
+          Offset(cx + 61, h * .45),
+          Offset(cx + 74, h * .2),
+          edge,
+        );
+        canvas.drawCircle(
+          Offset(cx + 75, h * .16),
+          5,
+          Paint()..color = const Color(0xfff6d58e),
+        );
       default: // A tall needle with a round deck, among pines.
         box(cx - 3, h * .14, 6, ground - h * .14);
         canvas.drawOval(

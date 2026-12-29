@@ -1,3 +1,6 @@
+import 'dart:io';
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:visa_quest/ui/doodle_icon.dart';
@@ -16,6 +19,27 @@ Widget _host(Widget child, {bool still = true}) => MaterialApp(
 const _look = {'skin': 2, 'hair': 1, 'hairColor': 1};
 
 void main() {
+  test('every route has its own place on the map', () {
+    final ids = [
+      for (final r in jsonDecode(
+        File('assets/data/routes.json').readAsStringSync(),
+      ))
+        r['id'] as String,
+    ];
+    expect(WorldMap.pins.keys.toSet(), ids.toSet());
+    // Far enough apart on a phone-sized map to tell and tap.
+    for (final a in ids) {
+      for (final b in ids.where((b) => b != a)) {
+        final d = WorldMap.pins[a]! - WorldMap.pins[b]!;
+        expect(
+          Offset(d.dx * 280, d.dy * 157).distance,
+          greaterThan(30),
+          reason: '$a-$b',
+        );
+      }
+    }
+  });
+
   for (final width in [288.0, 900.0]) {
     testWidgets('the stage draws every state at width $width', (tester) async {
       for (final busy in [false, true]) {
