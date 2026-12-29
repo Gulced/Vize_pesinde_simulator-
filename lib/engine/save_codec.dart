@@ -5,7 +5,11 @@ import 'game.dart';
 /// Versioned simulation state encoding; storage is managed by SaveRepository.
 class SaveCodec {
   static String encode(GameState s) => jsonEncode({
-    'version': 2,
+    'version': 3,
+    'characterId': s.characterId,
+    'characterName': s.characterName,
+    'monthlyIncome': s.monthlyIncome,
+    'monthlyExpenses': s.monthlyExpenses,
     'routeId': s.routeId,
     'day': s.day,
     'balance': s.balance,
@@ -30,7 +34,9 @@ class SaveCodec {
   static GameState decode(String json) {
     final data = jsonDecode(json);
     if (data is! Map<String, dynamic> ||
-        (data['version'] != 1 && data['version'] != 2)) {
+        (data['version'] != 1 &&
+            data['version'] != 2 &&
+            data['version'] != 3)) {
       throw const FormatException('Unsupported save version');
     }
     int number(String key, {int? min, int? max}) {
@@ -59,12 +65,27 @@ class SaveCodec {
       ..leave = number('leave', min: 0)
       ..applied = flag('applied')
       ..actedToday = flag('actedToday');
-    if (data['version'] == 2) {
+    if (data['version'] >= 2) {
       final routeId = data['routeId'];
       if (routeId is! String || routeId.isEmpty) {
         throw const FormatException('Invalid route');
       }
       s.routeId = routeId;
+    }
+    if (data['version'] == 3) {
+      final characterId = data['characterId'];
+      final characterName = data['characterName'];
+      if (characterId is! String ||
+          characterId.isEmpty ||
+          characterName is! String ||
+          characterName.trim().isEmpty ||
+          characterName.length > 40) {
+        throw const FormatException('Invalid character');
+      }
+      s.characterId = characterId;
+      s.characterName = characterName;
+      s.monthlyIncome = number('monthlyIncome', min: 0, max: 1000000);
+      s.monthlyExpenses = number('monthlyExpenses', min: 0, max: 1000000);
     }
     if (data['appointmentDay'] != null) {
       s.appointmentDay = number('appointmentDay', min: 1);

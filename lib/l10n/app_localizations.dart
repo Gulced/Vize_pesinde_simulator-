@@ -541,6 +541,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'−{fee} budget · −1 leave · appointment in {days} days'**
   String appointmentDynamic(int fee, int days);
+
+  /// No description provided for @nextJourney.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan another journey'**
+  String get nextJourney;
+
+  /// No description provided for @journeyEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'New journey destination'**
+  String get journeyEvent;
+
+  /// No description provided for @characterSelect.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a character'**
+  String get characterSelect;
+
+  /// No description provided for @incomeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly income'**
+  String get incomeLabel;
+
+  /// No description provided for @expensesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly expenses'**
+  String get expensesLabel;
+
+  /// No description provided for @characterLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Character'**
+  String get characterLabel;
+
+  /// No description provided for @characterOrigin.
+  ///
+  /// In en, this message translates to:
+  /// **'Country of residence'**
+  String get characterOrigin;
 }
 
 class _AppLocalizationsDelegate

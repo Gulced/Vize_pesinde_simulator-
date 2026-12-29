@@ -83,5 +83,12 @@
         "type": "int"
       }
     }
-  }
+  },
+  "nextJourney": "Yeni bir yolculuk planla",
+  "journeyEvent": "Yeni yolculuk hedefi",
+  "characterSelect": "Karakter seç",
+  "incomeLabel": "Aylık gelir",
+  "expensesLabel": "Aylık gider",
+  "characterLabel": "Karakter",
+  "characterOrigin": "Yaşadığı ülke"
 }

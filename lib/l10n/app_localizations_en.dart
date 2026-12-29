@@ -241,4 +241,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String appointmentDynamic(int fee, int days) {
     return '−$fee budget · −1 leave · appointment in $days days';
   }
+
+  @override
+  String get nextJourney => 'Plan another journey';
+
+  @override
+  String get journeyEvent => 'New journey destination';
+
+  @override
+  String get characterSelect => 'Choose a character';
+
+  @override
+  String get incomeLabel => 'Monthly income';
+
+  @override
+  String get expensesLabel => 'Monthly expenses';
+
+  @override
+  String get characterLabel => 'Character';
+
+  @override
+  String get characterOrigin => 'Country of residence';
 }

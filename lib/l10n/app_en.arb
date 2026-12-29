@@ -83,5 +83,12 @@
         "type": "int"
       }
     }
-  }
+  },
+  "nextJourney": "Plan another journey",
+  "journeyEvent": "New journey destination",
+  "characterSelect": "Choose a character",
+  "incomeLabel": "Monthly income",
+  "expensesLabel": "Monthly expenses",
+  "characterLabel": "Character",
+  "characterOrigin": "Country of residence"
 }

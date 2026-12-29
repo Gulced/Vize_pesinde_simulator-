@@ -18,6 +18,10 @@ class PendingEffect {
 
 class GameState {
   String routeId = 'italy';
+  String characterId = 'deniz';
+  String characterName = 'Deniz';
+  int monthlyIncome = 1000;
+  int monthlyExpenses = 650;
   int day = 1;
   int balance = 1800;
   int stress = 20;
@@ -38,7 +42,7 @@ class GameEngine {
     : state = state ?? GameState(),
       route = route ?? RouteDefinition.defaultItaly;
   final GameState state;
-  final RouteDefinition route;
+  RouteDefinition route;
 
   bool canDo(ActionId action) =>
       !state.actedToday &&
@@ -89,8 +93,9 @@ class GameEngine {
     state.day++;
     state.actedToday = false;
     if (state.day % 30 == 0) {
-      state.balance += 350; // fictional net monthly income after living costs
-      state.history.add(HistoryEntry(state.day, 'income', 350));
+      final net = state.monthlyIncome - state.monthlyExpenses;
+      state.balance += net;
+      state.history.add(HistoryEntry(state.day, 'income', net));
     }
     final due = state.pending.where((e) => e.day <= state.day).toList();
     for (final effect in due) {
@@ -98,6 +103,18 @@ class GameEngine {
       state.history.add(HistoryEntry(state.day, 'manager', effect.sourceDay));
       state.pending.remove(effect);
     }
+    return true;
+  }
+
+  /// Continue the same career after a completed application.
+  bool beginJourney(RouteDefinition next) {
+    if (!state.applied) return false;
+    state.routeId = next.id;
+    route = next;
+    state.appointmentDay = null;
+    state.applied = false;
+    state.documents = 0;
+    state.history.add(HistoryEntry(state.day, 'journey:${next.id}', 0));
     return true;
   }
 

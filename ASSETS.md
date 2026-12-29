@@ -1,2 +1,4 @@
 # Asset inventory
-No original illustrations, portraits, sound or music have been produced. Placeholder gradient and Material icons are drawn by Flutter; Material Icons are included with the Flutter SDK. Replace with original assets and maintain filename, intended screen, dimensions, file size, source/license and draft/final status here. Default Flutter platform icon and splash are placeholders, not release assets.
+- `assets/art/travel_desk.png`: overview screen banner, 1672×941, approximately 2.1 MiB; generated with OpenAI imagegen for this project on 2026-12-29. Draft production candidate; visual consistency, optimization and release suitability still require review.
+- `lib/ui/route_flag.dart`: original procedural vector renderings for the five current destinations; Canada uses a simplified leaf. Review for accuracy and accessibility.
+- Material icons from the Flutter SDK. Default scaffold app icon and launch screen remain placeholders. No portrait, additional scene or audio assets yet. Track future filename, screen, size, source and status here.

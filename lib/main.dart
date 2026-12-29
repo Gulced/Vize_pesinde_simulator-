@@ -3,17 +3,20 @@ import 'package:flutter/services.dart';
 
 import 'l10n/app_localizations.dart';
 import 'engine/game.dart';
+import 'engine/characters.dart';
 import 'engine/routes.dart';
 import 'storage/key_value_store.dart';
 import 'storage/platform_store.dart';
 import 'storage/save_repository.dart';
+import 'ui/route_flag.dart';
 
 void main() => runApp(const VisaQuest());
 
 class VisaQuest extends StatefulWidget {
-  const VisaQuest({super.key, this.store, this.catalog});
+  const VisaQuest({super.key, this.store, this.catalog, this.characters});
   final KeyValueStore? store;
   final RouteCatalog? catalog;
+  final CharacterCatalog? characters;
   @override
   State<VisaQuest> createState() => _VisaQuestState();
 }
@@ -38,6 +41,7 @@ class _VisaQuestState extends State<VisaQuest> {
     home: Dashboard(
       store: widget.store,
       catalog: widget.catalog,
+      characters: widget.characters,
       onLanguage: () => setState(
         () => locale = Locale(locale.languageCode == 'tr' ? 'en' : 'tr'),
       ),
@@ -51,10 +55,12 @@ class Dashboard extends StatefulWidget {
     required this.onLanguage,
     this.store,
     this.catalog,
+    this.characters,
   });
   final VoidCallback onLanguage;
   final KeyValueStore? store;
   final RouteCatalog? catalog;
+  final CharacterCatalog? characters;
   @override
   State<Dashboard> createState() => _DashboardState();
 }
@@ -63,6 +69,7 @@ class _DashboardState extends State<Dashboard> {
   GameEngine game = GameEngine();
   late final SaveRepository repository;
   RouteCatalog? catalog;
+  CharacterCatalog? characters;
   int slot = 1;
   bool busy = true;
   bool ready = false;
@@ -77,6 +84,7 @@ class _DashboardState extends State<Dashboard> {
     super.initState();
     repository = SaveRepository(widget.store ?? createPlatformStore());
     catalog = widget.catalog;
+    characters = widget.characters;
     load(1);
   }
 
@@ -91,12 +99,19 @@ class _DashboardState extends State<Dashboard> {
           RouteCatalog.fromJson(
             await rootBundle.loadString('assets/data/routes.json'),
           );
+      final people =
+          characters ??
+          CharacterCatalog.fromJson(
+            await rootBundle.loadString('assets/data/characters.json'),
+          );
       final result = await repository.load(target);
       final state = result.state ?? GameState();
       final route = routes.find(state.routeId);
+      people.find(state.characterId);
       if (!mounted) return;
       setState(() {
         catalog = routes;
+        characters = people;
         game = GameEngine(state, route);
         slot = target;
         recovered = result.recovered;
@@ -210,7 +225,65 @@ class _DashboardState extends State<Dashboard> {
       ),
     );
     if (yes != true || !mounted) return;
-    final selected = await showDialog<RouteDefinition>(
+    final selected = await selectRoute();
+    if (selected == null || !mounted) return;
+    final person = await selectCharacter();
+    if (person != null && mounted) {
+      final state = GameState()
+        ..routeId = selected.id
+        ..characterId = person.id
+        ..characterName = person.name
+        ..balance = person.balance
+        ..monthlyIncome = person.income
+        ..monthlyExpenses = person.expenses;
+      setState(() {
+        game = GameEngine(state, selected);
+      });
+      await persist();
+    }
+  }
+
+  Future<CharacterDefinition?> selectCharacter() async {
+    final l = AppLocalizations.of(context)!;
+    return showDialog<CharacterDefinition>(
+      context: context,
+      builder: (context) {
+        final turkish = Localizations.localeOf(context).languageCode == 'tr';
+        return AlertDialog(
+          title: Text(l.characterSelect),
+          content: SizedBox(
+            width: 420,
+            child: SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  for (final person in characters!.characters)
+                    ListTile(
+                      title: Text(person.name),
+                      subtitle: Text(
+                        '${person.profession(turkish)} · ${person.home(turkish)}\n${l.incomeLabel}: ${person.income} · ${l.expensesLabel}: ${person.expenses}',
+                      ),
+                      isThreeLine: true,
+                      onTap: () => Navigator.pop(context, person),
+                    ),
+                ],
+              ),
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: Text(l.cancel),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  Future<RouteDefinition?> selectRoute() async {
+    final l = AppLocalizations.of(context)!;
+    return showDialog<RouteDefinition>(
       context: context,
       builder: (context) => AlertDialog(
         title: Text(l.routeSelect),
@@ -222,8 +295,9 @@ class _DashboardState extends State<Dashboard> {
               children: [
                 for (final route in catalog!.routes)
                   ListTile(
+                    leading: RouteFlag(route.id),
                     title: Text(
-                      '${route.flag}  ${route.name(Localizations.localeOf(context).languageCode == 'tr')} · ${route.city(Localizations.localeOf(context).languageCode == 'tr')}',
+                      '${route.name(Localizations.localeOf(context).languageCode == 'tr')} · ${route.city(Localizations.localeOf(context).languageCode == 'tr')}',
                     ),
                     subtitle: Text(
                       '${l.fee}: ${route.fee} · ${l.wait}: ${route.waitDays} ${l.days}',
@@ -242,11 +316,12 @@ class _DashboardState extends State<Dashboard> {
         ],
       ),
     );
-    if (selected != null && mounted) {
-      final state = GameState()..routeId = selected.id;
-      setState(() {
-        game = GameEngine(state, selected);
-      });
+  }
+
+  Future<void> nextJourney() async {
+    final next = await selectRoute();
+    if (next != null && mounted && game.beginJourney(next)) {
+      setState(() {});
       await persist();
     }
   }
@@ -315,10 +390,13 @@ class _DashboardState extends State<Dashboard> {
       'rest' => l.restEvent,
       'earlyAppointment' => l.appointmentEvent,
       'manager' => '${l.manager} ${e.amount}',
-      'income' => '${l.income}: +${e.amount}',
+      'income' => '${l.income}: ${e.amount >= 0 ? '+' : ''}${e.amount}',
       'approved' => l.approved,
       'moreDocuments' => l.moreDocuments,
-      _ => e.key,
+      _ =>
+        e.key.startsWith('journey:')
+            ? '${l.journeyEvent}: ${catalog!.find(e.key.substring(8)).name(Localizations.localeOf(context).languageCode == 'tr')}'
+            : e.key,
     };
     return Scaffold(
       appBar: AppBar(
@@ -418,6 +496,17 @@ class _DashboardState extends State<Dashboard> {
                         ),
                       ),
                       const SizedBox(height: 20),
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(18),
+                        child: Image.asset(
+                          'assets/art/travel_desk.png',
+                          height: 150,
+                          width: double.infinity,
+                          fit: BoxFit.cover,
+                          excludeFromSemantics: true,
+                        ),
+                      ),
+                      const SizedBox(height: 12),
                       Container(
                         padding: const EdgeInsets.all(22),
                         decoration: BoxDecoration(
@@ -443,12 +532,20 @@ class _DashboardState extends State<Dashboard> {
                               ),
                             ),
                             const SizedBox(height: 12),
-                            Text(
-                              '${game.route.flag}  ${game.route.name(Localizations.localeOf(context).languageCode == 'tr')} · ${game.route.city(Localizations.localeOf(context).languageCode == 'tr')}',
-                              style: const TextStyle(
-                                fontSize: 30,
-                                fontWeight: FontWeight.w800,
-                              ),
+                            Row(
+                              children: [
+                                RouteFlag(game.route.id),
+                                const SizedBox(width: 10),
+                                Expanded(
+                                  child: Text(
+                                    '${game.route.name(Localizations.localeOf(context).languageCode == 'tr')} · ${game.route.city(Localizations.localeOf(context).languageCode == 'tr')}',
+                                    style: const TextStyle(
+                                      fontSize: 30,
+                                      fontWeight: FontWeight.w800,
+                                    ),
+                                  ),
+                                ),
+                              ],
                             ),
                             Text(
                               l.goal,
@@ -472,6 +569,14 @@ class _DashboardState extends State<Dashboard> {
                         ),
                       ),
                       const SizedBox(height: 16),
+                      Text(
+                        '${s.characterName} · ${characters!.find(s.characterId).profession(Localizations.localeOf(context).languageCode == 'tr')}',
+                        style: const TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 16,
+                        ),
+                      ),
+                      const SizedBox(height: 8),
                       Wrap(
                         spacing: 8,
                         runSpacing: 8,
@@ -482,6 +587,8 @@ class _DashboardState extends State<Dashboard> {
                           metric(l.stress, '${s.stress}'),
                           metric(l.relationship, '${s.relationship}'),
                           metric(l.leave, '${s.leave}'),
+                          metric(l.incomeLabel, '${s.monthlyIncome}'),
+                          metric(l.expensesLabel, '${s.monthlyExpenses}'),
                         ],
                       ),
                       if (s.appointmentDay != null)
@@ -493,6 +600,15 @@ class _DashboardState extends State<Dashboard> {
                               color: Color(0xffd6ac62),
                               fontWeight: FontWeight.bold,
                             ),
+                          ),
+                        ),
+                      if (s.applied)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 12),
+                          child: FilledButton.icon(
+                            onPressed: busy || dirty ? null : nextJourney,
+                            icon: const Icon(Icons.explore_outlined),
+                            label: Text(l.nextJourney),
                           ),
                         ),
                       if (s.appointmentDay == s.day && !s.applied) ...[

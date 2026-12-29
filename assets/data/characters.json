@@ -1,0 +1,7 @@
+[
+ {"id":"deniz","name":"Deniz","professionTr":"Mimar","professionEn":"Architect","homeTr":"Türkiye","homeEn":"Türkiye","balance":1800,"income":1000,"expenses":650},
+ {"id":"priya","name":"Priya","professionTr":"Araştırmacı","professionEn":"Researcher","homeTr":"Hindistan","homeEn":"India","balance":1600,"income":950,"expenses":610},
+ {"id":"lin","name":"Lin","professionTr":"Yüksek lisans öğrencisi","professionEn":"Graduate student","homeTr":"Çin","homeEn":"China","balance":1400,"income":800,"expenses":520},
+ {"id":"aziz","name":"Aziz","professionTr":"İşletme sahibi","professionEn":"Business owner","homeTr":"Özbekistan","homeEn":"Uzbekistan","balance":2100,"income":1150,"expenses":800},
+ {"id":"maryam","name":"Maryam","professionTr":"Akademisyen","professionEn":"Academic","homeTr":"Afganistan","homeEn":"Afghanistan","balance":1700,"income":980,"expenses":620}
+]

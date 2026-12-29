@@ -236,4 +236,25 @@ class AppLocalizationsTr extends AppLocalizations {
   String appointmentDynamic(int fee, int days) {
     return '−$fee bütçe · −1 izin · $days gün sonra randevu';
   }
+
+  @override
+  String get nextJourney => 'Yeni bir yolculuk planla';
+
+  @override
+  String get journeyEvent => 'Yeni yolculuk hedefi';
+
+  @override
+  String get characterSelect => 'Karakter seç';
+
+  @override
+  String get incomeLabel => 'Aylık gelir';
+
+  @override
+  String get expensesLabel => 'Aylık gider';
+
+  @override
+  String get characterLabel => 'Karakter';
+
+  @override
+  String get characterOrigin => 'Yaşadığı ülke';
 }

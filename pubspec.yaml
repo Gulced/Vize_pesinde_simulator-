@@ -20,3 +20,5 @@ flutter:
   uses-material-design: true
   assets:
     - assets/data/routes.json
+    - assets/data/characters.json
+    - assets/art/travel_desk.png
