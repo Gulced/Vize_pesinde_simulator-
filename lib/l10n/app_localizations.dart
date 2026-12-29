@@ -167,8 +167,8 @@ abstract class AppLocalizations {
   /// No description provided for @overtimeDetail.
   ///
   /// In en, this message translates to:
-  /// **'+180 budget · −15 energy · +8 stress · +3 performance'**
-  String get overtimeDetail;
+  /// **'+{pay} budget · −15 energy · +8 stress · +3 performance'**
+  String overtimeDetail(int pay);
 
   /// No description provided for @rest.
   ///
@@ -1093,6 +1093,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'−{cost} budget · −{energy} energy'**
   String costLine(int cost, int energy);
+
+  /// No description provided for @difficulty.
+  ///
+  /// In en, this message translates to:
+  /// **'Difficulty'**
+  String get difficulty;
+
+  /// No description provided for @relaxed.
+  ///
+  /// In en, this message translates to:
+  /// **'Relaxed'**
+  String get relaxed;
+
+  /// No description provided for @balanced.
+  ///
+  /// In en, this message translates to:
+  /// **'Balanced'**
+  String get balanced;
+
+  /// No description provided for @realistic.
+  ///
+  /// In en, this message translates to:
+  /// **'Realistic'**
+  String get realistic;
+
+  /// No description provided for @relaxedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A file with one gap can still pass. Full savings, later appointments, longer-lasting documents.'**
+  String get relaxedHint;
+
+  /// No description provided for @balancedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Approval needs an almost complete file. Less savings and slightly costlier living.'**
+  String get balancedHint;
+
+  /// No description provided for @realisticHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A flawless file, thin savings, a close appointment, short-lived documents and frequent events. A fictional game challenge only; it does not predict real visa outcomes.'**
+  String get realisticHint;
 }
 
 class _AppLocalizationsDelegate

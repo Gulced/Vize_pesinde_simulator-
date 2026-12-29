@@ -11,7 +11,7 @@
   "leave": "İzin günü",
   "prepare": "Belgeleri hazırla",
   "overtime": "Fazla mesai yap",
-  "overtimeDetail": "+180 bütçe · −15 enerji · +8 stres · +3 performans",
+  "overtimeDetail": "+{pay} bütçe · −15 enerji · +8 stres · +3 performans",
   "rest": "Mola ver",
   "restDetail": "+{energy} enerji · −10 stres",
   "appointment": "Erken randevu al",
@@ -286,6 +286,20 @@
         "type": "int"
       },
       "energy": {
+        "type": "int"
+      }
+    }
+  },
+  "difficulty": "Zorluk",
+  "relaxed": "Rahat",
+  "balanced": "Dengeli",
+  "realistic": "Gerçekçi",
+  "relaxedHint": "Bir belge eksikse de onay çıkabilir. Birikimin tam, randevular geç, belgeler uzun süre geçerli.",
+  "balancedHint": "Onay için dosyanın neredeyse tamamı gerekir. Daha az birikim, biraz daha pahalı hayat.",
+  "realisticHint": "Eksiksiz dosya, az birikim, yakın randevu, kısa süreli belgeler ve sık olaylar. Yalnızca kurgusal oyun zorluğudur; gerçek vize sonucunu tahmin etmez.",
+  "@overtimeDetail": {
+    "placeholders": {
+      "pay": {
         "type": "int"
       }
     }

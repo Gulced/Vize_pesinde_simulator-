@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../engine/difficulty.dart';
 import '../l10n/app_localizations.dart';
+import 'difficulty_text.dart';
 import 'portrait.dart';
 import 'theme.dart';
 
@@ -8,6 +10,7 @@ typedef CreatorResult = ({
   String name,
   Map<String, int> look,
   Map<String, int> traits,
+  Difficulty difficulty,
 });
 
 const traitPoints = 6;
@@ -32,6 +35,7 @@ class _CharacterCreatorState extends State<CharacterCreator> {
   late final name = TextEditingController(text: widget.name);
   late final look = Map.of(widget.look);
   late final traits = Map.of(widget.traits);
+  Difficulty difficulty = Difficulty.balanced;
 
   @override
   void dispose() {
@@ -90,6 +94,7 @@ class _CharacterCreatorState extends State<CharacterCreator> {
                 name: typed.isEmpty ? widget.name : typed,
                 look: look,
                 traits: traits,
+                difficulty: difficulty,
               ));
             },
             child: Text(l.startCareer),
@@ -108,6 +113,22 @@ class _CharacterCreatorState extends State<CharacterCreator> {
                 controller: name,
                 maxLength: 24,
                 decoration: InputDecoration(labelText: l.characterName),
+              ),
+              sectionTitle(l.difficulty),
+              SegmentedButton<Difficulty>(
+                showSelectedIcon: false,
+                segments: [
+                  for (final d in Difficulty.values)
+                    ButtonSegment(value: d, label: Text(difficultyName(l, d))),
+                ],
+                selected: {difficulty},
+                onSelectionChanged: (picked) =>
+                    setState(() => difficulty = picked.first),
+              ),
+              const SizedBox(height: 6),
+              Text(
+                difficultyHint(l, difficulty),
+                style: const TextStyle(color: muted),
               ),
               sectionTitle(l.appearance),
               for (final MapEntry(:key, :value) in lookOptions.entries)

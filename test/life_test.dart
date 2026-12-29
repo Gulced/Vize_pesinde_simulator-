@@ -111,7 +111,7 @@ void main() {
     expect(loaded.family, 33);
 
     final old = SaveCodec.encode(GameState())
-        .replaceFirst('"version":5', '"version":4,"documents":50')
+        .replaceFirst('"version":6', '"version":4,"documents":50')
         .replaceFirst(RegExp(r'"papers":\{\},'), '');
     final migrated = GameEngine(SaveCodec.decode(old));
     expect(migrated.readiness, 50);

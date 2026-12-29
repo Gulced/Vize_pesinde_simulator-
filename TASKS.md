@@ -1,5 +1,5 @@
 # Priorities
-1. Human playtest and difficulty tuning; add the three difficulty levels.
+1. Human playtest and tuning of the three difficulty levels; lengthen the campaign toward 12-36 months.
 2. Interview scene tied to past choices and documents.
 3. Travel planning with dates, flights and accommodation; country detail screens and charts.
 4. Individual NPCs, job changes, news centre, more events toward 100, more countries.

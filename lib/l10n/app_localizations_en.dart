@@ -44,8 +44,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get overtime => 'Work overtime';
 
   @override
-  String get overtimeDetail =>
-      '+180 budget · −15 energy · +8 stress · +3 performance';
+  String overtimeDetail(int pay) {
+    return '+$pay budget · −15 energy · +8 stress · +3 performance';
+  }
 
   @override
   String get rest => 'Take a break';
@@ -551,4 +552,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String costLine(int cost, int energy) {
     return '−$cost budget · −$energy energy';
   }
+
+  @override
+  String get difficulty => 'Difficulty';
+
+  @override
+  String get relaxed => 'Relaxed';
+
+  @override
+  String get balanced => 'Balanced';
+
+  @override
+  String get realistic => 'Realistic';
+
+  @override
+  String get relaxedHint =>
+      'A file with one gap can still pass. Full savings, later appointments, longer-lasting documents.';
+
+  @override
+  String get balancedHint =>
+      'Approval needs an almost complete file. Less savings and slightly costlier living.';
+
+  @override
+  String get realisticHint =>
+      'A flawless file, thin savings, a close appointment, short-lived documents and frequent events. A fictional game challenge only; it does not predict real visa outcomes.';
 }

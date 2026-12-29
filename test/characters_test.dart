@@ -27,7 +27,7 @@ void main() {
     for (var i = 0; i < 29; i++) {
       game.advance();
     }
-    expect(s.balance, c.balance + c.income - c.expenses);
+    expect(s.balance, c.balance + c.income - game.expenses);
     final restored = SaveCodec.decode(SaveCodec.encode(s));
     expect(restored.characterName, 'Priya');
     expect(restored.monthlyIncome, 950);

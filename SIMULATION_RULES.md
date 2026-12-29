@@ -8,3 +8,19 @@ All numbers are fictional. One action per day. Start: energy 80, stress 20, mana
 **Time.** Every 30 days: income minus expenses, +1 leave (max 20), +60 support if family 75+. Every 10 days: family and friends -3, performance -2. Every 60 days: +80 income (max 5 times) if performance 70+ and manager 60+; a warning (manager -8) if performance under 30. Friends 75+ halve accommodation cost. Time stops for events and appointments.
 
 Events: see DECISION_SYSTEM.md.
+
+## Difficulty (`lib/engine/difficulty.dart`)
+The numbers above are the base values; each level overrides or scales them.
+
+| | Relaxed | Balanced | Realistic |
+|---|---|---|---|
+| Approval / second chance | 75 / 50 | 90 / 65 | 95 / 75 |
+| Days to second appointment | 10 | 7 | 5 |
+| Starting savings | 100% | 65% | 45% |
+| Fees and documents | 80% | 100% | 125% |
+| Living costs | 90% | 110% | 140% |
+| Document validity | 150% | 100% | 80% |
+| Overtime pay | 200 | 150 | 130 |
+| Daily event chance / minimum gap | 22% / 4 | 28% / 3 | 36% / 2 |
+
+These are fictional game pressure and predict nothing about real visas.

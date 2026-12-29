@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'difficulty_text.dart';
 import 'portrait.dart';
 import 'theme.dart';
 import 'view_context.dart';
@@ -47,7 +48,8 @@ class LifeTab extends StatelessWidget {
                     style: const TextStyle(color: muted),
                   ),
                   Text('${l.incomeLabel}: ${s.monthlyIncome}'),
-                  Text('${l.expensesLabel}: ${s.monthlyExpenses}'),
+                  Text('${l.expensesLabel}: ${v.game.expenses}'),
+                  Text('${l.difficulty}: ${difficultyName(l, s.difficulty)}'),
                   Text('${l.approvalsCount}: ${v.game.approvals}'),
                 ],
               ),

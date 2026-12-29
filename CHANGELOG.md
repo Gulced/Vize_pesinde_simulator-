@@ -1,5 +1,7 @@
 # Changelog
 ## Unreleased
+Three difficulty levels (relaxed, balanced, realistic) with tighter balanced rules; expiring papers can be renewed before an appointment; save v6.
+
 Documents with validity periods and three-way results; performance, raises, leave accrual, family and friends; four-tab layout with next-step hint, calendar and skip-ahead; vector portraits and character creator; route-specific and chained events (43 total); save v5.
 
 Data-driven world events: 32 bilingual events with conditions, cooldowns, delayed consequences that name their cause, seeded replayable timeline, event card UI, save v4 (migrates v1–v3).

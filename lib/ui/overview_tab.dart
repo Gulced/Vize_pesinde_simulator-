@@ -165,13 +165,13 @@ class OverviewContent {
       ),
       action(
         l.appointment,
-        l.appointmentDynamic(route.fee, route.waitDays),
+        l.appointmentDynamic(v.game.fee, route.waitDays),
         Icons.event_available_outlined,
         ActionId.earlyAppointment,
       ),
       action(
         l.overtime,
-        l.overtimeDetail,
+        l.overtimeDetail(v.game.rules.overtimePay),
         Icons.work_outline,
         ActionId.overtime,
       ),

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../engine/game.dart';
 import 'theme.dart';
 import 'view_context.dart';
 
@@ -19,12 +18,12 @@ class FilesTab extends StatelessWidget {
         meter(
           l.fileStrength,
           game.readiness,
-          color: game.readiness >= GameEngine.approvedAt
+          color: game.readiness >= game.rules.approvedAt
               ? good
-              : game.readiness >= GameEngine.retryAt
+              : game.readiness >= game.rules.retryAt
               ? warn
               : bad,
-          hint: l.thresholds(GameEngine.approvedAt, GameEngine.retryAt),
+          hint: l.thresholds(game.rules.approvedAt, game.rules.retryAt),
         ),
         if (game.state.fileNote != 0)
           Text(
@@ -53,6 +52,7 @@ class FilesTab extends StatelessWidget {
                 ? l.paperLapses(expiry)
                 : l.paperValid(expiry);
             final open = !v.locked && game.canPrepare(paper.id);
+            final renew = game.needsPaper(paper.id);
             return Card(
               color: panel,
               child: ListTile(
@@ -70,10 +70,10 @@ class FilesTab extends StatelessWidget {
                 ),
                 title: Text(paper.name.of(v.turkish)),
                 subtitle: Text(
-                  '$status\n${l.costLine(game.paperCost(paper), game.paperEnergy(paper))} · ${l.validFor(paper.validDays)}',
+                  '$status\n${l.costLine(game.paperCost(paper), game.paperEnergy(paper))} · ${l.validFor(game.validDays(paper))}',
                 ),
                 isThreeLine: true,
-                trailing: valid
+                trailing: !renew
                     ? null
                     : FilledButton(
                         onPressed: open ? () => v.prepare(paper.id) : null,

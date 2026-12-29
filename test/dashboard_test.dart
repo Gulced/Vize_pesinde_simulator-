@@ -95,7 +95,7 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.text('17/100'), findsOneWidget);
-    expect(find.text('1710'), findsOneWidget);
+    expect(find.text('1080'), findsOneWidget);
   });
 
   for (final size in [const Size(320, 568), const Size(1024, 768)]) {

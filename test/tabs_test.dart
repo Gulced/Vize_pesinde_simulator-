@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:visa_quest/engine/characters.dart';
+import 'package:visa_quest/engine/difficulty.dart';
 import 'package:visa_quest/engine/events.dart';
 import 'package:visa_quest/engine/game.dart';
 import 'package:visa_quest/engine/routes.dart';
@@ -79,6 +80,14 @@ void main() {
     expect(find.byType(CharacterCreator), findsOneWidget);
     await tester.enterText(find.byType(TextField), 'Ada');
     await tester.scrollUntilVisible(
+      find.text('Gerçekçi'),
+      100,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.tap(find.text('Gerçekçi'));
+    await tester.pump();
+    expect(find.textContaining('gerçek vize sonucunu'), findsOneWidget);
+    await tester.scrollUntilVisible(
       find.byTooltip('Ten +'),
       100,
       scrollable: find.byType(Scrollable).first,
@@ -101,6 +110,7 @@ void main() {
     await tester.pumpAndSettle();
     final saved = SaveCodec.decode(store.values['visa_quest.slot.1']!);
     expect(saved.characterName, 'Ada');
+    expect(saved.difficulty, Difficulty.realistic);
     expect(saved.look['skin'], 2);
     expect(saved.traits, {'organisation': 1, 'communication': 2, 'stamina': 3});
   });

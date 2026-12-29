@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'difficulty.dart';
 import 'documents.dart';
 import 'game.dart';
 import 'routes.dart';
@@ -7,7 +8,8 @@ import 'routes.dart';
 /// Versioned simulation state encoding; storage is managed by SaveRepository.
 class SaveCodec {
   static String encode(GameState s) => jsonEncode({
-    'version': 5,
+    'version': 6,
+    'difficulty': s.difficulty.name,
     'papers': s.papers,
     'fileNote': s.fileNote,
     'performance': s.performance,
@@ -50,7 +52,7 @@ class SaveCodec {
   static GameState decode(String json) {
     final data = jsonDecode(json);
     if (data is! Map<String, dynamic> ||
-        !const [1, 2, 3, 4, 5].contains(data['version'])) {
+        !const [1, 2, 3, 4, 5, 6].contains(data['version'])) {
       throw const FormatException('Unsupported save version');
     }
     int number(String key, {int? min, int? max}) {
@@ -84,6 +86,11 @@ class SaveCodec {
         throw const FormatException('Invalid route');
       }
       s.routeId = routeId;
+    }
+    if (data['version'] >= 6) {
+      final difficulty = Difficulty.values.asNameMap()[data['difficulty']];
+      if (difficulty == null) throw const FormatException('Invalid difficulty');
+      s.difficulty = difficulty;
     }
     if (data['version'] >= 5) {
       s.fileNote = number('fileNote', min: -30, max: 20);

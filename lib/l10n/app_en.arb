@@ -11,7 +11,7 @@
   "leave": "Leave days",
   "prepare": "Prepare documents",
   "overtime": "Work overtime",
-  "overtimeDetail": "+180 budget · −15 energy · +8 stress · +3 performance",
+  "overtimeDetail": "+{pay} budget · −15 energy · +8 stress · +3 performance",
   "rest": "Take a break",
   "restDetail": "+{energy} energy · −10 stress",
   "appointment": "Book an earlier appointment",
@@ -286,6 +286,20 @@
         "type": "int"
       },
       "energy": {
+        "type": "int"
+      }
+    }
+  },
+  "difficulty": "Difficulty",
+  "relaxed": "Relaxed",
+  "balanced": "Balanced",
+  "realistic": "Realistic",
+  "relaxedHint": "A file with one gap can still pass. Full savings, later appointments, longer-lasting documents.",
+  "balancedHint": "Approval needs an almost complete file. Less savings and slightly costlier living.",
+  "realisticHint": "A flawless file, thin savings, a close appointment, short-lived documents and frequent events. A fictional game challenge only; it does not predict real visa outcomes.",
+  "@overtimeDetail": {
+    "placeholders": {
+      "pay": {
         "type": "int"
       }
     }

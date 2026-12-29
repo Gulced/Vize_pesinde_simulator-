@@ -142,6 +142,9 @@ class _DashboardState extends State<Dashboard> {
           );
       final result = await repository.load(target);
       final state = result.state ?? (GameState()..seed = newSeed());
+      if (result.state == null) {
+        state.balance = state.difficulty.startingBalance(state.balance);
+      }
       final route = routes.find(state.routeId);
       people.find(state.characterId);
       if (state.activeEvent != null) world.find(state.activeEvent!);
@@ -319,7 +322,8 @@ class _DashboardState extends State<Dashboard> {
         ..routeId = selected.id
         ..characterId = person.id
         ..characterName = custom.name
-        ..balance = person.balance
+        ..difficulty = custom.difficulty
+        ..balance = custom.difficulty.startingBalance(person.balance)
         ..monthlyIncome = person.income
         ..monthlyExpenses = person.expenses;
       state.look.addAll(custom.look);

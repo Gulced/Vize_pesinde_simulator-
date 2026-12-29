@@ -1,3 +1,4 @@
+import 'difficulty.dart';
 import 'documents.dart';
 import 'events.dart';
 import 'routes.dart';
@@ -33,6 +34,7 @@ class PendingEffect {
 }
 
 class GameState {
+  Difficulty difficulty = Difficulty.balanced;
   int seed = 1;
   String? activeEvent;
   String routeId = 'italy';
@@ -92,12 +94,13 @@ class GameEngine {
   RouteDefinition route;
 
   static const _firstEventDay = 3;
-  static const _eventChancePercent = 28;
-  static const _minDaysBetweenEvents = 3;
 
-  static const approvedAt = 85;
-  static const retryAt = 60;
-  static const retryDays = 7;
+  Difficulty get rules => state.difficulty;
+  int _scaledCost(int base) => base * rules.costPercent ~/ 100;
+  int get fee => _scaledCost(route.fee);
+  int get expenses => state.monthlyExpenses * rules.expensePercent ~/ 100;
+  int validDays(DocumentDefinition paper) =>
+      paper.validDays * rules.validityPercent ~/ 100;
 
   int _trait(String key) => state.traits[key] ?? 0;
 
@@ -110,7 +113,7 @@ class GameEngine {
     final prepared = state.papers[id];
     return prepared == null
         ? null
-        : prepared + DocumentDefinition.find(id)!.validDays;
+        : prepared + validDays(DocumentDefinition.find(id)!);
   }
 
   bool isValid(String id, [int? day]) {
@@ -133,10 +136,19 @@ class GameEngine {
       history.where((e) => e.key == 'approved').length;
   int get approvals => approvalsIn(state.history);
 
-  int paperCost(DocumentDefinition paper) =>
-      paper.id == 'reservation' && state.friend >= 75
-      ? paper.cost ~/ 2
-      : paper.cost;
+  int paperCost(DocumentDefinition paper) {
+    final cost = _scaledCost(paper.cost);
+    return paper.id == 'reservation' && state.friend >= 75 ? cost ~/ 2 : cost;
+  }
+
+  /// Missing, expired, or running out before a booked appointment.
+  bool needsPaper(String id) {
+    final appointment = state.applied ? null : state.appointmentDay;
+    return !isValid(id) ||
+        (appointment != null &&
+            !isValid(id, appointment) &&
+            state.day > state.papers[id]!);
+  }
 
   int paperEnergy(DocumentDefinition paper) {
     final cost = paper.energy - _trait('organisation');
@@ -149,7 +161,7 @@ class GameEngine {
     final paper = DocumentDefinition.find(id);
     return paper != null &&
         !state.actedToday &&
-        !isValid(id) &&
+        needsPaper(id) &&
         state.balance >= paperCost(paper) &&
         state.energy >= paperEnergy(paper);
   }
@@ -172,7 +184,7 @@ class GameEngine {
   /// The next required paper that is missing or expired and affordable.
   String? get nextPaper {
     for (final id in route.papers) {
-      if (!isValid(id) &&
+      if (needsPaper(id) &&
           state.balance >= paperCost(DocumentDefinition.find(id)!) &&
           state.energy >= paperEnergy(DocumentDefinition.find(id)!)) {
         return id;
@@ -192,7 +204,7 @@ class GameEngine {
         ActionId.friends => state.balance >= 40,
         ActionId.earlyAppointment =>
           state.appointmentDay == null &&
-              state.balance >= route.fee &&
+              state.balance >= fee &&
               state.leave > 0,
       };
 
@@ -208,7 +220,12 @@ class GameEngine {
       case ActionId.prepare:
         break;
       case ActionId.overtime:
-        _apply({'balance': 180, 'energy': -15, 'stress': 8, 'performance': 3});
+        _apply({
+          'balance': rules.overtimePay,
+          'energy': -15,
+          'stress': 8,
+          'performance': 3,
+        });
       case ActionId.focus:
         _apply({'energy': -10, 'performance': 7, 'relationship': 2});
       case ActionId.rest:
@@ -227,7 +244,7 @@ class GameEngine {
           'friend': 8 + _trait('communication'),
         });
       case ActionId.earlyAppointment:
-        state.balance -= route.fee;
+        state.balance -= fee;
         state.leave--;
         state.appointmentDay = state.day + route.waitDays;
         state.stress = (state.stress + 10).clamp(0, 100);
@@ -244,7 +261,7 @@ class GameEngine {
     state.day++;
     state.actedToday = false;
     if (state.day % 30 == 0) {
-      final net = state.monthlyIncome - state.monthlyExpenses;
+      final net = state.monthlyIncome - expenses;
       state.balance += net;
       state.history.add(HistoryEntry(state.day, 'income', net));
       if (state.leave < 20) state.leave++;
@@ -378,12 +395,10 @@ class GameEngine {
   void _drawEvent() {
     if (state.day < _firstEventDay || state.appointmentDay == state.day) return;
     final tooSoon = state.history.any(
-      (e) =>
-          e.key.startsWith('event:') &&
-          state.day - e.day < _minDaysBetweenEvents,
+      (e) => e.key.startsWith('event:') && state.day - e.day < rules.eventGap,
     );
     if (tooSoon) return;
-    if (_roll(0) % 100 >= _eventChancePercent) return;
+    if (_roll(0) % 100 >= rules.eventChance) return;
     final pool = events.events.where(_eligible).toList();
     if (pool.isEmpty) return;
     var ticket = _roll(1) % pool.fold(0, (sum, e) => sum + e.weight);
@@ -450,14 +465,14 @@ class GameEngine {
     if (appointment == state.day) return Advice.attend;
     if (state.energy < 20) return Advice.rest;
     // Judge the file as it will be on the day it is examined.
-    final ready = readinessOn(appointment ?? state.day) >= approvedAt;
+    final ready = readinessOn(appointment ?? state.day) >= rules.approvedAt;
     if (!ready) {
       return nextPaper != null || state.actedToday
           ? Advice.prepare
           : Advice.earn;
     }
     if (appointment != null) return Advice.wait;
-    return state.balance >= route.fee ? Advice.book : Advice.earn;
+    return state.balance >= fee ? Advice.book : Advice.earn;
   }
 
   /// Continue the same career after a completed application.
@@ -480,13 +495,13 @@ class GameEngine {
   String? submit() {
     if (state.appointmentDay != state.day || state.applied) return null;
     final score = readiness;
-    final result = score >= approvedAt
+    final result = score >= rules.approvedAt
         ? 'approved'
-        : score >= retryAt
+        : score >= rules.retryAt
         ? 'moreDocuments'
         : 'rejected';
     if (result == 'moreDocuments') {
-      state.appointmentDay = state.day + retryDays;
+      state.appointmentDay = state.day + rules.retryDays;
     } else {
       state.applied = true;
     }

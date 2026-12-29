@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:visa_quest/engine/characters.dart';
+import 'package:visa_quest/engine/difficulty.dart';
 import 'package:visa_quest/engine/events.dart';
 import 'package:visa_quest/engine/game.dart';
 import 'package:visa_quest/engine/routes.dart';
@@ -41,28 +42,48 @@ void main() {
   final people = CharacterCatalog.fromJson(_read('characters'));
   final events = EventCatalog.fromJson(_read('events'));
 
-  test('following the hint wins on every character and route', () {
+  /// Days a hint-following player needs for three approvals.
+  List<int> campaigns(Difficulty difficulty, int limit) {
+    final days = <int>[];
     final slow = <String>[];
     for (final person in people.characters) {
       for (final route in routes.routes) {
         for (var seed = 1; seed <= 10; seed++) {
           final state = GameState()
+            ..difficulty = difficulty
             ..seed = seed * 7919
             ..routeId = route.id
-            ..balance = person.balance
+            ..balance = difficulty.startingBalance(person.balance)
             ..monthlyIncome = person.income
             ..monthlyExpenses = person.expenses;
           final g = GameEngine(state, route, events);
           var steps = 0;
-          while (g.approvals < 3 && steps++ < 1500 && state.day < 540) {
+          while (g.approvals < 3 && steps++ < 3000 && state.day < limit) {
             _followAdvice(g);
           }
           if (g.approvals < 3) {
             slow.add('${person.id}/${route.id}/$seed: ${g.approvals}');
           }
+          days.add(state.day);
         }
       }
     }
-    expect(slow, isEmpty);
+    expect(slow, isEmpty, reason: difficulty.name);
+    return days;
+  }
+
+  test('every level is winnable and each is slower than the last', () {
+    final average = [
+      for (final (difficulty, limit) in [
+        (Difficulty.relaxed, 540),
+        (Difficulty.balanced, 720),
+        (Difficulty.realistic, 1080),
+      ])
+        campaigns(difficulty, limit).fold(0, (a, b) => a + b) / 250,
+    ];
+    // ignore: avoid_print
+    print('average days to three approvals: $average');
+    expect(average[1], greaterThan(average[0] * 1.1));
+    expect(average[2], greaterThan(average[1] * 1.05));
   });
 }

@@ -15,7 +15,7 @@ void main() {
       await repo.save(2, second.state);
       final restarted = SaveRepository(storage);
       expect((await restarted.load(1)).state!.papers.keys, ['passport']);
-      expect((await restarted.load(2)).state!.balance, 1980);
+      expect((await restarted.load(2)).state!.balance, 1950);
       expect((await restarted.load(3)).state, isNull);
     },
   );

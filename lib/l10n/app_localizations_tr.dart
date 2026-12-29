@@ -44,8 +44,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get overtime => 'Fazla mesai yap';
 
   @override
-  String get overtimeDetail =>
-      '+180 bütçe · −15 enerji · +8 stres · +3 performans';
+  String overtimeDetail(int pay) {
+    return '+$pay bütçe · −15 enerji · +8 stres · +3 performans';
+  }
 
   @override
   String get rest => 'Mola ver';
@@ -547,4 +548,28 @@ class AppLocalizationsTr extends AppLocalizations {
   String costLine(int cost, int energy) {
     return '−$cost bütçe · −$energy enerji';
   }
+
+  @override
+  String get difficulty => 'Zorluk';
+
+  @override
+  String get relaxed => 'Rahat';
+
+  @override
+  String get balanced => 'Dengeli';
+
+  @override
+  String get realistic => 'Gerçekçi';
+
+  @override
+  String get relaxedHint =>
+      'Bir belge eksikse de onay çıkabilir. Birikimin tam, randevular geç, belgeler uzun süre geçerli.';
+
+  @override
+  String get balancedHint =>
+      'Onay için dosyanın neredeyse tamamı gerekir. Daha az birikim, biraz daha pahalı hayat.';
+
+  @override
+  String get realisticHint =>
+      'Eksiksiz dosya, az birikim, yakın randevu, kısa süreli belgeler ve sık olaylar. Yalnızca kurgusal oyun zorluğudur; gerçek vize sonucunu tahmin etmez.';
 }

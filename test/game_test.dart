@@ -41,6 +41,6 @@ void main() {
     final g = GameEngine();
     expect(g.decide(ActionId.overtime, 'a'), isTrue);
     expect(g.decide(ActionId.overtime, 'b'), isFalse);
-    expect(g.state.balance, 1980);
+    expect(g.state.balance, 1950);
   });
 }
