@@ -122,7 +122,7 @@ class CharacterPicker extends StatelessWidget {
                 Text(
                   '${person.profession(turkish)} · ${person.home(turkish)}',
                   maxLines: 2,
-                  style: const TextStyle(fontSize: 11),
+                  style: const TextStyle(fontSize: 13),
                 ),
               ],
             ),
@@ -137,9 +137,9 @@ class CharacterPicker extends StatelessWidget {
           ),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+            // No fill of its own, so the card keeps its rounded edge.
             decoration: const BoxDecoration(
-              color: panel,
-              border: Border(top: BorderSide(color: ink, width: 1.6)),
+              border: Border(top: BorderSide(color: panelDark, width: 1.6)),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -147,7 +147,7 @@ class CharacterPicker extends StatelessWidget {
                 Text(
                   '${l.visaChance}: ${l.withFullFile(startChance(person))}',
                   style: TextStyle(
-                    fontSize: 12,
+                    fontSize: 13.5,
                     fontWeight: FontWeight.w700,
                     color: chanceColor(startChance(person)),
                   ),
@@ -155,13 +155,13 @@ class CharacterPicker extends StatelessWidget {
                 Text(
                   '${l.startStrain} ${'◆' * strain(person)}${'◇' * (3 - strain(person))}',
                   style: const TextStyle(
-                    fontSize: 11,
+                    fontSize: 13,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
                 Text(
                   '${l.incomeLabel}: ${euro(l, person.income)} · ${l.expensesLabel}: ${euro(l, person.expenses)}',
-                  style: const TextStyle(fontSize: 10, color: muted),
+                  style: const TextStyle(fontSize: 12, color: muted),
                 ),
               ],
             ),

@@ -95,9 +95,11 @@ class _SplashState extends State<Splash> with SingleTickerProviderStateMixin {
                                               style: TextStyle(
                                                 fontFamily: displayFont,
                                                 fontWeight: FontWeight.w800,
-                                                fontSize: 62 * scale,
-                                                height: .98,
-                                                letterSpacing: 4,
+                                                fontSize:
+                                                    (i < 2 ? 62 : 34) * scale,
+                                                // Clear of the cedilla above it.
+                                                height: i < 2 ? .98 : 1.6,
+                                                letterSpacing: i < 2 ? 4 : 9,
                                                 color: i == 0 ? ink : accent,
                                                 shadows: const [
                                                   Shadow(

@@ -24,28 +24,26 @@ class BrandLogo extends StatelessWidget {
         ),
         const SizedBox(width: 8),
         Flexible(
-          child: ConstrainedBox(
-            // Narrow enough that the two words stack.
-            constraints: const BoxConstraints(maxWidth: 108),
-            child: Text.rich(
-              TextSpan(
-                children: [
-                  TextSpan(text: '${words.first} '),
-                  TextSpan(
-                    text: words.skip(1).join(' '),
-                    style: const TextStyle(color: burgundy),
-                  ),
-                ],
-              ),
-              maxLines: 2,
-              textScaler: TextScaler.noScaling,
-              style: const TextStyle(
-                fontFamily: displayFont,
-                fontWeight: FontWeight.w700,
-                fontSize: 20,
-                height: 1.05,
-                color: ink,
-              ),
+          child: Text.rich(
+            // One word to a line.
+            TextSpan(
+              children: [
+                TextSpan(text: '${words.first}\n'),
+                TextSpan(
+                  text: words.skip(1).join('\n'),
+                  style: const TextStyle(color: burgundy),
+                ),
+              ],
+            ),
+            maxLines: 3,
+            semanticsLabel: words.join(' '),
+            textScaler: TextScaler.noScaling,
+            style: const TextStyle(
+              fontFamily: displayFont,
+              fontWeight: FontWeight.w700,
+              fontSize: 15,
+              height: 1.05,
+              color: ink,
             ),
           ),
         ),

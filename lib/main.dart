@@ -778,7 +778,7 @@ class _DashboardState extends State<Dashboard> {
                 const SizedBox(height: 8),
                 for (final route in catalog!.routes)
                   Card(
-                    color: panelDark,
+                    color: panel,
                     child: ListTile(
                       title: Row(
                         children: [

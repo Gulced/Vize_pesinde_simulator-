@@ -138,10 +138,10 @@ void main() {
         VisaQuest(store: playedStore(), catalog: routes, characters: people),
       );
       await tester.pumpAndSettle();
-      expect(find.text('Vize Peşinde'), findsOneWidget);
+      expect(find.text('Vize\nPeşinde\nSimülatör'), findsOneWidget);
       await tester.tap(find.text('English'));
       await tester.pumpAndSettle();
-      expect(find.text('Visa Quest'), findsOneWidget);
+      expect(find.text('Visa\nQuest\nSimulator'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
   }

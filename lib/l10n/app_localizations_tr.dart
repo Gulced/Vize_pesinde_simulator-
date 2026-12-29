@@ -10,7 +10,7 @@ class AppLocalizationsTr extends AppLocalizations {
   AppLocalizationsTr([String locale = 'tr']) : super(locale);
 
   @override
-  String get title => 'Vize Peşinde';
+  String get title => 'Vize Peşinde Simülatör';
 
   @override
   String get fiction =>
@@ -774,7 +774,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get aboutBody =>
-      'Vize Peşinde kurgusal bir yaşam ve başvuru oyunudur. Ülkeler için kullanılan ücretler, süreler, sorular ve sonuçlar kurgudur; gerçek vize kurallarını, istatistiklerini veya sonuçlarını göstermez. Gerçek bir başvuru için resmi kaynaklara bak.';
+      'Vize Peşinde Simülatör kurgusal bir yaşam ve başvuru oyunudur. Ülkeler için kullanılan ücretler, süreler, sorular ve sonuçlar kurgudur; gerçek vize kurallarını, istatistiklerini veya sonuçlarını göstermez. Gerçek bir başvuru için resmi kaynaklara bak.';
 
   @override
   String get privacyTitle => 'Gizlilik';
@@ -1263,7 +1263,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get offlineBody =>
-      'Vize Peşinde reklamlarla ücretsiz; oynamak için internete bağlan. İlerlemen kayıtlı.';
+      'Vize Peşinde Simülatör reklamlarla ücretsiz; oynamak için internete bağlan. İlerlemen kayıtlı.';
 
   @override
   String get breakNote => 'Zarf açılmadan önce bir reklam gösterilir.';

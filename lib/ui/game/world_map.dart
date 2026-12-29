@@ -104,12 +104,9 @@ class _MapPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final w = size.width, h = size.height;
-    canvas.drawRect(
-      Offset.zero & size,
-      Paint()..color = const Color(0xff0e1626),
-    );
+    canvas.drawRect(Offset.zero & size, Paint()..color = sky);
     // A chart grid under the land, as on a planning board.
-    final grid = Paint()..color = const Color(0x12ffffff);
+    final grid = Paint()..color = const Color(0x1417656b);
     for (var x = w / 12; x < w; x += w / 12) {
       canvas.drawLine(Offset(x, 0), Offset(x, h), grid);
     }
@@ -140,11 +137,11 @@ class _MapPainter extends CustomPainter {
       }
       land.close();
       canvas
-        ..drawPath(land, Paint()..color = const Color(0xff223150))
+        ..drawPath(land, Paint()..color = const Color(0xfff1e4c6))
         ..drawPath(
           land,
           Paint()
-            ..color = const Color(0xff44598a)
+            ..color = const Color(0xffbfa77a)
             ..style = PaintingStyle.stroke
             ..strokeWidth = 1,
         );
@@ -174,7 +171,7 @@ class _MapPainter extends CustomPainter {
       )!;
       canvas.drawCircle(along.position, 3.2, Paint()..color = accent);
     }
-    canvas.drawCircle(home, 6, Paint()..color = chalk);
+    canvas.drawCircle(home, 6, Paint()..color = Colors.white);
     canvas.drawCircle(home, 3, Paint()..color = bad);
   }
 

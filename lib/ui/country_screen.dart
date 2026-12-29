@@ -93,7 +93,6 @@ class CountryScreen extends StatelessWidget {
               ),
             ),
           ),
-          sectionTitle(l.visaChance),
           // This route is judged on the file in hand; another on a full one.
           ChancePanel(
             game.toward(route),

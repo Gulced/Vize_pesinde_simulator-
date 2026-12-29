@@ -5,6 +5,7 @@ import 'package:visa_quest/engine/characters.dart';
 import 'package:visa_quest/engine/game.dart';
 import 'package:visa_quest/engine/routes.dart';
 import 'package:visa_quest/engine/save_codec.dart';
+import 'package:visa_quest/engine/waits.dart';
 import 'package:visa_quest/main.dart';
 
 import 'support.dart';
@@ -21,6 +22,27 @@ GameEngine _refused() {
 }
 
 void main() {
+  test('a decision that comes back refused leaves the three ways on', () {
+    final state = GameState()
+      ..day = 30
+      ..balance = 3000
+      ..review = Review(
+        appeal: false,
+        result: 'rejected',
+        file: 40,
+        lost: 0,
+        chance: 29,
+        weaknesses: const [],
+        startedAt: 0,
+        readyAt: 1,
+      );
+    final g = GameEngine(state, _routes.find('italy'));
+    expect(g.collect(DateTime(2030)), isNotNull);
+    expect(g.state.applied, isFalse);
+    expect(g.refused, isTrue);
+    expect(g.canAppeal, isTrue);
+  });
+
   group('visa types', () {
     test('each asks for its own papers', () {
       final g = GameEngine(GameState(), _routes.find('germany'));

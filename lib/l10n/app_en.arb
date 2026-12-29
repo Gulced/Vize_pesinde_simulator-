@@ -1,6 +1,6 @@
 {
   "@@locale": "en",
-  "title": "Visa Quest",
+  "title": "Visa Quest Simulator",
   "fiction": "A fictional simulation. It does not predict real visa decisions.",
   "day": "Day",
   "balance": "Budget",
@@ -485,7 +485,7 @@
   "howTitle": "How to play",
   "howBody": "The aim is the visa. You do one thing a day, and each move raises or lowers your chance. Prepare the route’s papers before they lapse, book, and answer consistently with your file. The decision is drawn from the chance you see. After an approval, plan your trip. Try to see five cities in three years; each trip uses annual leave.",
   "aboutTitle": "About",
-  "aboutBody": "Visa Quest is a fictional life and application game. The fees, waiting times, questions and results used for each country are invented; they do not describe real visa rules, statistics or outcomes. For a real application, check official sources.",
+  "aboutBody": "Visa Quest Simulator is a fictional life and application game. The fees, waiting times, questions and results used for each country are invented; they do not describe real visa rules, statistics or outcomes. For a real application, check official sources.",
   "privacyTitle": "Privacy",
   "privacyBody": "There is no account. What you type, your character’s name and your saves stay on this device; deleting the app or site data deletes them. On iPhone and iPad, Google’s ad service provides the optional rewarded videos; it may collect device and usage information. Personalised ads are not requested.",
   "licences": "Open source licences",
@@ -743,7 +743,7 @@
     }
   },
   "offlineTitle": "An internet connection is needed",
-  "offlineBody": "Visa Quest is free thanks to adverts; connect to play. Your progress is saved.",
+  "offlineBody": "Visa Quest Simulator is free thanks to adverts; connect to play. Your progress is saved.",
   "breakNote": "An advert plays before the envelope opens.",
   "adviceReview": "Your decision is on its way. Meanwhile, get on with your life.",
   "splashPassport": "PASSPORT",

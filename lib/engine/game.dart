@@ -1211,7 +1211,9 @@ class GameEngine {
       // The request says what was wrong, so the next file no longer carries it.
       if (state.fileNote < 0) state.fileNote = 0;
     } else {
-      state.applied = true;
+      // A refusal is not the end of the application: it leaves a choice.
+      state.applied = result == 'approved';
+      if (!state.applied) state.appointmentDay = null;
     }
     state.interview = null;
     state.history.add(HistoryEntry(state.day, result, score));

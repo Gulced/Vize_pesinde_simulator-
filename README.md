@@ -1,4 +1,4 @@
-# Vize Peşinde / Visa Quest
+# Vize Peşinde Simülatör / Visa Quest Simulator
 
 Early, incomplete Flutter prototype of a fictional life and travel management game. It does not predict real visa outcomes. The full brief is in PROJECT_BRIEF.md; the current state and next steps are in HANDOFF.md.
 

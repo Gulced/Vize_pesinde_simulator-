@@ -10,7 +10,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get title => 'Visa Quest';
+  String get title => 'Visa Quest Simulator';
 
   @override
   String get fiction =>
@@ -777,7 +777,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aboutBody =>
-      'Visa Quest is a fictional life and application game. The fees, waiting times, questions and results used for each country are invented; they do not describe real visa rules, statistics or outcomes. For a real application, check official sources.';
+      'Visa Quest Simulator is a fictional life and application game. The fees, waiting times, questions and results used for each country are invented; they do not describe real visa rules, statistics or outcomes. For a real application, check official sources.';
 
   @override
   String get privacyTitle => 'Privacy';
@@ -1267,7 +1267,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get offlineBody =>
-      'Visa Quest is free thanks to adverts; connect to play. Your progress is saved.';
+      'Visa Quest Simulator is free thanks to adverts; connect to play. Your progress is saved.';
 
   @override
   String get breakNote => 'An advert plays before the envelope opens.';

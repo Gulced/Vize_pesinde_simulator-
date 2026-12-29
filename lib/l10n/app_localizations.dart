@@ -101,7 +101,7 @@ abstract class AppLocalizations {
   /// No description provided for @title.
   ///
   /// In en, this message translates to:
-  /// **'Visa Quest'**
+  /// **'Visa Quest Simulator'**
   String get title;
 
   /// No description provided for @fiction.
@@ -1463,7 +1463,7 @@ abstract class AppLocalizations {
   /// No description provided for @aboutBody.
   ///
   /// In en, this message translates to:
-  /// **'Visa Quest is a fictional life and application game. The fees, waiting times, questions and results used for each country are invented; they do not describe real visa rules, statistics or outcomes. For a real application, check official sources.'**
+  /// **'Visa Quest Simulator is a fictional life and application game. The fees, waiting times, questions and results used for each country are invented; they do not describe real visa rules, statistics or outcomes. For a real application, check official sources.'**
   String get aboutBody;
 
   /// No description provided for @privacyTitle.
@@ -2333,7 +2333,7 @@ abstract class AppLocalizations {
   /// No description provided for @offlineBody.
   ///
   /// In en, this message translates to:
-  /// **'Visa Quest is free thanks to adverts; connect to play. Your progress is saved.'**
+  /// **'Visa Quest Simulator is free thanks to adverts; connect to play. Your progress is saved.'**
   String get offlineBody;
 
   /// No description provided for @breakNote.

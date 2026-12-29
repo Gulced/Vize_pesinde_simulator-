@@ -1,6 +1,6 @@
 {
   "@@locale": "tr",
-  "title": "Vize Peşinde",
+  "title": "Vize Peşinde Simülatör",
   "fiction": "Kurgusal bir simülasyondur. Gerçek vize sonuçlarını öngörmez.",
   "day": "Gün",
   "balance": "Bütçe",
@@ -485,7 +485,7 @@
   "howTitle": "Nasıl oynanır",
   "howBody": "Amaç vize almak. Her gün bir iş yaparsın; her hamle vize şansını artırır ya da azaltır. Rotanın belgelerini süreleri dolmadan hazırla, randevu al ve görüşmede dosyanla tutarlı cevap ver. Karar, ekranda gördüğün şansa göre çıkar. Onay alınca yolculuğunu planla. Üç yılda beş şehri görmeye çalış; her yolculuk yıllık izninden düşer.",
   "aboutTitle": "Hakkında",
-  "aboutBody": "Vize Peşinde kurgusal bir yaşam ve başvuru oyunudur. Ülkeler için kullanılan ücretler, süreler, sorular ve sonuçlar kurgudur; gerçek vize kurallarını, istatistiklerini veya sonuçlarını göstermez. Gerçek bir başvuru için resmi kaynaklara bak.",
+  "aboutBody": "Vize Peşinde Simülatör kurgusal bir yaşam ve başvuru oyunudur. Ülkeler için kullanılan ücretler, süreler, sorular ve sonuçlar kurgudur; gerçek vize kurallarını, istatistiklerini veya sonuçlarını göstermez. Gerçek bir başvuru için resmi kaynaklara bak.",
   "privacyTitle": "Gizlilik",
   "privacyBody": "Hesap yok. Oyuna girdiğin bilgiler, karakter adın ve kayıtların yalnızca bu cihazda saklanır; uygulamayı ya da site verilerini silersen kayıtlar da silinir. iPhone ve iPad'de, istersen izleyebileceğin ödüllü videolar için Google'ın reklam hizmeti kullanılır; bu hizmet cihaz ve kullanım bilgisi toplayabilir. Kişiselleştirilmiş reklam istenmez.",
   "licences": "Açık kaynak lisansları",
@@ -743,7 +743,7 @@
     }
   },
   "offlineTitle": "İnternet bağlantısı gerekli",
-  "offlineBody": "Vize Peşinde reklamlarla ücretsiz; oynamak için internete bağlan. İlerlemen kayıtlı.",
+  "offlineBody": "Vize Peşinde Simülatör reklamlarla ücretsiz; oynamak için internete bağlan. İlerlemen kayıtlı.",
   "breakNote": "Zarf açılmadan önce bir reklam gösterilir.",
   "adviceReview": "Kararın yolda. Beklerken başka işlerine bakabilirsin.",
   "splashPassport": "PASAPORT",
