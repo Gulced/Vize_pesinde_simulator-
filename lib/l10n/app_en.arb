@@ -745,5 +745,7 @@
   "offlineTitle": "An internet connection is needed",
   "offlineBody": "Visa Quest is free thanks to adverts; connect to play. Your progress is saved.",
   "breakNote": "An advert plays before the envelope opens.",
-  "adviceReview": "Your decision is on its way. Meanwhile, get on with your life."
+  "adviceReview": "Your decision is on its way. Meanwhile, get on with your life.",
+  "splashPassport": "PASSPORT",
+  "splashStamp": "APPROVED"
 }

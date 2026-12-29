@@ -745,5 +745,7 @@
   "offlineTitle": "İnternet bağlantısı gerekli",
   "offlineBody": "Vize Peşinde reklamlarla ücretsiz; oynamak için internete bağlan. İlerlemen kayıtlı.",
   "breakNote": "Zarf açılmadan önce bir reklam gösterilir.",
-  "adviceReview": "Kararın yolda. Beklerken başka işlerine bakabilirsin."
+  "adviceReview": "Kararın yolda. Beklerken başka işlerine bakabilirsin.",
+  "splashPassport": "PASAPORT",
+  "splashStamp": "ONAY"
 }

@@ -12,3 +12,6 @@ tables in the manner of a scout report, condensed headings. Drawings keep their
 own bright pigments and dark outlines and are graded with a warm lamp and cool
 shadow (`lib/ui/cinema.dart`, the portrait shader). No grain, no hand-drawn
 interface icons.
+
+Title page (2026-12-29): drawn in code (`lib/ui/passport_scene.dart`). The dusk
+city and traveller were removed at the owner's request.

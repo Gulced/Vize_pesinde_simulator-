@@ -2347,6 +2347,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your decision is on its way. Meanwhile, get on with your life.'**
   String get adviceReview;
+
+  /// No description provided for @splashPassport.
+  ///
+  /// In en, this message translates to:
+  /// **'PASSPORT'**
+  String get splashPassport;
+
+  /// No description provided for @splashStamp.
+  ///
+  /// In en, this message translates to:
+  /// **'APPROVED'**
+  String get splashStamp;
 }
 
 class _AppLocalizationsDelegate

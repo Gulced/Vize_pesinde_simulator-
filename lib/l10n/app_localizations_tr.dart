@@ -1271,4 +1271,10 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get adviceReview =>
       'Kararın yolda. Beklerken başka işlerine bakabilirsin.';
+
+  @override
+  String get splashPassport => 'PASAPORT';
+
+  @override
+  String get splashStamp => 'ONAY';
 }

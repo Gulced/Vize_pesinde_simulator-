@@ -1275,4 +1275,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get adviceReview =>
       'Your decision is on its way. Meanwhile, get on with your life.';
+
+  @override
+  String get splashPassport => 'PASSPORT';
+
+  @override
+  String get splashStamp => 'APPROVED';
 }
