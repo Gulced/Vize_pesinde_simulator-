@@ -44,3 +44,5 @@ changed by the owner on 2026-12-29. iPad overview and character page checked.
 - 2026-12-29: six store screenshots each for iPhone 6.9" and iPad 13" are in `store/screenshots/`, taken with `tool/screenshots_main.dart` (no adverts). Fixed the chance panel showing twice during the interview. 204 tests passed.
 
 - 2026-12-29: version set to 1.0.0+1 to match App Store Connect. Release build (unsigned) checked: identifier, version, real AdMob ids, privacy manifest. No signing identity or team on this Mac yet, so nothing is signed or uploaded.
+
+- 2026-12-29: signed store IPA at build/ios/ipa/visa_quest.ipa (1.0.0 build 1), made by archiving unsigned and exporting with `-exportArchive -allowProvisioningUpdates` (no registered device needed). Not uploaded. The team id in project.pbxproj is left uncommitted on purpose.
