@@ -1596,5 +1596,502 @@
     "effects": {}
    }
   ]
+ },
+ {
+  "id": "italy_language_cafe",
+  "category": "route",
+  "weight": 14,
+  "cooldown": 90,
+  "max": 3,
+  "when": {
+   "route": "italy"
+  },
+  "title": {
+   "tr": "Roma akşamı",
+   "en": "A Rome evening"
+  },
+  "text": {
+   "tr": "Mahallede İtalya temalı bir sohbet akşamı var.",
+   "en": "There is an Italy-themed conversation night nearby."
+  },
+  "choices": [
+   {
+    "id": "go",
+    "label": {
+     "tr": "Katıl",
+     "en": "Go"
+    },
+    "effects": {
+     "balance": -35,
+     "stress": -8,
+     "friend": 6
+    }
+   },
+   {
+    "id": "skip",
+    "label": {
+     "tr": "Evde kal",
+     "en": "Stay in"
+    },
+    "effects": {
+     "energy": 8
+    }
+   }
+  ]
+ },
+ {
+  "id": "germany_forms",
+  "category": "route",
+  "weight": 16,
+  "cooldown": 90,
+  "max": 3,
+  "when": {
+   "route": "germany",
+   "minDocuments": 30
+  },
+  "title": {
+   "tr": "Form sürümü değişti",
+   "en": "A new form edition"
+  },
+  "text": {
+   "tr": "Kurgusal Almanya rotasında formun yeni sürümü yayımlandı.",
+   "en": "The fictional Germany route published a new form edition."
+  },
+  "choices": [
+   {
+    "id": "redo",
+    "label": {
+     "tr": "Yeni sürümü doldur",
+     "en": "Fill the new one"
+    },
+    "effects": {
+     "energy": -12,
+     "documents": 8
+    }
+   },
+   {
+    "id": "old",
+    "label": {
+     "tr": "Eskisiyle devam et",
+     "en": "Keep the old one"
+    },
+    "effects": {
+     "documents": -10
+    }
+   }
+  ]
+ },
+ {
+  "id": "france_festival",
+  "category": "route",
+  "weight": 16,
+  "cooldown": 120,
+  "max": 3,
+  "when": {
+   "route": "france",
+   "minBalance": 130
+  },
+  "title": {
+   "tr": "Festival dönemi",
+   "en": "Festival season"
+  },
+  "text": {
+   "tr": "Fransa rotasında konaklamalar hızla doluyor.",
+   "en": "Rooms are filling fast on the France route."
+  },
+  "choices": [
+   {
+    "id": "secure",
+    "label": {
+     "tr": "Yerini ayırt",
+     "en": "Secure a room"
+    },
+    "effects": {
+     "balance": -130,
+     "documents": 8,
+     "stress": -6
+    }
+   },
+   {
+    "id": "risk",
+    "label": {
+     "tr": "Bekle",
+     "en": "Wait"
+    },
+    "effects": {
+     "stress": 7
+    }
+   }
+  ]
+ },
+ {
+  "id": "japan_contact",
+  "category": "route",
+  "weight": 16,
+  "cooldown": 150,
+  "max": 2,
+  "when": {
+   "route": "japan"
+  },
+  "title": {
+   "tr": "Tokyo’dan bir mesaj",
+   "en": "A message from Tokyo"
+  },
+  "text": {
+   "tr": "Ortak bir tanıdık plan hazırlamana yardım edebilir.",
+   "en": "A mutual contact can help with your plan."
+  },
+  "choices": [
+   {
+    "id": "write",
+    "label": {
+     "tr": "Yazış",
+     "en": "Write back"
+    },
+    "effects": {
+     "energy": -10,
+     "friend": 5
+    },
+    "later": {
+     "days": 14,
+     "effects": {
+      "documents": 12,
+      "stress": -6
+     },
+     "text": {
+      "tr": "Tanıdığın ayrıntılı bir plan taslağı gönderdi.",
+      "en": "Your contact sent a detailed draft plan."
+     }
+    }
+   },
+   {
+    "id": "no",
+    "label": {
+     "tr": "Gerek yok",
+     "en": "No need"
+    },
+    "effects": {}
+   }
+  ]
+ },
+ {
+  "id": "canada_invite",
+  "category": "route",
+  "weight": 16,
+  "cooldown": 90,
+  "max": 3,
+  "when": {
+   "route": "canada"
+  },
+  "title": {
+   "tr": "Davet gecikiyor",
+   "en": "The invitation is late"
+  },
+  "text": {
+   "tr": "Kanada rotasında davet yazısı için takip gerekiyor.",
+   "en": "The invitation letter for the Canada route needs chasing."
+  },
+  "choices": [
+   {
+    "id": "call",
+    "label": {
+     "tr": "Ara ve takip et",
+     "en": "Call and follow up"
+    },
+    "effects": {
+     "energy": -12,
+     "documents": 8
+    }
+   },
+   {
+    "id": "wait",
+    "label": {
+     "tr": "Bekle",
+     "en": "Wait"
+    },
+    "effects": {
+     "stress": 8
+    }
+   }
+  ]
+ },
+ {
+  "id": "manager_trust",
+  "category": "work",
+  "weight": 25,
+  "cooldown": 60,
+  "max": 1,
+  "when": {
+   "after": "extra_project:accept",
+   "minDay": 40
+  },
+  "title": {
+   "tr": "Güvenilen kişi",
+   "en": "The one they rely on"
+  },
+  "text": {
+   "tr": "Projede gösterdiğin çabayı hatırlayan yöneticin yeni bir sorumluluk öneriyor.",
+   "en": "Remembering the project you took on, your manager offers a bigger role."
+  },
+  "choices": [
+   {
+    "id": "lead",
+    "label": {
+     "tr": "Üstlen",
+     "en": "Take the lead"
+    },
+    "effects": {
+     "energy": -20,
+     "stress": 10,
+     "performance": 15,
+     "balance": 200
+    }
+   },
+   {
+    "id": "pass",
+    "label": {
+     "tr": "Şimdilik geç",
+     "en": "Not now"
+    },
+    "effects": {
+     "relationship": -3
+    }
+   }
+  ]
+ },
+ {
+  "id": "colleague_returns",
+  "category": "social",
+  "weight": 25,
+  "cooldown": 60,
+  "max": 1,
+  "when": {
+   "after": "colleague_sick:cover",
+   "minDay": 25
+  },
+  "title": {
+   "tr": "Borç ödeme zamanı",
+   "en": "A favour returned"
+  },
+  "text": {
+   "tr": "Vardiyasını devraldığın arkadaşın sana yardım etmek istiyor.",
+   "en": "The colleague you covered for wants to help you."
+  },
+  "choices": [
+   {
+    "id": "help",
+    "label": {
+     "tr": "Evraklarda yardım iste",
+     "en": "Ask for help with papers"
+    },
+    "effects": {
+     "documents": 10,
+     "friend": 8
+    }
+   },
+   {
+    "id": "swap",
+    "label": {
+     "tr": "İzin günü iste",
+     "en": "Ask for a day off"
+    },
+    "effects": {
+     "leave": 1
+    }
+   }
+  ]
+ },
+ {
+  "id": "group_friend",
+  "category": "social",
+  "weight": 25,
+  "cooldown": 60,
+  "max": 1,
+  "when": {
+   "after": "language_group:join",
+   "minDay": 20
+  },
+  "title": {
+   "tr": "Gruptan bir arkadaş",
+   "en": "A friend from the group"
+  },
+  "text": {
+   "tr": "Dil grubunda tanıştığın biri birlikte pratik yapmayı öneriyor.",
+   "en": "Someone from the language group suggests practising together."
+  },
+  "choices": [
+   {
+    "id": "yes",
+    "label": {
+     "tr": "Buluş",
+     "en": "Meet up"
+    },
+    "effects": {
+     "balance": -30,
+     "stress": -10,
+     "friend": 12
+    }
+   },
+   {
+    "id": "no",
+    "label": {
+     "tr": "Zamanım yok",
+     "en": "No time"
+    },
+    "effects": {
+     "friend": -3
+    }
+   }
+  ]
+ },
+ {
+  "id": "gig_client",
+  "category": "work",
+  "weight": 22,
+  "cooldown": 90,
+  "max": 2,
+  "when": {
+   "after": "freelance_gig:take",
+   "minDay": 30
+  },
+  "title": {
+   "tr": "Müşteri geri döndü",
+   "en": "The client is back"
+  },
+  "text": {
+   "tr": "Memnun kalan müşterin daha büyük bir iş öneriyor.",
+   "en": "A happy client offers a larger job."
+  },
+  "choices": [
+   {
+    "id": "take",
+    "label": {
+     "tr": "Kabul et",
+     "en": "Accept"
+    },
+    "effects": {
+     "energy": -25,
+     "stress": 12,
+     "performance": -5
+    },
+    "later": {
+     "days": 15,
+     "effects": {
+      "balance": 520
+     },
+     "text": {
+      "tr": "Büyük işin ödemesi yattı.",
+      "en": "The larger job paid out."
+     }
+    }
+   },
+   {
+    "id": "decline",
+    "label": {
+     "tr": "Reddet",
+     "en": "Decline"
+    },
+    "effects": {
+     "stress": -4
+    }
+   }
+  ]
+ },
+ {
+  "id": "family_return",
+  "category": "social",
+  "weight": 22,
+  "cooldown": 60,
+  "max": 1,
+  "when": {
+   "after": "family_wedding:attend",
+   "minDay": 40
+  },
+  "title": {
+   "tr": "Aile sofrası",
+   "en": "Family table"
+  },
+  "text": {
+   "tr": "Gittiğin düğünden sonra akrabaların seni daha sık arıyor.",
+   "en": "Since the wedding, relatives keep in closer touch."
+  },
+  "choices": [
+   {
+    "id": "host",
+    "label": {
+     "tr": "Yemeğe çağır",
+     "en": "Invite them over"
+    },
+    "effects": {
+     "balance": -80,
+     "family": 12,
+     "energy": -8
+    }
+   },
+   {
+    "id": "call",
+    "label": {
+     "tr": "Telefonla konuş",
+     "en": "Phone them"
+    },
+    "effects": {
+     "family": 4
+    }
+   }
+  ]
+ },
+ {
+  "id": "lonely_home",
+  "category": "social",
+  "weight": 30,
+  "cooldown": 40,
+  "max": 4,
+  "when": {
+   "maxFamily": 35
+  },
+  "title": {
+   "tr": "Aramalar seyrekleşti",
+   "en": "The calls have thinned"
+  },
+  "text": {
+   "tr": "Ailen uzun süredir senden haber alamadı.",
+   "en": "Your family has not heard from you in a while."
+  },
+  "choices": [
+   {
+    "id": "visit",
+    "label": {
+     "tr": "Ziyaret et",
+     "en": "Visit"
+    },
+    "effects": {
+     "balance": -90,
+     "energy": -8,
+     "family": 20,
+     "stress": -6
+    }
+   },
+   {
+    "id": "text",
+    "label": {
+     "tr": "Kısa mesaj at",
+     "en": "Send a short note"
+    },
+    "effects": {
+     "family": 5
+    }
+   },
+   {
+    "id": "later",
+    "label": {
+     "tr": "Ertele",
+     "en": "Put it off"
+    },
+    "effects": {
+     "family": -5,
+     "stress": 6
+    }
+   }
+  ]
  }
 ]

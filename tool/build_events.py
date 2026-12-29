@@ -237,6 +237,67 @@ ev("job_offer", "work", t("İş teklifi", "A job offer"),
     ch("quiet", "Sessizce reddet", "Quietly decline")],
    when={"minDay": 90, "minRelationship": 50}, cooldown=240, max=2)
 
+# --- Route flavour: fictional happenings tied to the chosen destination ---
+ev("italy_language_cafe", "route", t("Roma akşamı", "A Rome evening"),
+   t("Mahallede İtalya temalı bir sohbet akşamı var.", "There is an Italy-themed conversation night nearby."),
+   [ch("go", "Katıl", "Go", balance=-35, stress=-8, friend=6), ch("skip", "Evde kal", "Stay in", energy=8)],
+   when={"route": "italy"}, weight=14, cooldown=90)
+ev("germany_forms", "route", t("Form sürümü değişti", "A new form edition"),
+   t("Kurgusal Almanya rotasında formun yeni sürümü yayımlandı.", "The fictional Germany route published a new form edition."),
+   [ch("redo", "Yeni sürümü doldur", "Fill the new one", energy=-12, documents=8),
+    ch("old", "Eskisiyle devam et", "Keep the old one", documents=-10)],
+   when={"route": "germany", "minDocuments": 30}, weight=16, cooldown=90)
+ev("france_festival", "route", t("Festival dönemi", "Festival season"),
+   t("Fransa rotasında konaklamalar hızla doluyor.", "Rooms are filling fast on the France route."),
+   [ch("secure", "Yerini ayırt", "Secure a room", balance=-130, documents=8, stress=-6),
+    ch("risk", "Bekle", "Wait", stress=7)],
+   when={"route": "france", "minBalance": 130}, weight=16, cooldown=120)
+ev("japan_contact", "route", t("Tokyo’dan bir mesaj", "A message from Tokyo"),
+   t("Ortak bir tanıdık plan hazırlamana yardım edebilir.", "A mutual contact can help with your plan."),
+   [ch("write", "Yazış", "Write back", energy=-10, friend=5,
+       then=later(14, "Tanıdığın ayrıntılı bir plan taslağı gönderdi.", "Your contact sent a detailed draft plan.", documents=12, stress=-6)),
+    ch("no", "Gerek yok", "No need")],
+   when={"route": "japan"}, weight=16, cooldown=150, max=2)
+ev("canada_invite", "route", t("Davet gecikiyor", "The invitation is late"),
+   t("Kanada rotasında davet yazısı için takip gerekiyor.", "The invitation letter for the Canada route needs chasing."),
+   [ch("call", "Ara ve takip et", "Call and follow up", energy=-12, documents=8),
+    ch("wait", "Bekle", "Wait", stress=8)],
+   when={"route": "canada"}, weight=16, cooldown=90)
+
+# --- Chains: earlier choices open later doors ---
+ev("manager_trust", "work", t("Güvenilen kişi", "The one they rely on"),
+   t("Projede gösterdiğin çabayı hatırlayan yöneticin yeni bir sorumluluk öneriyor.", "Remembering the project you took on, your manager offers a bigger role."),
+   [ch("lead", "Üstlen", "Take the lead", energy=-20, stress=10, performance=15, balance=200),
+    ch("pass", "Şimdilik geç", "Not now", relationship=-3)],
+   when={"after": "extra_project:accept", "minDay": 40}, weight=25, max=1)
+ev("colleague_returns", "social", t("Borç ödeme zamanı", "A favour returned"),
+   t("Vardiyasını devraldığın arkadaşın sana yardım etmek istiyor.", "The colleague you covered for wants to help you."),
+   [ch("help", "Evraklarda yardım iste", "Ask for help with papers", documents=10, friend=8),
+    ch("swap", "İzin günü iste", "Ask for a day off", leave=1)],
+   when={"after": "colleague_sick:cover", "minDay": 25}, weight=25, max=1)
+ev("group_friend", "social", t("Gruptan bir arkadaş", "A friend from the group"),
+   t("Dil grubunda tanıştığın biri birlikte pratik yapmayı öneriyor.", "Someone from the language group suggests practising together."),
+   [ch("yes", "Buluş", "Meet up", balance=-30, stress=-10, friend=12),
+    ch("no", "Zamanım yok", "No time", friend=-3)],
+   when={"after": "language_group:join", "minDay": 20}, weight=25, max=1)
+ev("gig_client", "work", t("Müşteri geri döndü", "The client is back"),
+   t("Memnun kalan müşterin daha büyük bir iş öneriyor.", "A happy client offers a larger job."),
+   [ch("take", "Kabul et", "Accept", energy=-25, stress=12, performance=-5,
+       then=later(15, "Büyük işin ödemesi yattı.", "The larger job paid out.", balance=520)),
+    ch("decline", "Reddet", "Decline", stress=-4)],
+   when={"after": "freelance_gig:take", "minDay": 30}, weight=22, max=2, cooldown=90)
+ev("family_return", "social", t("Aile sofrası", "Family table"),
+   t("Gittiğin düğünden sonra akrabaların seni daha sık arıyor.", "Since the wedding, relatives keep in closer touch."),
+   [ch("host", "Yemeğe çağır", "Invite them over", balance=-80, family=12, energy=-8),
+    ch("call", "Telefonla konuş", "Phone them", family=4)],
+   when={"after": "family_wedding:attend", "minDay": 40}, weight=22, max=1)
+ev("lonely_home", "social", t("Aramalar seyrekleşti", "The calls have thinned"),
+   t("Ailen uzun süredir senden haber alamadı.", "Your family has not heard from you in a while."),
+   [ch("visit", "Ziyaret et", "Visit", balance=-90, energy=-8, family=20, stress=-6),
+    ch("text", "Kısa mesaj at", "Send a short note", family=5),
+    ch("later", "Ertele", "Put it off", family=-5, stress=6)],
+   when={"maxFamily": 35}, weight=30, cooldown=40, max=4)
+
 out = pathlib.Path(__file__).resolve().parent.parent / "assets/data/events.json"
 out.write_text(json.dumps(E, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 print(len(E), "events")

@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:visa_quest/engine/events.dart';
 import 'package:visa_quest/engine/game.dart';
+import 'package:visa_quest/engine/routes.dart';
 import 'package:visa_quest/engine/save_codec.dart';
 
 const _one = '''[{"id":"offer","weight":1,"cooldown":10,"max":2,
@@ -23,6 +24,9 @@ GameState _untilEvent(GameEngine g) {
 }
 
 void main() {
+  final routes = RouteCatalog.fromJson(
+    File('assets/data/routes.json').readAsStringSync(),
+  );
   final small = EventCatalog.fromJson(_one);
   final full = EventCatalog.fromJson(
     File('assets/data/events.json').readAsStringSync(),
@@ -125,11 +129,37 @@ void main() {
     );
   });
 
-  test('three strategies over 100 seeds stay valid and see every event', () {
+  test('chains and route conditions point at things that exist', () {
+    final ids = {for (final r in routes.routes) r.id};
+    var chains = 0;
+    for (final event in full.events) {
+      final route = event.when['route'];
+      if (route != null) expect(ids, contains(route), reason: event.id);
+      final after = event.when['after'] as String?;
+      if (after == null) continue;
+      final [parent, choice] = after.split(':');
+      expect(full.find(parent).choice(choice), isNotNull, reason: event.id);
+      chains++;
+    }
+    expect(chains, greaterThanOrEqualTo(5));
+    expect(
+      full.events.where((e) => e.when.containsKey('route')).length,
+      greaterThanOrEqualTo(5),
+    );
+  });
+
+  test('four strategies over 100 seeds stay valid and see every event', () {
     final seen = <String>{};
     for (var seed = 1; seed <= 100; seed++) {
-      for (var strategy = 0; strategy < 3; strategy++) {
-        final g = GameEngine(GameState()..seed = seed, null, full);
+      for (var strategy = 0; strategy < 4; strategy++) {
+        final route = routes.routes[seed % routes.routes.length];
+        final g = GameEngine(
+          GameState()
+            ..seed = seed
+            ..routeId = route.id,
+          route,
+          full,
+        );
         final s = g.state;
         while (s.day < 360) {
           final active = s.activeEvent;
@@ -147,7 +177,9 @@ void main() {
           g.decide(switch (strategy) {
             0 => ActionId.earlyAppointment,
             1 => ActionId.overtime,
-            _ => s.day.isEven ? ActionId.overtime : ActionId.prepare,
+            2 => s.day.isEven ? ActionId.overtime : ActionId.prepare,
+            // A spender: low budget and neglected family.
+            _ => ActionId.friends,
           }, 'd${s.day}');
           g.decide(ActionId.rest, 'r${s.day}');
           if (!g.advance()) {
