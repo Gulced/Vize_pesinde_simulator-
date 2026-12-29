@@ -2227,6 +2227,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Every decision opens a new path.'**
   String get splashTagline;
+
+  /// No description provided for @reviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your application is under review'**
+  String get reviewTitle;
+
+  /// No description provided for @reviewAppealTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your appeal is under review'**
+  String get reviewAppealTitle;
+
+  /// No description provided for @reviewStory.
+  ///
+  /// In en, this message translates to:
+  /// **'Time in the story'**
+  String get reviewStory;
+
+  /// No description provided for @reviewStoryDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} days'**
+  String reviewStoryDays(int days);
+
+  /// No description provided for @reviewReal.
+  ///
+  /// In en, this message translates to:
+  /// **'Real waiting time'**
+  String get reviewReal;
+
+  /// No description provided for @reviewNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep playing meanwhile; the clock runs even with the app closed. Watching is never required.'**
+  String get reviewNote;
+
+  /// No description provided for @reviewReady.
+  ///
+  /// In en, this message translates to:
+  /// **'The decision is ready.'**
+  String get reviewReady;
+
+  /// No description provided for @boostAd.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch a video: −{time}'**
+  String boostAd(String time);
+
+  /// No description provided for @boostPremium.
+  ///
+  /// In en, this message translates to:
+  /// **'Speed up: −{time}'**
+  String boostPremium(String time);
+
+  /// No description provided for @boostNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Shortens the wait only, never the result. Left: {left}.'**
+  String boostNote(int left);
+
+  /// No description provided for @remindMe.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell me when it is ready'**
+  String get remindMe;
+
+  /// No description provided for @reminderSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder set'**
+  String get reminderSet;
+
+  /// No description provided for @reminderRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are off. You can allow them in Settings.'**
+  String get reminderRefused;
+
+  /// No description provided for @reminderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'It is time'**
+  String get reminderTitle;
+
+  /// No description provided for @reminderBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your decision is waiting for you.'**
+  String get reminderBody;
+
+  /// No description provided for @whatsNew.
+  ///
+  /// In en, this message translates to:
+  /// **'What’s new'**
+  String get whatsNew;
+
+  /// No description provided for @whatsNewBody.
+  ///
+  /// In en, this message translates to:
+  /// **'• Visa types: tourist, business, family visit, study\n• A fork after a refusal, with appeals\n• Passport stamps and your career path\n• Decisions now take real time\n• New opening, calmer design and euros'**
+  String get whatsNewBody;
 }
 
 class _AppLocalizationsDelegate

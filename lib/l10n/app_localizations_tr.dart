@@ -1200,4 +1200,66 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get splashTagline => 'Her karar yeni bir yol açar.';
+
+  @override
+  String get reviewTitle => 'Başvurun inceleniyor';
+
+  @override
+  String get reviewAppealTitle => 'İtirazın inceleniyor';
+
+  @override
+  String get reviewStory => 'Oyun içi süre';
+
+  @override
+  String reviewStoryDays(int days) {
+    return '$days gün';
+  }
+
+  @override
+  String get reviewReal => 'Gerçek bekleme';
+
+  @override
+  String get reviewNote =>
+      'Bu sırada oynamaya devam edebilirsin; uygulama kapalıyken de süre işler. Reklam izlemek zorunlu değil.';
+
+  @override
+  String get reviewReady => 'Karar hazır.';
+
+  @override
+  String boostAd(String time) {
+    return 'Video izle: −$time';
+  }
+
+  @override
+  String boostPremium(String time) {
+    return 'Hızlandır: −$time';
+  }
+
+  @override
+  String boostNote(int left) {
+    return 'Yalnızca süreyi kısaltır, sonucu değiştirmez. Kalan hak: $left.';
+  }
+
+  @override
+  String get remindMe => 'Hazır olunca haber ver';
+
+  @override
+  String get reminderSet => 'Bildirim kuruldu';
+
+  @override
+  String get reminderRefused =>
+      'Bildirim izni yok. Telefon ayarlarından açabilirsin.';
+
+  @override
+  String get reminderTitle => 'Vakti geldi';
+
+  @override
+  String get reminderBody => 'Kararın seni bekliyor.';
+
+  @override
+  String get whatsNew => 'Yenilikler';
+
+  @override
+  String get whatsNewBody =>
+      '• Vize türleri: turist, iş, aile ziyareti, öğrenci\n• Ret sonrası yol ayrımı ve itiraz\n• Pasaport damgaları ve kariyer yolu\n• Kararlar artık gerçek zamanla bekliyor\n• Yeni açılış, sade tasarım ve euro';
 }

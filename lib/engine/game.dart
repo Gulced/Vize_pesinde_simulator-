@@ -1,3 +1,5 @@
+import 'waits.dart';
+
 import 'dart:math';
 
 import 'characters.dart';
@@ -110,6 +112,9 @@ class GameState {
   /// When an appeal is answered, and the file it argues from.
   int? appealDay;
   int appealScore = 0;
+
+  /// A decision still waiting out its real time.
+  Review? review;
   bool actedToday = false;
   final List<HistoryEntry> history = [];
   final List<Sample> samples = [];
@@ -209,6 +214,7 @@ class GameEngine {
   bool chooseVisa(VisaType type) {
     if (state.appointmentDay != null ||
         state.applied ||
+        state.review != null ||
         state.appealDay != null) {
       return false;
     }
@@ -329,6 +335,7 @@ class GameEngine {
         ActionId.friends => state.balance >= 40,
         ActionId.earlyAppointment =>
           state.appointmentDay == null &&
+              state.review == null &&
               state.appealDay == null &&
               state.balance >= fee &&
               state.leave > 0,
@@ -650,6 +657,7 @@ class GameEngine {
   /// Standing at the fork a refusal leaves.
   bool get refused =>
       !state.applied &&
+      state.review == null &&
       state.appointmentDay == null &&
       state.appealDay == null &&
       state.interview == null &&
@@ -658,11 +666,23 @@ class GameEngine {
   bool get canAppeal =>
       refused && _answer!.key == 'rejected' && state.balance >= appealFee;
 
-  bool appeal() {
+  bool appeal({Duration? wait, DateTime? now}) {
     if (!canAppeal) return false;
     state.appealScore = _answer!.amount.clamp(0, 100);
     state.balance -= appealFee;
-    state.appealDay = state.day + appealDays;
+    if (wait != null) {
+      final won = _roll(13) % 100 < chanceFor(score: state.appealScore);
+      _seal(
+        wait,
+        now!,
+        appeal: true,
+        result: won ? 'approved' : 'appealLost',
+        file: state.appealScore,
+        lost: 0,
+      );
+    } else {
+      state.appealDay = state.day + appealDays;
+    }
     state.history.add(HistoryEntry(state.day, 'appeal', appealFee));
     return true;
   }
@@ -670,13 +690,13 @@ class GameEngine {
   void _answerAppeal() {
     final won = _roll(13) % 100 < chanceFor(score: state.appealScore);
     state.appealDay = null;
+    _settleAppeal(won, state.appealScore);
+  }
+
+  void _settleAppeal(bool won, int score) {
     state.applied = won;
     state.history.add(
-      HistoryEntry(
-        state.day,
-        won ? 'approved' : 'appealLost',
-        state.appealScore,
-      ),
+      HistoryEntry(state.day, won ? 'approved' : 'appealLost', score),
     );
   }
 
@@ -1086,7 +1106,8 @@ class GameEngine {
   }
 
   /// Records one answer; returns the result once the last one is given.
-  String? answer(String answerId) {
+  /// With a [wait] the decision is sealed until [collect] finds it ready.
+  String? answer(String answerId, {Duration? wait, DateTime? now}) {
     final current = question;
     final chosen = current?.answer(answerId);
     if (chosen == null) return null;
@@ -1098,7 +1119,49 @@ class GameEngine {
     }
     final interview = state.interview!..answers.add(answerId);
     if (interview.answers.length < interview.questions.length) return null;
-    return _decide();
+    return _decide(wait, now);
+  }
+
+  /// Opens a sealed decision once its time is up.
+  Review? collect(DateTime now) {
+    final review = state.review;
+    if (review == null || !review.ready(now)) return null;
+    state.review = null;
+    if (review.appeal) {
+      _settleAppeal(review.result == 'approved', review.file);
+    } else {
+      _settle(review.result, review.file);
+    }
+    return review;
+  }
+
+  /// Takes a share off the wait. The sealed result is never touched.
+  bool boost(DateTime now) {
+    final review = state.review;
+    if (review == null || !review.canBoost(now)) return false;
+    review.readyAt -= review.saving(now).inMilliseconds;
+    review.boosts++;
+    return true;
+  }
+
+  void _seal(
+    Duration wait,
+    DateTime now, {
+    required bool appeal,
+    required String result,
+    required int file,
+    required int lost,
+  }) {
+    state.review = Review(
+      appeal: appeal,
+      result: result,
+      file: file,
+      lost: lost,
+      chance: chanceFor(score: file - lost),
+      weaknesses: [for (final w in weaknesses(penalty: lost)) w.name],
+      startedAt: now.millisecondsSinceEpoch,
+      readyAt: now.add(wait).millisecondsSinceEpoch,
+    );
   }
 
   /// Total points lost so far in the open interview.
@@ -1116,13 +1179,31 @@ class GameEngine {
   /// The officer decides by the chance, drawn from the career's seed and the
   /// day, so reloading cannot change it. A file short of strong that is not
   /// approved is asked for more; a weak one is refused.
-  String _decide() {
+  String _decide(Duration? wait, DateTime? now) {
     final score = interviewScore;
     final result = _roll(11) % 100 < chanceFor(score: score)
         ? 'approved'
         : score >= rules.retryAt
         ? 'moreDocuments'
         : 'rejected';
+    if (wait != null) {
+      _seal(
+        wait,
+        now!,
+        appeal: false,
+        result: result,
+        file: readiness,
+        lost: readiness - score,
+      );
+      state.interview = null;
+      state.appointmentDay = null;
+    } else {
+      _settle(result, score);
+    }
+    return result;
+  }
+
+  void _settle(String result, int score) {
     if (result == 'moreDocuments') {
       state.appointmentDay = state.day + rules.retryDays;
       // The request says what was wrong, so the next file no longer carries it.
@@ -1132,6 +1213,5 @@ class GameEngine {
     }
     state.interview = null;
     state.history.add(HistoryEntry(state.day, result, score));
-    return result;
   }
 }

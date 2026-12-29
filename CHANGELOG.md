@@ -1,5 +1,7 @@
 # Changelog
 ## Unreleased
+Decisions and appeals now wait in real time (10 and 20 minutes) apart from the game calendar, also while the app is closed, with an optional local notification. A rewarded-ad boost is designed and tested but hidden until an ad service is added. A What's new page. Save format 12.
+
 All amounts are shown in euros (numbers unchanged). Dark chart-style world map and route cards, a gold envelope and full-screen verdict, no interview line on an appeal answer, the paper pushpin gone, softer chip borders.
 
 Four visa types with their own papers and a purpose factor. A refusal opens a fork: appeal (answered in 14 days, in the same envelope screen), strengthen the file, or try another country. Passport stamp pages and a career path timeline. Save format 11.

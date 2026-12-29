@@ -1,3 +1,5 @@
+import 'waits.dart';
+
 import 'dart:convert';
 
 import 'characters.dart';
@@ -11,7 +13,7 @@ import 'trip.dart';
 /// Versioned simulation state encoding; storage is managed by SaveRepository.
 class SaveCodec {
   static String encode(GameState s) => jsonEncode({
-    'version': 11,
+    'version': 12,
     'trip': s.trip == null
         ? null
         : {
@@ -46,6 +48,20 @@ class SaveCodec {
     'visaType': s.visaType.name,
     'appealDay': s.appealDay,
     'appealScore': s.appealScore,
+    'review': s.review == null
+        ? null
+        : {
+            'appeal': s.review!.appeal,
+            'result': s.review!.result,
+            'file': s.review!.file,
+            'lost': s.review!.lost,
+            'chance': s.review!.chance,
+            'weaknesses': s.review!.weaknesses,
+            'startedAt': s.review!.startedAt,
+            'readyAt': s.review!.readyAt,
+            'boosts': s.review!.boosts,
+            'remind': s.review!.remind,
+          },
     'monthlyExpenses': s.monthlyExpenses,
     'routeId': s.routeId,
     'day': s.day,
@@ -79,7 +95,20 @@ class SaveCodec {
   static GameState decode(String json) {
     final data = jsonDecode(json);
     if (data is! Map<String, dynamic> ||
-        !const [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].contains(data['version'])) {
+        !const [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+        ].contains(data['version'])) {
       throw const FormatException('Unsupported save version');
     }
     int number(String key, {int? min, int? max}) {
@@ -203,6 +232,44 @@ class SaveCodec {
       if (data['appealDay'] != null) {
         s.appealDay = number('appealDay', min: 1, max: 100000);
       }
+    }
+    final review = data['version'] >= 12 ? data['review'] : null;
+    if (review != null) {
+      if (review is! Map ||
+          review['appeal'] is! bool ||
+          review['remind'] is! bool ||
+          !const {
+            'approved',
+            'moreDocuments',
+            'rejected',
+            'appealLost',
+          }.contains(review['result']) ||
+          review['weaknesses'] is! List ||
+          (review['weaknesses'] as List).any(
+            (w) => !Weakness.values.asNameMap().containsKey(w),
+          ) ||
+          [
+            'file',
+            'lost',
+            'chance',
+            'startedAt',
+            'readyAt',
+            'boosts',
+          ].any((key) => review[key] is! int)) {
+        throw const FormatException('Invalid review');
+      }
+      s.review = Review(
+        appeal: review['appeal'],
+        result: review['result'],
+        file: review['file'],
+        lost: review['lost'],
+        chance: review['chance'],
+        weaknesses: (review['weaknesses'] as List).cast<String>(),
+        startedAt: review['startedAt'],
+        readyAt: review['readyAt'],
+        boosts: review['boosts'],
+        remind: review['remind'],
+      );
     }
     if (data['appointmentDay'] != null) {
       s.appointmentDay = number('appointmentDay', min: 1);

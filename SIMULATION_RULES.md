@@ -102,3 +102,9 @@ Weighted by difficulty like the other factors; fixed once an appointment is book
 ## After a refusal
 Appeal: half the fee, one per refusal, answered after 14 days by a fresh roll on
 the refused file strength. Losing it leaves retry or another country.
+
+## Real-time waits (`lib/engine/waits.dart`)
+Decision: 10 real minutes (told as 12 days). Appeal: 20 (told as 14). The result is
+drawn when submitted and sealed; time and boosts never change it. A boost halves
+what is left, at most twice; premium skips the video. A device clock set back adds
+no waiting; set forward it shortens the wait (accepted, offline game).

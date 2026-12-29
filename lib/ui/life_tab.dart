@@ -206,6 +206,27 @@ class LifeTab extends StatelessWidget {
             onTap: v.help,
           ),
         ),
+        Card(
+          color: panel,
+          child: ListTile(
+            leading: const Icon(Icons.auto_awesome_outlined, color: gold),
+            title: Text(l.whatsNew),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => showDialog<void>(
+              context: context,
+              builder: (dialog) => AlertDialog(
+                title: Text(l.whatsNew),
+                content: SingleChildScrollView(child: Text(l.whatsNewBody)),
+                actions: [
+                  TextButton(
+                    onPressed: () => Navigator.pop(dialog),
+                    child: Text(l.continueLabel),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
         sectionTitle(l.milestones),
         for (final (text, done) in milestones)
           ListTile(

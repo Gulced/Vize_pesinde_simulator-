@@ -44,7 +44,7 @@ void main() {
     );
 
     final old = SaveCodec.encode(GameState())
-        .replaceFirst('"version":11', '"version":8')
+        .replaceFirst('"version":12', '"version":8')
         .replaceFirst('"samples":[],', '');
     expect(SaveCodec.decode(old).samples, isEmpty);
     expect(

@@ -5,6 +5,10 @@ import 'package:flutter/services.dart';
 
 import 'audio/music.dart';
 import 'audio/sound.dart';
+import 'ads.dart';
+import 'engine/waits.dart';
+import 'reminders.dart';
+import 'ui/waiting_card.dart';
 import 'ui/splash.dart';
 import 'ui/about.dart';
 import 'ui/country_screen.dart';
@@ -53,7 +57,15 @@ class VisaQuest extends StatefulWidget {
     this.sound,
     this.music,
     this.intro = false,
+    this.waits = Waits.standard,
+    this.clock = DateTime.now,
+    this.ads = const NoAds(),
+    this.reminders = const SystemReminders(),
   });
+  final Waits waits;
+  final DateTime Function() clock;
+  final RewardedAds ads;
+  final Reminders reminders;
   final SoundPlayer? sound;
   final MusicPlayer? music;
 
@@ -96,6 +108,10 @@ class _VisaQuestState extends State<VisaQuest> {
       characters: widget.characters,
       events: widget.events,
       sound: widget.sound,
+      waits: widget.waits,
+      clock: widget.clock,
+      ads: widget.ads,
+      reminders: widget.reminders,
       onLanguage: () => setState(
         () => locale = Locale(locale.languageCode == 'tr' ? 'en' : 'tr'),
       ),
@@ -113,7 +129,15 @@ class Dashboard extends StatefulWidget {
     this.events,
     this.sound,
     this.music,
+    this.waits = Waits.standard,
+    this.clock = DateTime.now,
+    this.ads = const NoAds(),
+    this.reminders = const SystemReminders(),
   });
+  final Waits waits;
+  final DateTime Function() clock;
+  final RewardedAds ads;
+  final Reminders reminders;
   final SoundPlayer? sound;
   final MusicPlayer? music;
   final EventCatalog? events;
@@ -436,11 +460,70 @@ class _DashboardState extends State<Dashboard> {
     persist();
   }
 
+  String get reminderId => 'review$slot';
+
   void appeal() {
-    if (busy || dirty || !game.appeal()) return;
+    if (busy ||
+        dirty ||
+        !game.appeal(wait: widget.waits.appeal, now: widget.clock())) {
+      return;
+    }
     cue(Cue.tap);
     setState(() {});
     persist();
+  }
+
+  Future<void> boostWait() async {
+    if (busy || dirty || game.state.review == null) return;
+    final running = game;
+    if (!widget.ads.premium && !await widget.ads.show()) return;
+    if (!mounted || running != game || !game.boost(widget.clock())) return;
+    final review = game.state.review!;
+    if (review.remind) await remind(review.remaining(widget.clock()));
+    setState(() {});
+    persist();
+  }
+
+  Future<bool> remind(Duration after) {
+    final l = AppLocalizations.of(context)!;
+    return widget.reminders.schedule(
+      reminderId,
+      l.reminderTitle,
+      l.reminderBody,
+      after,
+    );
+  }
+
+  Future<void> askReminder() async {
+    final review = game.state.review;
+    if (busy || dirty || review == null) return;
+    final refused = AppLocalizations.of(context)!.reminderRefused;
+    final messenger = ScaffoldMessenger.of(context);
+    final set = await remind(review.remaining(widget.clock()));
+    if (!mounted) return;
+    if (!set) {
+      messenger.showSnackBar(SnackBar(content: Text(refused)));
+      return;
+    }
+    setState(() => review.remind = true);
+    persist();
+  }
+
+  Future<void> openReview() async {
+    if (busy || dirty) return;
+    final review = game.collect(widget.clock());
+    if (review == null) return;
+    widget.reminders.cancel(reminderId);
+    setState(() {});
+    persist();
+    await showResult(
+      review.appeal && review.result != 'approved' ? 'rejected' : review.result,
+      review.file,
+      review.lost,
+      review.chance,
+      [for (final w in review.weaknesses) Weakness.values.byName(w)],
+      appealed: review.appeal,
+    );
   }
 
   void startInterview() {
@@ -459,10 +542,17 @@ class _DashboardState extends State<Dashboard> {
     // What the decision will be drawn from, read before it changes anything.
     final chance = game.chanceFor(score: file - lost);
     final weak = game.weaknesses(penalty: lost);
-    final result = game.answer(answerId);
-    setState(() {});
+    final result = game.answer(
+      answerId,
+      wait: widget.waits.decision,
+      now: widget.clock(),
+    );
+    setState(() {
+      // The waiting card takes the counter's place at the top.
+      if (game.state.review != null) eventViews++;
+    });
     persist();
-    if (result == null) return cue(Cue.tap);
+    if (result == null || game.state.review != null) return cue(Cue.tap);
     await showResult(result, file, lost, chance, weak);
   }
 
@@ -941,6 +1031,17 @@ class _DashboardState extends State<Dashboard> {
             FilledButton(
               onPressed: v.locked ? null : startInterview,
               child: Text(v.l.submit),
+            ),
+            const SizedBox(height: 12),
+          ],
+          if (s.review != null) ...[
+            WaitingCard(
+              s.review!,
+              clock: widget.clock,
+              ads: widget.ads,
+              onBoost: v.locked ? null : boostWait,
+              onRemind: v.locked ? null : askReminder,
+              onOpen: v.locked ? null : openReview,
             ),
             const SizedBox(height: 12),
           ],

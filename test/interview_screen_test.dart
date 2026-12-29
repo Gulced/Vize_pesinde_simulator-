@@ -8,6 +8,7 @@ import 'package:visa_quest/engine/events.dart';
 import 'package:visa_quest/engine/game.dart';
 import 'package:visa_quest/engine/routes.dart';
 import 'package:visa_quest/engine/save_codec.dart';
+import 'package:visa_quest/engine/waits.dart';
 import 'package:visa_quest/main.dart';
 
 import 'support.dart';
@@ -36,6 +37,7 @@ void main() {
           catalog: RouteCatalog.fromJson(_read('routes')),
           characters: CharacterCatalog.fromJson(_read('characters')),
           events: EventCatalog.fromJson(_read('events')),
+          waits: Waits.none,
         ),
       );
       await tester.pumpAndSettle();

@@ -1204,4 +1204,66 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get splashTagline => 'Every decision opens a new path.';
+
+  @override
+  String get reviewTitle => 'Your application is under review';
+
+  @override
+  String get reviewAppealTitle => 'Your appeal is under review';
+
+  @override
+  String get reviewStory => 'Time in the story';
+
+  @override
+  String reviewStoryDays(int days) {
+    return '$days days';
+  }
+
+  @override
+  String get reviewReal => 'Real waiting time';
+
+  @override
+  String get reviewNote =>
+      'Keep playing meanwhile; the clock runs even with the app closed. Watching is never required.';
+
+  @override
+  String get reviewReady => 'The decision is ready.';
+
+  @override
+  String boostAd(String time) {
+    return 'Watch a video: −$time';
+  }
+
+  @override
+  String boostPremium(String time) {
+    return 'Speed up: −$time';
+  }
+
+  @override
+  String boostNote(int left) {
+    return 'Shortens the wait only, never the result. Left: $left.';
+  }
+
+  @override
+  String get remindMe => 'Tell me when it is ready';
+
+  @override
+  String get reminderSet => 'Reminder set';
+
+  @override
+  String get reminderRefused =>
+      'Notifications are off. You can allow them in Settings.';
+
+  @override
+  String get reminderTitle => 'It is time';
+
+  @override
+  String get reminderBody => 'Your decision is waiting for you.';
+
+  @override
+  String get whatsNew => 'What’s new';
+
+  @override
+  String get whatsNewBody =>
+      '• Visa types: tourist, business, family visit, study\n• A fork after a refusal, with appeals\n• Passport stamps and your career path\n• Decisions now take real time\n• New opening, calmer design and euros';
 }

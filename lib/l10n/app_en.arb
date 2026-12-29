@@ -704,5 +704,50 @@
       }
     }
   },
-  "splashTagline": "Every decision opens a new path."
+  "splashTagline": "Every decision opens a new path.",
+  "reviewTitle": "Your application is under review",
+  "reviewAppealTitle": "Your appeal is under review",
+  "reviewStory": "Time in the story",
+  "reviewStoryDays": "{days} days",
+  "reviewReal": "Real waiting time",
+  "reviewNote": "Keep playing meanwhile; the clock runs even with the app closed. Watching is never required.",
+  "reviewReady": "The decision is ready.",
+  "boostAd": "Watch a video: −{time}",
+  "boostPremium": "Speed up: −{time}",
+  "boostNote": "Shortens the wait only, never the result. Left: {left}.",
+  "remindMe": "Tell me when it is ready",
+  "reminderSet": "Reminder set",
+  "reminderRefused": "Notifications are off. You can allow them in Settings.",
+  "reminderTitle": "It is time",
+  "reminderBody": "Your decision is waiting for you.",
+  "whatsNew": "What’s new",
+  "whatsNewBody": "• Visa types: tourist, business, family visit, study\n• A fork after a refusal, with appeals\n• Passport stamps and your career path\n• Decisions now take real time\n• New opening, calmer design and euros",
+  "@reviewStoryDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "@boostAd": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@boostPremium": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@boostNote": {
+    "placeholders": {
+      "left": {
+        "type": "int"
+      }
+    }
+  }
 }

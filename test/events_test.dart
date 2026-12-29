@@ -220,7 +220,7 @@ void main() {
 
   test('version 3 saves migrate; bad event state is rejected', () {
     final old = SaveCodec.encode(GameState())
-        .replaceFirst('"version":11', '"version":3,"documents":0')
+        .replaceFirst('"version":12', '"version":3,"documents":0')
         .replaceFirst('"seed":1,', '')
         .replaceFirst('"activeEvent":null,', '');
     expect(SaveCodec.decode(old).seed, 1);

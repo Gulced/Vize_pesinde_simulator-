@@ -2,6 +2,7 @@ import AudioToolbox
 import AVFoundation
 import Flutter
 import UIKit
+import UserNotifications
 
 @main
 @objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate {
@@ -45,6 +46,37 @@ import UIKit
       case "stop":
         self?.music?.stop()
         self?.music = nil
+        result(nil)
+      default: result(FlutterMethodNotImplemented)
+      }
+    }
+    // Local notifications only: nothing leaves the phone. Permission is asked when the
+    // player first wants to be told.
+    let notify = FlutterMethodChannel(name: "visa_quest/notify", binaryMessenger: registrar.messenger())
+    notify.setMethodCallHandler { call, result in
+      guard let args = call.arguments as? [String: Any], let id = args["id"] as? String else {
+        result(FlutterError(code: "invalid_arguments", message: "Missing id", details: nil)); return
+      }
+      let center = UNUserNotificationCenter.current()
+      switch call.method {
+      case "schedule":
+        guard let title = args["title"] as? String, let body = args["body"] as? String,
+          let seconds = args["seconds"] as? Int else {
+          result(FlutterError(code: "invalid_arguments", message: "Bad notification", details: nil)); return
+        }
+        center.requestAuthorization(options: [.alert, .sound]) { granted, _ in
+          guard granted else { DispatchQueue.main.async { result(false) }; return }
+          let content = UNMutableNotificationContent()
+          content.title = title
+          content.body = body
+          content.sound = .default
+          let trigger = UNTimeIntervalNotificationTrigger(timeInterval: TimeInterval(max(seconds, 1)), repeats: false)
+          center.add(UNNotificationRequest(identifier: id, content: content, trigger: trigger)) { error in
+            DispatchQueue.main.async { result(error == nil) }
+          }
+        }
+      case "cancel":
+        center.removePendingNotificationRequests(withIdentifiers: [id])
         result(nil)
       default: result(FlutterMethodNotImplemented)
       }

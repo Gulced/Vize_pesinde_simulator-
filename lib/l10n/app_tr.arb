@@ -704,5 +704,50 @@
       }
     }
   },
-  "splashTagline": "Her karar yeni bir yol açar."
+  "splashTagline": "Her karar yeni bir yol açar.",
+  "reviewTitle": "Başvurun inceleniyor",
+  "reviewAppealTitle": "İtirazın inceleniyor",
+  "reviewStory": "Oyun içi süre",
+  "reviewStoryDays": "{days} gün",
+  "reviewReal": "Gerçek bekleme",
+  "reviewNote": "Bu sırada oynamaya devam edebilirsin; uygulama kapalıyken de süre işler. Reklam izlemek zorunlu değil.",
+  "reviewReady": "Karar hazır.",
+  "boostAd": "Video izle: −{time}",
+  "boostPremium": "Hızlandır: −{time}",
+  "boostNote": "Yalnızca süreyi kısaltır, sonucu değiştirmez. Kalan hak: {left}.",
+  "remindMe": "Hazır olunca haber ver",
+  "reminderSet": "Bildirim kuruldu",
+  "reminderRefused": "Bildirim izni yok. Telefon ayarlarından açabilirsin.",
+  "reminderTitle": "Vakti geldi",
+  "reminderBody": "Kararın seni bekliyor.",
+  "whatsNew": "Yenilikler",
+  "whatsNewBody": "• Vize türleri: turist, iş, aile ziyareti, öğrenci\n• Ret sonrası yol ayrımı ve itiraz\n• Pasaport damgaları ve kariyer yolu\n• Kararlar artık gerçek zamanla bekliyor\n• Yeni açılış, sade tasarım ve euro",
+  "@reviewStoryDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "@boostAd": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@boostPremium": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@boostNote": {
+    "placeholders": {
+      "left": {
+        "type": "int"
+      }
+    }
+  }
 }

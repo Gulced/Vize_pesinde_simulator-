@@ -17,6 +17,8 @@ class ProcessSteps extends StatelessWidget {
     final s = game.state;
     final now = s.applied
         ? 4
+        : s.review != null
+        ? 3
         : s.interview != null || s.appointmentDay == s.day
         ? 2
         : s.appointmentDay != null
