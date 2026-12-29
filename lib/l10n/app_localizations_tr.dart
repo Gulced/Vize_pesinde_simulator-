@@ -133,4 +133,47 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get intro =>
       'Her seçimin bir izi var. Hazırlan, zaman yarat ve sonuçları takip et.';
+
+  @override
+  String get slots => 'Kariyer kayıtları';
+
+  @override
+  String get slot => 'Kayıt';
+
+  @override
+  String get emptySlot => 'Boş kayıt';
+
+  @override
+  String get recovered => 'Önceki kayıt yedeği geri yüklendi.';
+
+  @override
+  String get storageError => 'Kayda erişilemedi. Mevcut oyun bellekte duruyor.';
+
+  @override
+  String get corruptSave =>
+      'Bu kayıt ve yedeği okunamadı. Üzerlerine yazılmadı.';
+
+  @override
+  String get retry => 'Tekrar dene';
+
+  @override
+  String get startNew => 'Yeni kariyer başlat';
+
+  @override
+  String get confirmNew => 'Bu kaydın yerine yeni bir kariyer başlatılsın mı?';
+
+  @override
+  String get cancel => 'İptal';
+
+  @override
+  String get replace => 'Değiştir';
+
+  @override
+  String get saving => 'Kaydediliyor…';
+
+  @override
+  String get saved => 'Otomatik kaydedildi';
+
+  @override
+  String get loadSlot => 'Kaydı aç';
 }

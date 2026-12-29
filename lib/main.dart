@@ -2,11 +2,15 @@ import 'package:flutter/material.dart';
 
 import 'l10n/app_localizations.dart';
 import 'engine/game.dart';
+import 'storage/key_value_store.dart';
+import 'storage/platform_store.dart';
+import 'storage/save_repository.dart';
 
 void main() => runApp(const VisaQuest());
 
 class VisaQuest extends StatefulWidget {
-  const VisaQuest({super.key});
+  const VisaQuest({super.key, this.store});
+  final KeyValueStore? store;
   @override
   State<VisaQuest> createState() => _VisaQuestState();
 }
@@ -29,6 +33,7 @@ class _VisaQuestState extends State<VisaQuest> {
       useMaterial3: true,
     ),
     home: Dashboard(
+      store: widget.store,
       onLanguage: () => setState(
         () => locale = Locale(locale.languageCode == 'tr' ? 'en' : 'tr'),
       ),
@@ -37,23 +42,161 @@ class _VisaQuestState extends State<VisaQuest> {
 }
 
 class Dashboard extends StatefulWidget {
-  const Dashboard({super.key, required this.onLanguage});
+  const Dashboard({super.key, required this.onLanguage, this.store});
   final VoidCallback onLanguage;
+  final KeyValueStore? store;
   @override
   State<Dashboard> createState() => _DashboardState();
 }
 
 class _DashboardState extends State<Dashboard> {
   GameEngine game = GameEngine();
-  int serial = 0;
-  void choose(ActionId action) => setState(() {
-    game.decide(action, '${game.state.day}-${serial++}');
-  });
-  void advance(int count) => setState(() {
+  late final SaveRepository repository;
+  int slot = 1;
+  bool busy = true;
+  bool ready = false;
+  bool dirty = false;
+  bool recovered = false;
+  bool loadError = false;
+  bool loadCorrupt = false;
+  bool hasSaved = false;
+
+  @override
+  void initState() {
+    super.initState();
+    repository = SaveRepository(widget.store ?? createPlatformStore());
+    load(1);
+  }
+
+  Future<void> load(int target) async {
+    setState(() {
+      busy = true;
+      loadError = false;
+    });
+    try {
+      final result = await repository.load(target);
+      if (!mounted) return;
+      setState(() {
+        game = GameEngine(result.state);
+        slot = target;
+        recovered = result.recovered;
+        ready = true;
+        hasSaved = result.state != null;
+        dirty = false;
+        busy = false;
+      });
+    } catch (error) {
+      if (!mounted) return;
+      setState(() {
+        busy = false;
+        loadError = true;
+        loadCorrupt = error is FormatException;
+      });
+    }
+  }
+
+  Future<void> persist() async {
+    setState(() {
+      busy = true;
+      dirty = true;
+    });
+    try {
+      await repository.save(slot, game.state);
+      if (!mounted) return;
+      setState(() {
+        busy = false;
+        dirty = false;
+        hasSaved = true;
+        recovered = false;
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        busy = false;
+        dirty = true;
+      });
+    }
+  }
+
+  void choose(ActionId action) {
+    if (busy || dirty) return;
+    final changed = game.decide(action, 'day-${game.state.day}');
+    if (changed) {
+      setState(() {});
+      persist();
+    }
+  }
+
+  void advance(int count) {
+    if (busy || dirty) return;
+    var changed = false;
     for (var i = 0; i < count; i++) {
       if (!game.advance()) break;
+      changed = true;
     }
-  });
+    if (changed) {
+      setState(() {});
+      persist();
+    }
+  }
+
+  Future<void> slotsDialog() async {
+    final l = AppLocalizations.of(context)!;
+    final selected = await showDialog<int>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(l.slots),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            for (var i = 1; i <= 3; i++)
+              ListTile(
+                title: Text('${l.slot} $i'),
+                trailing: i == slot ? const Icon(Icons.check) : null,
+                onTap: () => Navigator.pop(context, i),
+              ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: Text(l.cancel),
+          ),
+        ],
+      ),
+    );
+    if (selected != null && (selected != slot || !ready) && mounted) {
+      await load(selected);
+    }
+  }
+
+  Future<void> newCareer() async {
+    final l = AppLocalizations.of(context)!;
+    final yes = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(l.startNew),
+        content: Text(l.confirmNew),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text(l.cancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: Text(l.replace),
+          ),
+        ],
+      ),
+    );
+    if (yes == true && mounted) {
+      setState(() {
+        game = GameEngine();
+      });
+      await persist();
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
@@ -79,203 +222,266 @@ class _DashboardState extends State<Dashboard> {
         actions: [
           TextButton(onPressed: widget.onLanguage, child: Text(l.language)),
           IconButton(
-            tooltip: l.newGame,
-            onPressed: () => setState(() {
-              game = GameEngine();
-              serial = 0;
-            }),
+            tooltip: l.slots,
+            onPressed: busy || dirty || !ready ? null : slotsDialog,
+            icon: const Icon(Icons.folder_open),
+          ),
+          IconButton(
+            tooltip: l.startNew,
+            onPressed: busy || dirty || !ready ? null : newCareer,
             icon: const Icon(Icons.restart_alt),
           ),
         ],
       ),
-      body: SafeArea(
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 950),
-            child: ListView(
-              padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
-              children: [
-                Text(
-                  l.subtitle.toUpperCase(),
-                  style: const TextStyle(
-                    color: Color(0xff41b9ad),
-                    letterSpacing: 2,
-                    fontWeight: FontWeight.bold,
-                    fontSize: 11,
-                  ),
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  l.intro,
-                  style: const TextStyle(
-                    fontSize: 20,
-                    height: 1.3,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-                const SizedBox(height: 20),
-                Container(
-                  padding: const EdgeInsets.all(22),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(22),
-                    gradient: const LinearGradient(
-                      colors: [
-                        Color(0xff254b55),
-                        Color(0xff182638),
-                        Color(0xff473d36),
+      body: !ready
+          ? Center(
+              child: busy
+                  ? const CircularProgressIndicator()
+                  : Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          loadCorrupt ? l.corruptSave : l.storageError,
+                          textAlign: TextAlign.center,
+                        ),
+                        TextButton(
+                          onPressed: () => load(1),
+                          child: Text(l.retry),
+                        ),
+                        TextButton(
+                          onPressed: slotsDialog,
+                          child: Text(l.slots),
+                        ),
                       ],
                     ),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+            )
+          : SafeArea(
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 950),
+                  child: ListView(
+                    padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
                     children: [
                       Text(
-                        l.destination,
+                        '${l.slot} $slot · ${busy
+                            ? l.saving
+                            : dirty
+                            ? l.storageError
+                            : hasSaved
+                            ? l.saved
+                            : l.emptySlot}',
                         style: const TextStyle(
-                          color: Color(0xffa9dcd5),
+                          color: Color(0xffa5b1c2),
+                          fontSize: 12,
+                        ),
+                      ),
+                      if (dirty)
+                        TextButton(
+                          onPressed: busy ? null : persist,
+                          child: Text(l.retry),
+                        ),
+                      if (loadError)
+                        Text(
+                          loadCorrupt ? l.corruptSave : l.storageError,
+                          style: const TextStyle(color: Color(0xffe5a24a)),
+                        ),
+                      if (recovered)
+                        Text(
+                          l.recovered,
+                          style: const TextStyle(color: Color(0xffe5a24a)),
+                        ),
+                      const SizedBox(height: 12),
+                      Text(
+                        l.subtitle.toUpperCase(),
+                        style: const TextStyle(
+                          color: Color(0xff41b9ad),
                           letterSpacing: 2,
+                          fontWeight: FontWeight.bold,
                           fontSize: 11,
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        l.intro,
+                        style: const TextStyle(
+                          fontSize: 20,
+                          height: 1.3,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      const SizedBox(height: 20),
+                      Container(
+                        padding: const EdgeInsets.all(22),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(22),
+                          gradient: const LinearGradient(
+                            colors: [
+                              Color(0xff254b55),
+                              Color(0xff182638),
+                              Color(0xff473d36),
+                            ],
+                          ),
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              l.destination,
+                              style: const TextStyle(
+                                color: Color(0xffa9dcd5),
+                                letterSpacing: 2,
+                                fontSize: 11,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            const SizedBox(height: 12),
+                            Text(
+                              l.destinationName,
+                              style: const TextStyle(
+                                fontSize: 30,
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
+                            Text(
+                              l.goal,
+                              style: const TextStyle(color: Color(0xffcbd5dd)),
+                            ),
+                            const SizedBox(height: 20),
+                            LinearProgressIndicator(
+                              value: s.documents / 100,
+                              backgroundColor: const Color(0xff273c4a),
+                              color: const Color(0xff41b9ad),
+                              minHeight: 7,
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                            const SizedBox(height: 8),
+                            Text('${l.documents} · ${s.documents}%'),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: 16),
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
+                        children: [
+                          metric(l.day, '${s.day}'),
+                          metric(l.balance, '${s.balance}'),
+                          metric(l.energy, '${s.energy}'),
+                          metric(l.stress, '${s.stress}'),
+                          metric(l.relationship, '${s.relationship}'),
+                          metric(l.leave, '${s.leave}'),
+                        ],
+                      ),
+                      if (s.appointmentDay != null)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 16),
+                          child: Text(
+                            '${l.appointmentOn} ${s.appointmentDay}',
+                            style: const TextStyle(
+                              color: Color(0xffd6ac62),
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                      if (s.appointmentDay == s.day && !s.applied) ...[
+                        const SizedBox(height: 12),
+                        Text(l.ready),
+                        FilledButton(
+                          onPressed: busy || dirty
+                              ? null
+                              : () {
+                                  if (game.submit() != null) {
+                                    setState(() {});
+                                    persist();
+                                  }
+                                },
+                          child: Text(l.submit),
+                        ),
+                      ],
+                      const SizedBox(height: 26),
+                      Text(
+                        l.actions,
+                        style: const TextStyle(
+                          letterSpacing: 2,
+                          fontWeight: FontWeight.w800,
+                          fontSize: 12,
+                          color: Color(0xffa5b1c2),
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      action(
+                        l.prepare,
+                        l.prepareDetail,
+                        Icons.folder_copy_outlined,
+                        ActionId.prepare,
+                      ),
+                      action(
+                        l.overtime,
+                        l.overtimeDetail,
+                        Icons.work_outline,
+                        ActionId.overtime,
+                      ),
+                      action(
+                        l.rest,
+                        l.restDetail,
+                        Icons.coffee_outlined,
+                        ActionId.rest,
+                      ),
+                      action(
+                        l.appointment,
+                        l.appointmentDetail,
+                        Icons.event_available_outlined,
+                        ActionId.earlyAppointment,
+                      ),
+                      const SizedBox(height: 16),
+                      Wrap(
+                        spacing: 10,
+                        runSpacing: 8,
+                        children: [
+                          FilledButton.icon(
+                            onPressed: busy || dirty ? null : () => advance(1),
+                            icon: const Icon(Icons.arrow_forward),
+                            label: Text(l.advance),
+                          ),
+                          OutlinedButton(
+                            onPressed: busy || dirty ? null : () => advance(7),
+                            child: Text(l.week),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 28),
+                      Text(
+                        l.history,
+                        style: const TextStyle(
+                          fontSize: 19,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
-                      const SizedBox(height: 12),
+                      const SizedBox(height: 8),
+                      if (s.history.isEmpty)
+                        Text(
+                          l.none,
+                          style: const TextStyle(color: Color(0xffa5b1c2)),
+                        )
+                      else
+                        for (final e in s.history.reversed.take(8))
+                          Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 5),
+                            child: Text('${l.day} ${e.day}  ·  ${event(e)}'),
+                          ),
+                      const SizedBox(height: 28),
                       Text(
-                        l.destinationName,
+                        l.fiction,
                         style: const TextStyle(
-                          fontSize: 30,
-                          fontWeight: FontWeight.w800,
+                          color: Color(0xffa5b1c2),
+                          fontSize: 12,
                         ),
                       ),
-                      Text(
-                        l.goal,
-                        style: const TextStyle(color: Color(0xffcbd5dd)),
-                      ),
-                      const SizedBox(height: 20),
-                      LinearProgressIndicator(
-                        value: s.documents / 100,
-                        minHeight: 7,
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                      const SizedBox(height: 8),
-                      Text('${l.documents} · ${s.documents}%'),
                     ],
                   ),
                 ),
-                const SizedBox(height: 16),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: [
-                    metric(l.day, '${s.day}'),
-                    metric(l.balance, '${s.balance}'),
-                    metric(l.energy, '${s.energy}'),
-                    metric(l.stress, '${s.stress}'),
-                    metric(l.relationship, '${s.relationship}'),
-                    metric(l.leave, '${s.leave}'),
-                  ],
-                ),
-                if (s.appointmentDay != null)
-                  Padding(
-                    padding: const EdgeInsets.only(top: 16),
-                    child: Text(
-                      '${l.appointmentOn} ${s.appointmentDay}',
-                      style: const TextStyle(
-                        color: Color(0xffd6ac62),
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ),
-                if (s.appointmentDay == s.day && !s.applied) ...[
-                  const SizedBox(height: 12),
-                  Text(l.ready),
-                  FilledButton(
-                    onPressed: () => setState(() {
-                      game.submit();
-                    }),
-                    child: Text(l.submit),
-                  ),
-                ],
-                const SizedBox(height: 26),
-                Text(
-                  l.actions,
-                  style: const TextStyle(
-                    letterSpacing: 2,
-                    fontWeight: FontWeight.w800,
-                    fontSize: 12,
-                    color: Color(0xffa5b1c2),
-                  ),
-                ),
-                const SizedBox(height: 8),
-                action(
-                  l.prepare,
-                  l.prepareDetail,
-                  Icons.folder_copy_outlined,
-                  ActionId.prepare,
-                ),
-                action(
-                  l.overtime,
-                  l.overtimeDetail,
-                  Icons.work_outline,
-                  ActionId.overtime,
-                ),
-                action(
-                  l.rest,
-                  l.restDetail,
-                  Icons.coffee_outlined,
-                  ActionId.rest,
-                ),
-                action(
-                  l.appointment,
-                  l.appointmentDetail,
-                  Icons.event_available_outlined,
-                  ActionId.earlyAppointment,
-                ),
-                const SizedBox(height: 16),
-                Wrap(
-                  spacing: 10,
-                  runSpacing: 8,
-                  children: [
-                    FilledButton.icon(
-                      onPressed: () => advance(1),
-                      icon: const Icon(Icons.arrow_forward),
-                      label: Text(l.advance),
-                    ),
-                    OutlinedButton(
-                      onPressed: () => advance(7),
-                      child: Text(l.week),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 28),
-                Text(
-                  l.history,
-                  style: const TextStyle(
-                    fontSize: 19,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-                const SizedBox(height: 8),
-                if (s.history.isEmpty)
-                  Text(l.none, style: const TextStyle(color: Color(0xffa5b1c2)))
-                else
-                  for (final e in s.history.reversed.take(8))
-                    Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 5),
-                      child: Text('${l.day} ${e.day}  ·  ${event(e)}'),
-                    ),
-                const SizedBox(height: 28),
-                Text(
-                  l.fiction,
-                  style: const TextStyle(
-                    color: Color(0xffa5b1c2),
-                    fontSize: 12,
-                  ),
-                ),
-              ],
+              ),
             ),
-          ),
-        ),
-      ),
     );
   }
 
@@ -308,8 +514,8 @@ class _DashboardState extends State<Dashboard> {
           title: Text(title),
           subtitle: Text(detail),
           trailing: const Icon(Icons.chevron_right),
-          enabled: game.canDo(id),
-          onTap: game.canDo(id) ? () => choose(id) : null,
+          enabled: !busy && !dirty && game.canDo(id),
+          onTap: !busy && !dirty && game.canDo(id) ? () => choose(id) : null,
         ),
       );
 }

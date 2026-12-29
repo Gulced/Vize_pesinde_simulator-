@@ -343,6 +343,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Every choice leaves a trace. Prepare, make time and follow the consequences.'**
   String get intro;
+
+  /// No description provided for @slots.
+  ///
+  /// In en, this message translates to:
+  /// **'Career slots'**
+  String get slots;
+
+  /// No description provided for @slot.
+  ///
+  /// In en, this message translates to:
+  /// **'Slot'**
+  String get slot;
+
+  /// No description provided for @emptySlot.
+  ///
+  /// In en, this message translates to:
+  /// **'Empty slot'**
+  String get emptySlot;
+
+  /// No description provided for @recovered.
+  ///
+  /// In en, this message translates to:
+  /// **'The previous snapshot was restored.'**
+  String get recovered;
+
+  /// No description provided for @storageError.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to access this save. Your current game remains in memory.'**
+  String get storageError;
+
+  /// No description provided for @corruptSave.
+  ///
+  /// In en, this message translates to:
+  /// **'This slot and its backup could not be read. They were not overwritten.'**
+  String get corruptSave;
+
+  /// No description provided for @retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get retry;
+
+  /// No description provided for @startNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a new career'**
+  String get startNew;
+
+  /// No description provided for @confirmNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace this slot with a new career?'**
+  String get confirmNew;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @replace.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace'**
+  String get replace;
+
+  /// No description provided for @saving.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving…'**
+  String get saving;
+
+  /// No description provided for @saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Autosaved'**
+  String get saved;
+
+  /// No description provided for @loadSlot.
+  ///
+  /// In en, this message translates to:
+  /// **'Open slot'**
+  String get loadSlot;
 }
 
 class _AppLocalizationsDelegate

@@ -137,4 +137,48 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get intro =>
       'Every choice leaves a trace. Prepare, make time and follow the consequences.';
+
+  @override
+  String get slots => 'Career slots';
+
+  @override
+  String get slot => 'Slot';
+
+  @override
+  String get emptySlot => 'Empty slot';
+
+  @override
+  String get recovered => 'The previous snapshot was restored.';
+
+  @override
+  String get storageError =>
+      'Unable to access this save. Your current game remains in memory.';
+
+  @override
+  String get corruptSave =>
+      'This slot and its backup could not be read. They were not overwritten.';
+
+  @override
+  String get retry => 'Retry';
+
+  @override
+  String get startNew => 'Start a new career';
+
+  @override
+  String get confirmNew => 'Replace this slot with a new career?';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get replace => 'Replace';
+
+  @override
+  String get saving => 'Saving…';
+
+  @override
+  String get saved => 'Autosaved';
+
+  @override
+  String get loadSlot => 'Open slot';
 }
