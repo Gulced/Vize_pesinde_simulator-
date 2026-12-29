@@ -812,4 +812,51 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get lookBuild => 'Vücut yapısı';
+
+  @override
+  String get tutorialWelcome => 'Hoş geldin!';
+
+  @override
+  String get tutorialWelcomeBody =>
+      'Ben Nur. Hedefin üç yılda beş şehir. Her gün bir iş yaparsın; istersen ilk adımları birlikte atalım.';
+
+  @override
+  String get tutorialStart => 'Başlayalım';
+
+  @override
+  String get tutorialPrepare => 'İlk adım: belge';
+
+  @override
+  String get tutorialPrepareBody =>
+      'Aşağı kaydırıp “Belgeleri hazırla” kartına dokun. Belgeler sekmesinden de hazırlayabilirsin.';
+
+  @override
+  String get tutorialAdvance => 'Zaman sende';
+
+  @override
+  String get tutorialAdvanceBody =>
+      'Bugünkü işini yaptın. Alttaki “+1 gün” ile yarına geç.';
+
+  @override
+  String get tutorialFiles => 'Dosyanı gör';
+
+  @override
+  String get tutorialFilesBody =>
+      'Belgeler sekmesini aç: nelerin eksik olduğunu ve ne zaman geçersizleşeceğini görürsün.';
+
+  @override
+  String get tutorialBook => 'Randevu ve görüşme';
+
+  @override
+  String get tutorialBookBody =>
+      'Dosyan güçlenince randevu al. Randevu günü görüşmeye gir; cevapların dosyanla tutarlı olsun.';
+
+  @override
+  String get tutorialDone => 'Anladım';
+
+  @override
+  String get tutorialSkip => 'Atla';
+
+  @override
+  String get tutorialAgain => 'Öğreticiyi yeniden göster';
 }

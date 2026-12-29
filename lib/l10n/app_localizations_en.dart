@@ -816,4 +816,51 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get lookBuild => 'Build';
+
+  @override
+  String get tutorialWelcome => 'Welcome!';
+
+  @override
+  String get tutorialWelcomeBody =>
+      'I am Nur. Your goal is five cities in three years. You do one thing a day; shall we take the first steps together?';
+
+  @override
+  String get tutorialStart => 'Let us start';
+
+  @override
+  String get tutorialPrepare => 'First step: a document';
+
+  @override
+  String get tutorialPrepareBody =>
+      'Scroll down and tap the “Prepare documents” card, or use the Documents tab.';
+
+  @override
+  String get tutorialAdvance => 'Time is yours';
+
+  @override
+  String get tutorialAdvanceBody =>
+      'That was today’s task. Tap “+1 day” below to move on.';
+
+  @override
+  String get tutorialFiles => 'Look at your file';
+
+  @override
+  String get tutorialFilesBody =>
+      'Open the Documents tab to see what is missing and when each paper runs out.';
+
+  @override
+  String get tutorialBook => 'Appointment and interview';
+
+  @override
+  String get tutorialBookBody =>
+      'Book an appointment as your file grows. On the day, sit the interview and keep your answers true to your file.';
+
+  @override
+  String get tutorialDone => 'Got it';
+
+  @override
+  String get tutorialSkip => 'Skip';
+
+  @override
+  String get tutorialAgain => 'Show the tutorial again';
 }

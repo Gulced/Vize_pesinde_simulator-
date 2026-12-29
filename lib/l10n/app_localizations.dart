@@ -1537,6 +1537,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Build'**
   String get lookBuild;
+
+  /// No description provided for @tutorialWelcome.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome!'**
+  String get tutorialWelcome;
+
+  /// No description provided for @tutorialWelcomeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'I am Nur. Your goal is five cities in three years. You do one thing a day; shall we take the first steps together?'**
+  String get tutorialWelcomeBody;
+
+  /// No description provided for @tutorialStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Let us start'**
+  String get tutorialStart;
+
+  /// No description provided for @tutorialPrepare.
+  ///
+  /// In en, this message translates to:
+  /// **'First step: a document'**
+  String get tutorialPrepare;
+
+  /// No description provided for @tutorialPrepareBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Scroll down and tap the “Prepare documents” card, or use the Documents tab.'**
+  String get tutorialPrepareBody;
+
+  /// No description provided for @tutorialAdvance.
+  ///
+  /// In en, this message translates to:
+  /// **'Time is yours'**
+  String get tutorialAdvance;
+
+  /// No description provided for @tutorialAdvanceBody.
+  ///
+  /// In en, this message translates to:
+  /// **'That was today’s task. Tap “+1 day” below to move on.'**
+  String get tutorialAdvanceBody;
+
+  /// No description provided for @tutorialFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Look at your file'**
+  String get tutorialFiles;
+
+  /// No description provided for @tutorialFilesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the Documents tab to see what is missing and when each paper runs out.'**
+  String get tutorialFilesBody;
+
+  /// No description provided for @tutorialBook.
+  ///
+  /// In en, this message translates to:
+  /// **'Appointment and interview'**
+  String get tutorialBook;
+
+  /// No description provided for @tutorialBookBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Book an appointment as your file grows. On the day, sit the interview and keep your answers true to your file.'**
+  String get tutorialBookBody;
+
+  /// No description provided for @tutorialDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get tutorialDone;
+
+  /// No description provided for @tutorialSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get tutorialSkip;
+
+  /// No description provided for @tutorialAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the tutorial again'**
+  String get tutorialAgain;
 }
 
 class _AppLocalizationsDelegate

@@ -5,9 +5,15 @@ import 'theme.dart';
 
 /// How to play, what the game is, and what it does with data.
 class AboutScreen extends StatefulWidget {
-  const AboutScreen({super.key, this.soundOn = true, this.onSound});
+  const AboutScreen({
+    super.key,
+    this.soundOn = true,
+    this.onSound,
+    this.onTutorial,
+  });
   final bool soundOn;
   final void Function(bool on)? onSound;
+  final VoidCallback? onTutorial;
 
   @override
   State<AboutScreen> createState() => _AboutScreenState();
@@ -44,6 +50,14 @@ class _AboutScreenState extends State<AboutScreen> {
                     },
                   ),
                 ],
+                if (widget.onTutorial != null)
+                  OutlinedButton(
+                    onPressed: () {
+                      widget.onTutorial!();
+                      Navigator.pop(context);
+                    },
+                    child: Text(l.tutorialAgain),
+                  ),
                 for (final (title, body) in sections) ...[
                   sectionTitle(title),
                   Text(body, style: const TextStyle(height: 1.5)),

@@ -20,6 +20,7 @@ import 'ui/creator.dart';
 import 'ui/files_tab.dart';
 import 'ui/interview_card.dart';
 import 'ui/character_cards.dart';
+import 'ui/tutorial.dart';
 import 'ui/doodle_icon.dart';
 import 'ui/game/stamp.dart';
 import 'ui/game/world_map.dart';
@@ -103,6 +104,10 @@ class _DashboardState extends State<Dashboard> {
   EventCatalog events = EventCatalog.empty;
   int eventViews = 0;
   int tab = 0;
+
+  /// Null when no tutorial is running.
+  TutorialStep? coach;
+  bool sawFiles = false;
   int slot = 1;
   bool busy = true;
   bool ready = false;
@@ -149,9 +154,62 @@ class _DashboardState extends State<Dashboard> {
 
   void openHelp() => Navigator.of(context).push(
     MaterialPageRoute<void>(
-      builder: (_) => AboutScreen(soundOn: soundOn, onSound: setSound),
+      builder: (_) => AboutScreen(
+        soundOn: soundOn,
+        onSound: setSound,
+        onTutorial: replayTutorial,
+      ),
     ),
   );
+
+  static const tutorialKey = 'visa_quest.tutorial';
+
+  /// Offered to a career that has hardly begun, until finished or skipped.
+  Future<bool> tutorialWanted(GameState state) async {
+    if (state.day > 3 || state.history.any((e) => e.key == 'approved')) {
+      return false;
+    }
+    try {
+      return await settings.read(tutorialKey) != 'done';
+    } catch (_) {
+      return false;
+    }
+  }
+
+  void endTutorial() {
+    setState(() => coach = null);
+    settings.write(tutorialKey, 'done').catchError((Object _) {});
+  }
+
+  void replayTutorial() {
+    setState(() {
+      tab = 0;
+      sawFiles = false;
+      coach = TutorialStep.welcome;
+    });
+    settings.write(tutorialKey, 'again').catchError((Object _) {});
+  }
+
+  void nextTutorial() {
+    // The step on screen, which may be ahead of the stored one.
+    final step = coachStep!;
+    if (step == TutorialStep.book) return endTutorial();
+    setState(() => coach = TutorialStep.values[step.index + 1]);
+  }
+
+  /// The step to show now, if any. Cards that stop time come first.
+  TutorialStep? get coachStep {
+    final s = game.state;
+    if (coach == null || s.activeEvent != null || s.interview != null) {
+      return null;
+    }
+    return pendingStep(coach!, s, sawFiles: sawFiles);
+  }
+
+  void openTab(int i) => setState(() {
+    tab = i;
+    if (i == 1) sawFiles = true;
+  });
 
   static int newSeed() => Random().nextInt(2147483645) + 1;
 
@@ -192,8 +250,11 @@ class _DashboardState extends State<Dashboard> {
       for (final effect in state.pending) {
         if (effect.eventId != null) world.find(effect.eventId!);
       }
+      final teach = await tutorialWanted(state);
       if (!mounted) return;
       setState(() {
+        coach = teach ? TutorialStep.welcome : null;
+        sawFiles = false;
         catalog = routes;
         characters = people;
         events = world;
@@ -647,7 +708,7 @@ class _DashboardState extends State<Dashboard> {
                     NavigationRail(
                       selectedIndex: tab,
                       labelType: NavigationRailLabelType.all,
-                      onDestinationSelected: (i) => setState(() => tab = i),
+                      onDestinationSelected: openTab,
                       destinations: [
                         for (final (icon, label) in tabs)
                           NavigationRailDestination(
@@ -661,6 +722,12 @@ class _DashboardState extends State<Dashboard> {
                       children: [
                         saveStatus(l),
                         Expanded(child: page(viewContext(l, turkish))),
+                        if (coachStep case final step?)
+                          CoachCard(
+                            step,
+                            onNext: nextTutorial,
+                            onSkip: endTutorial,
+                          ),
                         timeBar(l),
                       ],
                     ),
@@ -672,7 +739,7 @@ class _DashboardState extends State<Dashboard> {
           ? NavigationBar(
               height: 64,
               selectedIndex: tab,
-              onDestinationSelected: (i) => setState(() => tab = i),
+              onDestinationSelected: openTab,
               destinations: [
                 for (final (icon, label) in tabs)
                   NavigationDestination(icon: icon, label: label),

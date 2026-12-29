@@ -497,5 +497,19 @@
   "lookFacial": "Bıyık / sakal",
   "startStrain": "Başlangıç zorluğu",
   "talkLater": "Önce önündeki işi bitir.",
-  "lookBuild": "Vücut yapısı"
+  "lookBuild": "Vücut yapısı",
+  "tutorialWelcome": "Hoş geldin!",
+  "tutorialWelcomeBody": "Ben Nur. Hedefin üç yılda beş şehir. Her gün bir iş yaparsın; istersen ilk adımları birlikte atalım.",
+  "tutorialStart": "Başlayalım",
+  "tutorialPrepare": "İlk adım: belge",
+  "tutorialPrepareBody": "Aşağı kaydırıp “Belgeleri hazırla” kartına dokun. Belgeler sekmesinden de hazırlayabilirsin.",
+  "tutorialAdvance": "Zaman sende",
+  "tutorialAdvanceBody": "Bugünkü işini yaptın. Alttaki “+1 gün” ile yarına geç.",
+  "tutorialFiles": "Dosyanı gör",
+  "tutorialFilesBody": "Belgeler sekmesini aç: nelerin eksik olduğunu ve ne zaman geçersizleşeceğini görürsün.",
+  "tutorialBook": "Randevu ve görüşme",
+  "tutorialBookBody": "Dosyan güçlenince randevu al. Randevu günü görüşmeye gir; cevapların dosyanla tutarlı olsun.",
+  "tutorialDone": "Anladım",
+  "tutorialSkip": "Atla",
+  "tutorialAgain": "Öğreticiyi yeniden göster"
 }

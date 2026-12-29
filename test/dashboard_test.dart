@@ -7,6 +7,8 @@ import 'package:visa_quest/engine/routes.dart';
 import 'package:visa_quest/engine/characters.dart';
 import 'package:visa_quest/storage/key_value_store.dart';
 
+import 'support.dart';
+
 class FailingStore extends MemoryStore {
   bool fail = true;
   @override
@@ -24,7 +26,7 @@ void main() {
     File('assets/data/characters.json').readAsStringSync(),
   );
   testWidgets('new career selects a route and persists it', (tester) async {
-    final store = MemoryStore();
+    final store = playedStore();
     await tester.pumpWidget(
       VisaQuest(store: store, catalog: routes, characters: people),
     );
@@ -53,7 +55,7 @@ void main() {
     expect(find.textContaining('Araştırmacı'), findsOneWidget);
   });
   testWidgets('failed save preserves state and retry succeeds', (tester) async {
-    final store = FailingStore();
+    final store = (FailingStore()..values['visa_quest.tutorial'] = 'done');
     await tester.pumpWidget(
       VisaQuest(store: store, catalog: routes, characters: people),
     );
@@ -70,7 +72,7 @@ void main() {
   });
 
   testWidgets('autosave reloads after a new app instance', (tester) async {
-    final store = MemoryStore();
+    final store = playedStore();
     await tester.pumpWidget(
       VisaQuest(
         key: const ValueKey('first'),
@@ -105,7 +107,7 @@ void main() {
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
       await tester.pumpWidget(
-        VisaQuest(store: MemoryStore(), catalog: routes, characters: people),
+        VisaQuest(store: playedStore(), catalog: routes, characters: people),
       );
       await tester.pumpAndSettle();
       expect(find.text('Vize Peşinde'), findsOneWidget);

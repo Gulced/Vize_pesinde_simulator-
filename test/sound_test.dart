@@ -7,7 +7,8 @@ import 'package:visa_quest/engine/characters.dart';
 import 'package:visa_quest/engine/events.dart';
 import 'package:visa_quest/engine/routes.dart';
 import 'package:visa_quest/main.dart';
-import 'package:visa_quest/storage/key_value_store.dart';
+
+import 'support.dart';
 
 String _read(String name) => File('assets/data/$name.json').readAsStringSync();
 
@@ -23,7 +24,7 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
-    final store = MemoryStore();
+    final store = playedStore();
     final sound = _Recorder();
     Widget app() => VisaQuest(
       store: store,

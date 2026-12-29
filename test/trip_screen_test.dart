@@ -8,7 +8,8 @@ import 'package:visa_quest/engine/game.dart';
 import 'package:visa_quest/engine/routes.dart';
 import 'package:visa_quest/engine/save_codec.dart';
 import 'package:visa_quest/main.dart';
-import 'package:visa_quest/storage/key_value_store.dart';
+
+import 'support.dart';
 
 String _read(String name) => File('assets/data/$name.json').readAsStringSync();
 
@@ -27,7 +28,7 @@ void main() {
         ..appointmentDay = 1
         ..applied = true
         ..history.add(const HistoryEntry(1, 'approved', 100));
-      final store = MemoryStore();
+      final store = playedStore();
       store.values['visa_quest.slot.1'] = SaveCodec.encode(state);
       GameState saved() => SaveCodec.decode(store.values['visa_quest.slot.1']!);
       await tester.pumpWidget(

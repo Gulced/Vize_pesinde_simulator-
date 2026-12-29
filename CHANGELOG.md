@@ -1,5 +1,7 @@
 # Changelog
 ## Unreleased
+A five-step tutorial for a new career, skippable and replayable from the help screen.
+
 Characters: three builds, nine outfits, six moods with head tilt and hand gestures (surprised on a pending event, thinking at the counter).
 
 Card, interview counter and confetti fixes in the new look; unavailable people now say why.

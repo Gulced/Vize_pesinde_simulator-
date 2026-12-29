@@ -8,7 +8,8 @@ import 'package:visa_quest/engine/game.dart';
 import 'package:visa_quest/engine/routes.dart';
 import 'package:visa_quest/engine/save_codec.dart';
 import 'package:visa_quest/main.dart';
-import 'package:visa_quest/storage/key_value_store.dart';
+
+import 'support.dart';
 
 String _read(String name) => File('assets/data/$name.json').readAsStringSync();
 
@@ -21,7 +22,7 @@ void main() {
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
-      final store = MemoryStore();
+      final store = playedStore();
       store.values['visa_quest.slot.1'] = SaveCodec.encode(
         GameState()
           ..day = 5
@@ -65,7 +66,7 @@ void main() {
   testWidgets('history explains which choice caused a follow-up', (
     tester,
   ) async {
-    final store = MemoryStore();
+    final store = playedStore();
     store.values['visa_quest.slot.1'] = SaveCodec.encode(
       GameState()
         ..day = 20
@@ -101,7 +102,7 @@ void main() {
         null) {
       day++;
     }
-    final store = MemoryStore();
+    final store = playedStore();
     store.values['visa_quest.slot.1'] = SaveCodec.encode(
       GameState()..day = day,
     );

@@ -9,8 +9,9 @@ import 'package:visa_quest/engine/game.dart';
 import 'package:visa_quest/engine/routes.dart';
 import 'package:visa_quest/engine/save_codec.dart';
 import 'package:visa_quest/main.dart';
-import 'package:visa_quest/storage/key_value_store.dart';
 import 'package:visa_quest/ui/creator.dart';
+
+import 'support.dart';
 
 String _read(String name) => File('assets/data/$name.json').readAsStringSync();
 
@@ -21,7 +22,7 @@ void main() {
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
-      final store = MemoryStore();
+      final store = playedStore();
       // A busy career so lists, warnings and pending results all render.
       final game = GameEngine(GameState()..balance = 3000);
       game.decide(ActionId.earlyAppointment, 'a');
@@ -59,7 +60,7 @@ void main() {
   testWidgets('creator limits trait points and returns the choices', (
     tester,
   ) async {
-    final store = MemoryStore();
+    final store = playedStore();
     await tester.pumpWidget(
       VisaQuest(
         store: store,
