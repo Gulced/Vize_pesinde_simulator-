@@ -85,6 +85,7 @@ class GameState {
     'skin': 2,
     'hair': 1,
     'hairColor': 1,
+    'facial': 0,
     'eyes': 0,
     'glasses': 0,
     'outfit': 0,

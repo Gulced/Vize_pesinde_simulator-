@@ -1,5 +1,7 @@
 # Test report — 2026-12-29
-`flutter analyze`: no issues. `flutter test`: 87 passed. `flutter build web`: successful (existing Cupertino icon font warning).
+`flutter analyze`: no issues. `flutter test`: 93 passed. `flutter build ios --simulator --debug`: successful. `flutter build web`: last run before the visual redesign.
+
+Redesign: checked by eye on the iPhone 18 Pro simulator (overview, documents, calendar, route and character choice, creator). Interview, trip, people tab and result stamp not viewed in the new look. No human playtest.
 
 Covered: actions, documents and expiry, approval/second chance/refusal, new journey, raises and fading ties, traits, appearance not affecting results, events (conditions, chains, routes, pacing, determinism, save/reload), save migration v1–v4, slot recovery and write failure, every tab in TR/EN at 320x568 and 1024x768, character creator, and a player that follows the on-screen hint reaching 3 approvals on all 5 characters x 5 routes x 10 seeds.
 
@@ -17,4 +19,4 @@ Sound: cue on action and the stored off switch, by widget test only; audio not l
 
 Checked by hand in a 375x812 web viewport: migrated old save, all four tabs, new career through the creator, preparing a document.
 
-Not tested: a full campaign by hand, iOS (no Xcode), native storage, app lifecycle.
+iOS simulator: a prepared document survived relaunch. Not tested: a full campaign by hand, physical device, app lifecycle, iOS sound.

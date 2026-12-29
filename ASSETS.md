@@ -1,7 +1,11 @@
 # Asset inventory
 
-Vector portraits and flags are drawn in code (`lib/ui/portrait.dart`, `lib/ui/route_flag.dart`): original, resolution independent, temporary until final art.
+All artwork is drawn in code; no third-party images, fonts or icon files.
 
-- `assets/art/travel_desk.png`: overview screen banner, 1672×941, approximately 2.1 MiB; generated with OpenAI imagegen for this project on 2026-12-29. Draft production candidate; visual consistency, optimization and release suitability still require review.
-- `lib/ui/route_flag.dart`: original procedural vector renderings for the five current destinations; Canada uses a simplified leaf. Review for accuracy and accessibility.
-- Material icons from the Flutter SDK. Default scaffold app icon and launch screen remain placeholders. No portrait, additional scene or audio assets yet. Track future filename, screen, size, source and status here.
+- `lib/ui/portrait.dart`: inked character portraits. `lib/ui/doodle_icon.dart`: the game's icon set. `lib/ui/game/`, `lib/ui/scene.dart`: room, map, stamp, backdrops.
+- `lib/ui/route_flag.dart`: procedural flags for the five destinations; Canada uses a simplified leaf. Review for accuracy.
+- `assets/icon/app_icon.png`: app icon, rendered by `flutter test tool/render_icon_test.dart`, resized with `sips` into the iOS and web icon slots.
+- Fonts: American Typewriter and Avenir Next as installed on iOS, referenced by name, not bundled.
+- `assets/art/travel_desk.png`: generated earlier with OpenAI imagegen; no longer bundled or shown.
+- A few Material icons remain for plain controls (arrows, check).
+- Launch screen is still the Flutter placeholder. No audio files.

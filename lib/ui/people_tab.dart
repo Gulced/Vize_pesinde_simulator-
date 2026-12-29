@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'doodle_icon.dart';
 import '../engine/news.dart';
 import '../engine/people.dart';
 import 'event_card.dart';
@@ -91,7 +92,7 @@ class NewsTile extends StatelessWidget {
   Widget build(BuildContext context) => Card(
     color: current ? panel : panelDark,
     child: ListTile(
-      leading: Icon(Icons.newspaper, color: current ? gold : muted),
+      leading: DoodleIcon(Doodle.news, fill: current ? butter : null),
       title: Text(item.title.of(v.turkish)),
       subtitle: Text(
         '${v.l.newsDay(day)}${current ? ' · ${v.l.inEffect}' : ''}\n'

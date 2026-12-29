@@ -73,6 +73,7 @@ class _CharacterCreatorState extends State<CharacterCreator> {
       'skin': l.lookSkin,
       'hair': l.lookHair,
       'hairColor': l.lookHairColor,
+      'facial': l.lookFacial,
       'eyes': l.lookEyes,
       'glasses': l.lookGlasses,
       'outfit': l.lookOutfit,

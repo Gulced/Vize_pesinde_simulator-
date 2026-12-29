@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'doodle_icon.dart';
 import '../engine/trip.dart';
 import 'event_card.dart';
 import 'scene.dart';
@@ -120,7 +121,7 @@ class _TripPlannerState extends State<TripPlanner> {
             onPressed: v.locked || !game.canBook(plan)
                 ? null
                 : () => widget.onBook(plan),
-            icon: const Icon(Icons.flight_takeoff),
+            icon: const DoodleIcon(Doodle.plane, color: paper),
             label: Text(l.book),
           ),
           const SizedBox(height: 8),

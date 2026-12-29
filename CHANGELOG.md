@@ -1,5 +1,7 @@
 # Changelog
 ## Unreleased
+New printed paper-and-ink look: hand-inked characters with facial hair and new hair styles, character cards, own icon set, animated room, world map, action cards, result stamp and app icon. First verified iOS simulator build and save.
+
 Scene backdrops, sound effects and a sound setting.
 
 Help, about and privacy screen, reached from the Character tab.

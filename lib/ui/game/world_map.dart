@@ -73,9 +73,10 @@ class WorldMap extends StatelessWidget {
                           child: Container(
                             padding: const EdgeInsets.all(3),
                             decoration: BoxDecoration(
-                              color: visited.contains(id) ? gold : Colors.white,
+                              color: visited.contains(id) ? butter : panel,
                               borderRadius: BorderRadius.circular(6),
-                              boxShadow: const [BoxShadow(blurRadius: 6)],
+                              border: Border.all(color: ink, width: 1.4),
+                              boxShadow: lift(2),
                             ),
                             child: ExcludeSemantics(child: RouteFlag(id)),
                           ),
@@ -101,13 +102,10 @@ class _MapPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final w = size.width, h = size.height;
-    canvas.drawRect(
-      Offset.zero & size,
-      Paint()..color = const Color(0xff17415a),
-    );
+    canvas.drawRect(Offset.zero & size, Paint()..color = sky);
     // Wave marks.
     final wave = Paint()
-      ..color = const Color(0x22ffffff)
+      ..color = const Color(0x55201e1a)
       ..style = PaintingStyle.stroke;
     final random = Random(3);
     for (var i = 0; i < 40; i++) {
@@ -136,11 +134,16 @@ class _MapPainter extends CustomPainter {
             : land.lineTo(point.dx, point.dy);
       }
       land.close();
-      canvas.drawPath(
-        land.shift(const Offset(0, 4)),
-        Paint()..color = const Color(0x55000000),
-      );
-      canvas.drawPath(land, Paint()..color = const Color(0xff4f9b7a));
+      canvas.drawPath(land.shift(const Offset(0, 4)), Paint()..color = ink);
+      canvas
+        ..drawPath(land, Paint()..color = lime)
+        ..drawPath(
+          land,
+          Paint()
+            ..color = ink
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 1.5,
+        );
     }
     // Dashed flight arcs, each with a plane on its way.
     for (final (i, pin) in pins.indexed) {
@@ -157,7 +160,7 @@ class _MapPainter extends CustomPainter {
         canvas.drawPath(
           metric.extractPath(d, d + 4),
           Paint()
-            ..color = const Color(0x99ffffff)
+            ..color = ink
             ..style = PaintingStyle.stroke
             ..strokeWidth = 1.2,
         );
@@ -165,9 +168,9 @@ class _MapPainter extends CustomPainter {
       final along = metric.getTangentForOffset(
         metric.length * ((phase + i / pins.length) % 1),
       )!;
-      canvas.drawCircle(along.position, 3.2, Paint()..color = gold);
+      canvas.drawCircle(along.position, 3.2, Paint()..color = coral);
     }
-    canvas.drawCircle(home, 6, Paint()..color = Colors.white);
+    canvas.drawCircle(home, 6, Paint()..color = ink);
     canvas.drawCircle(home, 3, Paint()..color = bad);
   }
 

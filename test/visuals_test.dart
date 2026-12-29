@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:visa_quest/ui/doodle_icon.dart';
 import 'package:visa_quest/ui/game/hud.dart';
 import 'package:visa_quest/ui/game/stage.dart';
 import 'package:visa_quest/ui/game/stamp.dart';
@@ -58,7 +59,7 @@ void main() {
     tester.platformDispatcher.accessibilityFeaturesTestValue =
         const FakeAccessibilityFeatures();
     Widget chip(int value) => _host(
-      StatChip(label: 'Bütçe', value: value, icon: Icons.paid),
+      StatChip(label: 'Bütçe', value: value, icon: Doodle.coin),
       still: false,
     );
     await tester.pumpWidget(chip(100));

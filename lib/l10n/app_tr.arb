@@ -493,5 +493,7 @@
   "settingsTitle": "Ayarlar",
   "stampApproved": "ONAY",
   "stampMore": "EKSİK",
-  "stampRejected": "RET"
+  "stampRejected": "RET",
+  "lookFacial": "Bıyık / sakal",
+  "startStrain": "Başlangıç zorluğu"
 }

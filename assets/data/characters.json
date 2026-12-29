@@ -15,7 +15,8 @@
    "hairColor": 1,
    "eyes": 1,
    "glasses": 0,
-   "outfit": 0
+   "outfit": 0,
+   "facial": 0
   }
  },
  {
@@ -34,7 +35,8 @@
    "hairColor": 0,
    "eyes": 0,
    "glasses": 1,
-   "outfit": 1
+   "outfit": 1,
+   "facial": 0
   }
  },
  {
@@ -53,7 +55,8 @@
    "hairColor": 0,
    "eyes": 0,
    "glasses": 2,
-   "outfit": 2
+   "outfit": 2,
+   "facial": 0
   }
  },
  {
@@ -72,7 +75,8 @@
    "hairColor": 0,
    "eyes": 1,
    "glasses": 0,
-   "outfit": 4
+   "outfit": 4,
+   "facial": 2
   }
  },
  {
@@ -87,11 +91,12 @@
   "expenses": 620,
   "look": {
    "skin": 2,
-   "hair": 4,
+   "hair": 6,
    "hairColor": 1,
    "eyes": 2,
    "glasses": 0,
-   "outfit": 3
+   "outfit": 3,
+   "facial": 0
   }
  }
 ]

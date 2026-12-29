@@ -19,6 +19,8 @@ import 'ui/calendar_tab.dart';
 import 'ui/creator.dart';
 import 'ui/files_tab.dart';
 import 'ui/interview_card.dart';
+import 'ui/character_cards.dart';
+import 'ui/doodle_icon.dart';
 import 'ui/game/stamp.dart';
 import 'ui/game/world_map.dart';
 import 'ui/people_tab.dart';
@@ -59,15 +61,7 @@ class _VisaQuestState extends State<VisaQuest> {
     locale: locale,
     supportedLocales: AppLocalizations.supportedLocales,
     localizationsDelegates: AppLocalizations.localizationsDelegates,
-    theme: ThemeData(
-      brightness: Brightness.dark,
-      scaffoldBackgroundColor: const Color(0xff0b111b),
-      colorScheme: const ColorScheme.dark(
-        primary: Color(0xff41b9ad),
-        surface: Color(0xff182638),
-      ),
-      useMaterial3: true,
-    ),
+    theme: printTheme(),
     home: Dashboard(
       store: widget.store,
       catalog: widget.catalog,
@@ -438,43 +432,14 @@ class _DashboardState extends State<Dashboard> {
     }
   }
 
-  Future<CharacterDefinition?> selectCharacter() async {
-    final l = AppLocalizations.of(context)!;
-    return showDialog<CharacterDefinition>(
-      context: context,
-      builder: (context) {
-        final turkish = Localizations.localeOf(context).languageCode == 'tr';
-        return AlertDialog(
-          title: Text(l.characterSelect),
-          content: SizedBox(
-            width: 420,
-            child: SingleChildScrollView(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  for (final person in characters!.characters)
-                    ListTile(
-                      title: Text(person.name),
-                      subtitle: Text(
-                        '${person.profession(turkish)} · ${person.home(turkish)}\n${l.incomeLabel}: ${person.income} · ${l.expensesLabel}: ${person.expenses}',
-                      ),
-                      isThreeLine: true,
-                      onTap: () => Navigator.pop(context, person),
-                    ),
-                ],
-              ),
-            ),
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(context),
-              child: Text(l.cancel),
-            ),
-          ],
-        );
-      },
-    );
-  }
+  Future<CharacterDefinition?> selectCharacter() =>
+      showDialog<CharacterDefinition>(
+        context: context,
+        builder: (context) => CharacterPicker(
+          characters!.characters,
+          turkish: Localizations.localeOf(context).languageCode == 'tr',
+        ),
+      );
 
   Future<RouteDefinition?> selectRoute() async {
     final l = AppLocalizations.of(context)!;
@@ -622,30 +587,34 @@ class _DashboardState extends State<Dashboard> {
     final turkish = Localizations.localeOf(context).languageCode == 'tr';
     final wide = MediaQuery.sizeOf(context).width >= 700;
     final tabs = [
-      (Icons.home_outlined, l.tabOverview),
-      (Icons.folder_copy_outlined, l.tabFiles),
-      (Icons.calendar_month_outlined, l.tabCalendar),
-      (Icons.person_outline, l.tabLife),
-      (Icons.forum_outlined, l.tabPeople),
+      (const DoodleIcon(Doodle.house, fill: coral), l.tabOverview),
+      (const DoodleIcon(Doodle.folder, fill: sky), l.tabFiles),
+      (const DoodleIcon(Doodle.calendar, fill: lime), l.tabCalendar),
+      (const DoodleIcon(Doodle.person, fill: lilac), l.tabLife),
+      (const DoodleIcon(Doodle.chat, fill: mint), l.tabPeople),
     ];
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Colors.transparent,
+        backgroundColor: paper,
         title: Text(
           l.title,
-          style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 19),
+          style: const TextStyle(
+            fontFamily: displayFont,
+            fontWeight: FontWeight.w700,
+            fontSize: 21,
+          ),
         ),
         actions: [
           TextButton(onPressed: widget.onLanguage, child: Text(l.language)),
           IconButton(
             tooltip: l.slots,
             onPressed: busy || dirty || !ready ? null : slotsDialog,
-            icon: const Icon(Icons.folder_open),
+            icon: const DoodleIcon(Doodle.folder, fill: butter),
           ),
           IconButton(
             tooltip: l.startNew,
             onPressed: busy || dirty || !ready ? null : newCareer,
-            icon: const Icon(Icons.restart_alt),
+            icon: const DoodleIcon(Doodle.again),
           ),
         ],
       ),
@@ -682,7 +651,7 @@ class _DashboardState extends State<Dashboard> {
                       destinations: [
                         for (final (icon, label) in tabs)
                           NavigationRailDestination(
-                            icon: Icon(icon),
+                            icon: icon,
                             label: Text(label),
                           ),
                       ],
@@ -706,7 +675,7 @@ class _DashboardState extends State<Dashboard> {
               onDestinationSelected: (i) => setState(() => tab = i),
               destinations: [
                 for (final (icon, label) in tabs)
-                  NavigationDestination(icon: Icon(icon), label: label),
+                  NavigationDestination(icon: icon, label: label),
               ],
             )
           : null,
@@ -785,7 +754,11 @@ class _DashboardState extends State<Dashboard> {
             Card(
               color: panel,
               child: ListTile(
-                leading: const Icon(Icons.emoji_events_outlined, color: gold),
+                leading: const DoodleIcon(
+                  Doodle.trophy,
+                  size: 32,
+                  fill: butter,
+                ),
                 title: Text(
                   game.careerWon
                       ? v.l.careerWon
@@ -809,7 +782,7 @@ class _DashboardState extends State<Dashboard> {
           if (s.applied && s.trip == null) ...[
             FilledButton.icon(
               onPressed: v.locked ? null : nextJourney,
-              icon: const Icon(Icons.explore_outlined),
+              icon: const DoodleIcon(Doodle.plane, color: paper),
               label: Text(v.l.nextJourney),
             ),
             const SizedBox(height: 12),

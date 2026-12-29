@@ -2,11 +2,14 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 
-/// Layered vector portrait. Every option is available to every character.
+import 'theme.dart';
+
+/// Hand-inked portrait. Every option is available to every character.
 const lookOptions = {
   'skin': 6,
-  'hair': 6,
+  'hair': 8,
   'hairColor': 6,
+  'facial': 3,
   'eyes': 4,
   'glasses': 3,
   'outfit': 5,
@@ -24,19 +27,28 @@ class Portrait extends StatelessWidget {
     this.bare = false,
     this.blink = false,
   });
-
-  /// Without the round backdrop, for standing inside a scene.
-  final bool bare, blink;
   final Map<String, int> look;
   final Mood mood;
   final double size;
   final String? label;
 
+  /// Without the round backdrop, for standing inside a scene.
+  final bool bare, blink;
+
   @override
   Widget build(BuildContext context) => Semantics(
     label: label,
     image: true,
-    child: bare ? _drawing : ClipOval(child: _drawing),
+    child: bare
+        ? _drawing
+        : Container(
+            decoration: const BoxDecoration(shape: BoxShape.circle),
+            foregroundDecoration: BoxDecoration(
+              shape: BoxShape.circle,
+              border: Border.all(color: ink, width: 1.6),
+            ),
+            child: ClipOval(child: _drawing),
+          ),
   );
 
   Widget get _drawing => CustomPaint(
@@ -51,166 +63,475 @@ class _PortraitPainter extends CustomPainter {
   final Mood mood;
   final bool bare, blink;
 
+  // Muted, slightly greyed tones, like gouache on card.
   static const skins = [
-    Color(0xfff6d3b8),
-    Color(0xffeab896),
-    Color(0xffd59a73),
-    Color(0xffb37752),
-    Color(0xff8a5638),
-    Color(0xff5c3826),
+    Color(0xffefd9c8),
+    Color(0xffdfc0a8),
+    Color(0xffcaa083),
+    Color(0xffab8064),
+    Color(0xff86614c),
+    Color(0xff62473a),
   ];
   static const hairColors = [
-    Color(0xff17120f),
-    Color(0xff3b251a),
-    Color(0xff6e4327),
-    Color(0xffc99a54),
-    Color(0xff9a3f28),
-    Color(0xffb9bcc0),
+    Color(0xff2a2825),
+    Color(0xff4a3b31),
+    Color(0xff755742),
+    Color(0xffb99a69),
+    Color(0xff94503a),
+    Color(0xffb4b2ac),
   ];
   static const eyeColors = [
-    Color(0xff3a2517),
-    Color(0xff5d4a26),
-    Color(0xff3f6b52),
-    Color(0xff3d6285),
+    Color(0xff33241a),
+    Color(0xff5a4a2c),
+    Color(0xff47634f),
+    Color(0xff46607a),
   ];
   static const outfits = [
-    Color(0xff2f8c84),
-    Color(0xffa8545a),
-    Color(0xff4a5f8f),
-    Color(0xffc08f45),
-    Color(0xff4b5560),
+    Color(0xff5f8a80),
+    Color(0xffa96a62),
+    Color(0xff66759a),
+    Color(0xffc3a067),
+    Color(0xff6f716f),
   ];
+  static const backdrops = [butter, mint, peach, sky, lilac];
 
   int _pick(String key) => (look[key] ?? 0) % lookOptions[key]!;
 
   @override
   void paint(Canvas canvas, Size size) {
     canvas.scale(size.width / 100);
-    final fill = Paint()..isAntiAlias = true;
-    Paint color(Color c) => fill..color = c;
     final skin = skins[_pick('skin')];
+    final shade = Color.lerp(skin, const Color(0xff5a3a30), .22)!;
     final hair = hairColors[_pick('hairColor')];
+    final sheen = Color.lerp(hair, Colors.white, .22)!;
     final style = _pick('hair');
+    final outfit = _pick('outfit');
+    final cloth = outfits[outfit];
+
+    final pen = Paint()
+      ..color = ink
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.05
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round
+      ..isAntiAlias = true;
+    void shape(Path path, Color color, {bool outline = true}) {
+      canvas.drawPath(path, Paint()..color = color);
+      if (outline) canvas.drawPath(path, pen);
+    }
+
+    void stroke(Path path, {double width = 1.05, Color color = ink}) =>
+        canvas.drawPath(
+          path,
+          Paint()
+            ..color = color
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = width
+            ..strokeCap = StrokeCap.round,
+        );
 
     if (!bare) {
       canvas.drawRect(
         const Rect.fromLTWH(0, 0, 100, 100),
-        Paint()
-          ..shader = const RadialGradient(
-            center: Alignment(-0.4, -0.5),
-            colors: [Color(0xff3a6670), Color(0xff14212f)],
-          ).createShader(const Rect.fromLTWH(0, 0, 100, 100)),
+        Paint()..color = backdrops[outfit],
       );
     }
-    // Hair behind the head.
+
+    // Hair that falls behind the head and shoulders.
     if (style == 2) {
-      canvas.drawRRect(
-        RRect.fromLTRBR(21, 20, 79, 90, const Radius.circular(27)),
-        color(hair),
+      shape(
+        Path()
+          ..moveTo(27, 36)
+          ..cubicTo(22, 55, 17, 72, 22, 86)
+          ..cubicTo(34, 92, 66, 92, 79, 85)
+          ..cubicTo(84, 70, 76, 52, 73, 34)
+          ..close(),
+        hair,
       );
     }
     if (style == 1) {
-      canvas.drawRRect(
-        RRect.fromLTRBR(22, 21, 78, 70, const Radius.circular(22)),
-        color(hair),
+      shape(
+        Path()
+          ..moveTo(28, 35)
+          ..cubicTo(21, 48, 22, 62, 27, 69)
+          ..lineTo(73, 69)
+          ..cubicTo(79, 60, 78, 46, 72, 34)
+          ..close(),
+        hair,
       );
     }
-    if (style == 4) canvas.drawCircle(const Offset(50, 17), 11, color(hair));
-    // Shoulders and neck.
-    canvas.drawRRect(
-      RRect.fromLTRBR(18, 76, 82, 120, const Radius.circular(22)),
-      color(outfits[_pick('outfit')]),
+    if (style == 4) {
+      shape(Path()..addOval(const Rect.fromLTRB(39, 7, 61, 27)), hair);
+    }
+    if (style == 7) {
+      // Headscarf drape.
+      shape(
+        Path()
+          ..moveTo(50, 13)
+          ..cubicTo(20, 14, 24, 46, 24, 62)
+          ..cubicTo(22, 76, 17, 82, 16, 90)
+          ..lineTo(84, 90)
+          ..cubicTo(82, 80, 76, 74, 76, 60)
+          ..cubicTo(76, 40, 79, 14, 50, 13)
+          ..close(),
+        cloth,
+      );
+    }
+
+    // Neck, then the clothes over it.
+    shape(
+      Path()
+        ..moveTo(42, 60)
+        ..lineTo(41.5, 80)
+        ..quadraticBezierTo(50, 86, 58.5, 80)
+        ..lineTo(58, 60)
+        ..close(),
+      shade,
     );
-    canvas.drawRRect(
-      RRect.fromLTRBR(42, 62, 58, 80, const Radius.circular(6)),
-      color(Color.lerp(skin, Colors.black, 0.12)!),
+    final body = Path()
+      ..moveTo(12, 101)
+      ..cubicTo(13, 85, 24, 78, 41, 74)
+      ..quadraticBezierTo(50, 84, 59, 74)
+      ..cubicTo(76, 78, 87, 85, 88, 101)
+      ..close();
+    shape(body, cloth);
+    canvas.save();
+    canvas.clipPath(body);
+    final print = Paint()
+      ..color = const Color(0x55fffbee)
+      ..strokeWidth = 1.1;
+    switch (outfit) {
+      case 0: // Checked shirt.
+        for (var x = 16.0; x < 90; x += 7) {
+          canvas.drawLine(Offset(x, 70), Offset(x - 1, 101), print);
+        }
+        for (var y = 80.0; y < 101; y += 6) {
+          canvas.drawLine(Offset(10, y), Offset(90, y + .5), print);
+        }
+      case 1: // Stripes.
+        for (var y = 80.0; y < 101; y += 4.5) {
+          canvas.drawLine(Offset(10, y + 1), Offset(90, y), print);
+        }
+      case 3: // Dotted knit.
+        for (var y = 82.0; y < 101; y += 5) {
+          for (var x = 16.0 + (y % 10); x < 88; x += 7) {
+            canvas.drawCircle(Offset(x, y), .9, print);
+          }
+        }
+    }
+    canvas.restore();
+    switch (outfit) {
+      case 0 || 3: // Pointed collar and buttons.
+        for (final side in [-1.0, 1.0]) {
+          shape(
+            Path()
+              ..moveTo(50 + side * 9, 74)
+              ..lineTo(50, 82)
+              ..lineTo(50 + side * 7, 88)
+              ..lineTo(50 + side * 13, 76)
+              ..close(),
+            const Color(0xfff7f2e4),
+          );
+        }
+        for (final y in [89.0, 96.0]) {
+          canvas.drawCircle(Offset(50, y), 1.2, Paint()..color = ink);
+        }
+      case 2 || 4: // Jacket lapels over a shirt.
+        shape(
+          Path()
+            ..moveTo(41, 74)
+            ..lineTo(50, 98)
+            ..lineTo(59, 74)
+            ..quadraticBezierTo(50, 84, 41, 74)
+            ..close(),
+          const Color(0xfff7f2e4),
+        );
+        stroke(
+          Path()
+            ..moveTo(41, 74)
+            ..lineTo(36, 82)
+            ..lineTo(41, 84)
+            ..lineTo(50, 100)
+            ..lineTo(59, 84)
+            ..lineTo(64, 82)
+            ..lineTo(59, 74),
+        );
+      default: // Crew neck.
+        stroke(
+          Path()
+            ..moveTo(39, 75.5)
+            ..quadraticBezierTo(50, 88, 61, 75.5),
+        );
+    }
+
+    // Ears, then a face that is not quite symmetrical.
+    if (style != 7) {
+      for (final x in [29.5, 70.5]) {
+        shape(
+          Path()..addOval(
+            Rect.fromCenter(center: Offset(x, 48), width: 8, height: 11),
+          ),
+          skin,
+        );
+        stroke(
+          Path()..addArc(
+            Rect.fromCenter(center: Offset(x, 48), width: 3.5, height: 5),
+            1,
+            4,
+          ),
+          width: .7,
+        );
+      }
+    }
+    final face = Path()
+      ..moveTo(50, 19)
+      ..cubicTo(63, 19, 71.5, 28, 71, 43)
+      ..cubicTo(70.5, 56, 64, 68.5, 51, 70)
+      ..cubicTo(37, 70.5, 29.5, 57, 29.2, 43.5)
+      ..cubicTo(29, 29, 37, 19, 50, 19)
+      ..close();
+    shape(face, skin);
+    canvas.save();
+    canvas.clipPath(face);
+    // One flat shadow down the right side gives the head some volume.
+    canvas.drawPath(
+      Path()
+        ..moveTo(66, 24)
+        ..cubicTo(60, 40, 70, 56, 52, 71)
+        ..lineTo(80, 72)
+        ..lineTo(80, 20)
+        ..close(),
+      Paint()..color = shade.withValues(alpha: .45),
     );
-    // Ears and face.
-    canvas.drawCircle(const Offset(29, 48), 5, color(skin));
-    canvas.drawCircle(const Offset(71, 48), 5, color(skin));
-    canvas.drawOval(const Rect.fromLTRB(29, 21, 71, 72), color(skin));
+    for (final x in [37.0, 63.0]) {
+      canvas.drawCircle(
+        Offset(x, 55),
+        4.2,
+        Paint()..color = const Color(0x2ac4453a),
+      );
+    }
+    canvas.restore();
+
+    // Facial hair sits under the features.
+    final facial = _pick('facial');
+    if (facial == 2) {
+      shape(
+        Path()
+          ..moveTo(30.5, 49)
+          ..cubicTo(31, 68, 42, 75, 50.5, 75)
+          ..cubicTo(61, 75, 69, 67, 69.8, 49)
+          ..cubicTo(64, 61, 60, 58, 50, 58.5)
+          ..cubicTo(40, 58, 36, 61, 30.5, 49)
+          ..close(),
+        hair,
+      );
+    }
+
+    // Eyes and brows. Brows lift in the middle when worried.
+    final raise = mood == Mood.worried ? 2.6 : 0.0;
+    for (final (x, dir) in [(40.0, 1.0), (60.0, -1.0)]) {
+      shape(
+        Path()
+          ..moveTo(x - 6 * dir, 40.5)
+          ..quadraticBezierTo(x, 36.6 - raise / 2, x + 5.4 * dir, 39.6 - raise)
+          ..quadraticBezierTo(x, 39.2 - raise / 2, x - 6 * dir, 40.5)
+          ..close(),
+        Color.lerp(hair, ink, .35)!,
+      );
+      if (mood == Mood.tired || blink) {
+        stroke(
+          Path()
+            ..moveTo(x - 4, 46)
+            ..quadraticBezierTo(x, 48.4, x + 4, 46),
+          width: 1.2,
+        );
+      } else {
+        final eye = Path()
+          ..moveTo(x - 4.6, 46.4)
+          ..quadraticBezierTo(x, 42, x + 4.6, 46.2)
+          ..quadraticBezierTo(x, 49.4, x - 4.6, 46.4)
+          ..close();
+        shape(eye, const Color(0xfffbf8ef), outline: false);
+        canvas.save();
+        canvas.clipPath(eye);
+        canvas.drawCircle(
+          Offset(x, 46),
+          2.5,
+          Paint()..color = eyeColors[_pick('eyes')],
+        );
+        canvas.drawCircle(Offset(x, 46), 1.1, Paint()..color = ink);
+        canvas.drawCircle(
+          Offset(x - .9, 45),
+          .6,
+          Paint()..color = Colors.white,
+        );
+        canvas.restore();
+        stroke(
+          Path()
+            ..moveTo(x - 4.9, 46.5)
+            ..quadraticBezierTo(x, 41.6, x + 4.9, 46.1),
+          width: 1.3,
+        );
+      }
+    }
+    stroke(
+      Path()
+        ..moveTo(51.5, 44)
+        ..quadraticBezierTo(51, 51, 53.5, 55)
+        ..quadraticBezierTo(52, 57.6, 47.5, 56.4),
+      width: .9,
+    );
+
+    // Mouth: an inked line with a soft lower lip.
+    final mouth = Path()..moveTo(43.5, 62.5);
+    switch (mood) {
+      case Mood.happy:
+        mouth.quadraticBezierTo(50, 68.5, 56.5, 62);
+      case Mood.worried:
+        mouth.quadraticBezierTo(50, 59.5, 56.5, 63);
+      case Mood.tired:
+        mouth.quadraticBezierTo(50, 62.6, 56.5, 63);
+      case Mood.calm:
+        mouth.quadraticBezierTo(50, 65, 56.5, 62.3);
+    }
+    stroke(mouth, width: 1.25);
+    stroke(
+      Path()
+        ..moveTo(46.5, 66.3)
+        ..quadraticBezierTo(50, 67.8, 53.5, 66.2),
+      width: 1.6,
+      color: shade,
+    );
+    if (facial == 1) {
+      shape(
+        Path()
+          ..moveTo(50, 57.8)
+          ..cubicTo(45, 55.6, 41, 59, 38.5, 63)
+          ..cubicTo(43, 61.6, 47, 62.6, 50, 60.6)
+          ..cubicTo(53, 62.6, 57, 61.6, 61.5, 63)
+          ..cubicTo(59, 59, 55, 55.6, 50, 57.8)
+          ..close(),
+        hair,
+      );
+    }
+
     // Hair in front.
     final cap = Path()
       ..moveTo(29, 45)
-      ..cubicTo(24, 8, 76, 8, 71, 45)
-      ..cubicTo(66, 27, 52, 34, 29, 45)
+      ..cubicTo(24, 20, 35, 13, 51, 14)
+      ..cubicTo(68, 13, 77, 24, 71, 45)
+      ..cubicTo(68, 34, 66, 30, 61, 27)
+      ..cubicTo(52, 36, 39, 33, 33, 36)
+      ..cubicTo(31, 38, 30, 41, 29, 45)
       ..close();
-    switch (style) {
-      case 0 || 1 || 2 || 4:
-        canvas.drawPath(cap, color(hair));
-      case 3:
-        for (var a = 0; a <= 8; a++) {
-          final angle = pi + a * pi / 8;
-          canvas.drawCircle(
-            Offset(50 + 22 * cos(angle), 42 + 21 * sin(angle)),
-            9,
-            color(hair),
-          );
-        }
-      default:
-        canvas.drawArc(
-          const Rect.fromLTRB(31, 21, 69, 50),
-          pi,
-          pi,
-          false,
-          color(hair.withValues(alpha: 0.55)),
+    void strands(List<List<double>> curves) {
+      for (final c in curves) {
+        stroke(
+          Path()
+            ..moveTo(c[0], c[1])
+            ..quadraticBezierTo(c[2], c[3], c[4], c[5]),
+          width: .8,
+          color: sheen,
         );
-    }
-
-    final line = Paint()
-      ..color = const Color(0xff2a1a14)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.6
-      ..strokeCap = StrokeCap.round;
-    // Brows tilt up in the middle when worried.
-    final lift = mood == Mood.worried ? 3.0 : 0.0;
-    canvas.drawLine(Offset(36, 41), Offset(45, 41 - lift), line);
-    canvas.drawLine(Offset(55, 41 - lift), Offset(64, 41), line);
-    for (final x in [41.0, 59.0]) {
-      if (mood == Mood.tired || blink) {
-        canvas.drawLine(Offset(x - 3, 47), Offset(x + 3, 47), line);
-      } else {
-        canvas.drawOval(
-          Rect.fromCenter(center: Offset(x, 47), width: 7, height: 4.6),
-          color(Colors.white),
-        );
-        canvas.drawCircle(Offset(x, 47), 2, color(eyeColors[_pick('eyes')]));
       }
     }
-    canvas.drawLine(const Offset(50, 49), const Offset(48, 56), line);
-    final mouth = Path()..moveTo(43, 63);
-    switch (mood) {
-      case Mood.happy:
-        mouth.quadraticBezierTo(50, 71, 57, 63);
-      case Mood.worried:
-        mouth.quadraticBezierTo(50, 58, 57, 63);
-      case Mood.tired:
-        mouth.lineTo(57, 63);
-      case Mood.calm:
-        mouth.quadraticBezierTo(50, 66, 57, 63);
+
+    switch (style) {
+      case 0 || 1 || 2 || 4:
+        shape(cap, hair);
+        strands([
+          [37, 22, 46, 17, 58, 19],
+          [34, 28, 40, 21, 50, 21],
+          [56, 22, 66, 24, 68, 34],
+        ]);
+      case 3: // Curls.
+        final random = Random(4);
+        for (var i = 0; i <= 14; i++) {
+          final angle = pi * .98 + i * pi * 1.04 / 14;
+          final at = Offset(
+            50 + 21 * cos(angle),
+            40 + 21 * sin(angle) + random.nextDouble() * 2,
+          );
+          final curl = Path()
+            ..addOval(Rect.fromCircle(center: at, radius: 7.2));
+          shape(curl, hair);
+          stroke(
+            Path()..addArc(Rect.fromCircle(center: at, radius: 3.6), 2.2, 3),
+            width: .8,
+            color: sheen,
+          );
+        }
+      case 5: // Cropped.
+        shape(
+          Path()
+            ..moveTo(30, 40)
+            ..cubicTo(27, 12, 73, 12, 70, 40)
+            ..cubicTo(64, 24, 36, 24, 30, 40)
+            ..close(),
+          hair.withValues(alpha: .7),
+        );
+      case 6: // Two braids.
+        shape(cap, hair);
+        for (final (x, dir) in [(30.0, -1.0), (70.0, 1.0)]) {
+          for (var i = 0; i < 7; i++) {
+            shape(
+              Path()..addOval(
+                Rect.fromCenter(
+                  center: Offset(
+                    x + dir * (i.isEven ? 1.4 : -.4) + dir * i * .5,
+                    45 + i * 6.2,
+                  ),
+                  width: 8.6 - i * .4,
+                  height: 8,
+                ),
+              ),
+              hair,
+            );
+          }
+        }
+      case 7: // Scarf around the face.
+        shape(
+          Path()
+            ..moveTo(28.5, 50)
+            ..cubicTo(22, 8, 78, 8, 71.5, 50)
+            ..cubicTo(69, 30, 61, 26.5, 50, 26.5)
+            ..cubicTo(39, 26.5, 31, 30, 28.5, 50)
+            ..close(),
+          cloth,
+        );
+        stroke(
+          Path()
+            ..moveTo(32, 33)
+            ..quadraticBezierTo(48, 17, 66, 30),
+          width: .8,
+        );
     }
-    canvas.drawPath(mouth, line);
 
     final glasses = _pick('glasses');
     if (glasses > 0) {
-      final frame = Paint()
-        ..color = const Color(0xffd6ac62)
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 1.3;
-      for (final x in [41.0, 59.0]) {
+      for (final x in [40.0, 60.0]) {
         final lens = Rect.fromCenter(
-          center: Offset(x, 47),
-          width: 13,
-          height: 11,
+          center: Offset(x, 46.4),
+          width: 15,
+          height: glasses == 1 ? 13 : 10.5,
         );
+        final rim = Paint()
+          ..color = ink
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1.4;
         glasses == 1
-            ? canvas.drawOval(lens, frame)
+            ? canvas.drawOval(lens, rim)
             : canvas.drawRRect(
-                RRect.fromRectAndRadius(lens, const Radius.circular(2)),
-                frame,
+                RRect.fromRectAndRadius(lens, const Radius.circular(3)),
+                rim,
               );
       }
-      canvas.drawLine(const Offset(47.5, 46), const Offset(52.5, 46), frame);
+      stroke(
+        Path()
+          ..moveTo(47.5, 45)
+          ..quadraticBezierTo(50, 43, 52.5, 45),
+        width: 1.3,
+      );
     }
   }
 
@@ -218,5 +539,6 @@ class _PortraitPainter extends CustomPainter {
   bool shouldRepaint(_PortraitPainter old) =>
       old.mood != mood ||
       old.blink != blink ||
+      old.bare != bare ||
       old.look.toString() != look.toString();
 }

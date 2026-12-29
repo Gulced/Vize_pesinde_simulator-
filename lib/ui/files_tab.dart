@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'doodle_icon.dart';
 import 'theme.dart';
 import 'view_context.dart';
 
@@ -56,17 +57,18 @@ class FilesTab extends StatelessWidget {
             return Card(
               color: panel,
               child: ListTile(
-                leading: Icon(
+                leading: DoodleIcon(
                   lapses
-                      ? Icons.warning_amber
+                      ? Doodle.alert
                       : valid
-                      ? Icons.check_circle
-                      : Icons.description_outlined,
-                  color: lapses
-                      ? warn
+                      ? Doodle.tick
+                      : Doodle.paper,
+                  size: 30,
+                  fill: lapses
+                      ? butter
                       : valid
-                      ? good
-                      : muted,
+                      ? mint
+                      : panelDark,
                 ),
                 title: Text(paper.name.of(v.turkish)),
                 subtitle: Text(

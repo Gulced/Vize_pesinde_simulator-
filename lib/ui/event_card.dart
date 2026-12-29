@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'theme.dart';
+
 import '../engine/events.dart';
 import '../l10n/app_localizations.dart';
 
@@ -43,9 +45,9 @@ class EventCard extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: const Color(0xff111d2a),
+        color: butter,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: const Color(0xffd6ac62)),
+        border: Border.all(color: ink),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -53,7 +55,7 @@ class EventCard extends StatelessWidget {
           Text(
             l.eventTag,
             style: const TextStyle(
-              color: Color(0xffd6ac62),
+              color: ink,
               letterSpacing: 2,
               fontSize: 11,
               fontWeight: FontWeight.bold,
@@ -69,7 +71,7 @@ class EventCard extends StatelessWidget {
           const SizedBox(height: 10),
           for (final choice in event.choices)
             Card(
-              color: const Color(0xff182638),
+              color: panel,
               child: ListTile(
                 title: Text(choice.label.of(turkish)),
                 subtitle: Column(
@@ -77,10 +79,7 @@ class EventCard extends StatelessWidget {
                   children: [
                     Text(describe(l, choice.effects)),
                     if (choice.later != null)
-                      Text(
-                        l.followUpHint,
-                        style: const TextStyle(color: Color(0xffe5a24a)),
-                      ),
+                      Text(l.followUpHint, style: const TextStyle(color: warn)),
                   ],
                 ),
                 enabled: canChoose(choice.id),
@@ -89,7 +88,7 @@ class EventCard extends StatelessWidget {
             ),
           Text(
             l.eventWaiting,
-            style: const TextStyle(color: Color(0xffa5b1c2), fontSize: 12),
+            style: const TextStyle(color: muted, fontSize: 12),
           ),
         ],
       ),

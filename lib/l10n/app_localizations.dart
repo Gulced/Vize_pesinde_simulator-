@@ -1513,6 +1513,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'REFUSED'**
   String get stampRejected;
+
+  /// No description provided for @lookFacial.
+  ///
+  /// In en, this message translates to:
+  /// **'Moustache / beard'**
+  String get lookFacial;
+
+  /// No description provided for @startStrain.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting strain'**
+  String get startStrain;
 }
 
 class _AppLocalizationsDelegate

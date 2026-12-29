@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 
+import 'doodle_icon.dart';
 import 'theme.dart';
 import 'view_context.dart';
 
-typedef _Entry = ({int day, IconData icon, Color color, String text});
+typedef _Entry = ({int day, Doodle icon, Color color, String text});
 
 /// Everything already scheduled: nothing here is a surprise.
 class CalendarTab extends StatelessWidget {
@@ -16,49 +17,49 @@ class CalendarTab extends StatelessWidget {
     final entries = <_Entry>[
       (
         day: (s.day ~/ 30 + 1) * 30,
-        icon: Icons.payments_outlined,
-        color: good,
+        icon: Doodle.coin,
+        color: mint,
         text: l.payday,
       ),
       (
         day: (s.day ~/ 60 + 1) * 60,
-        icon: Icons.work_history_outlined,
-        color: teal,
+        icon: Doodle.briefcase,
+        color: lilac,
         text: l.reviewDay,
       ),
       if (s.appointmentDay != null && !s.applied)
         (
           day: s.appointmentDay!,
-          icon: Icons.event_available,
-          color: gold,
+          icon: Doodle.calendar,
+          color: butter,
           text: l.appointmentShort,
         ),
       (
         day: v.game.nextLeaveDay,
-        icon: Icons.beach_access_outlined,
-        color: good,
+        icon: Doodle.parasol,
+        color: mint,
         text: l.leaveRenews,
       ),
       if (s.trip != null)
         (
           day: s.trip!.departDay,
-          icon: Icons.flight_takeoff,
-          color: gold,
+          icon: Doodle.plane,
+          color: butter,
           text: l.departure,
         ),
       for (final paper in v.game.requiredPapers)
         if (v.game.isValid(paper.id))
           (
             day: v.game.expiresOn(paper.id)!,
-            icon: Icons.hourglass_bottom,
-            color: warn,
+            icon: Doodle.hourglass,
+            color: peach,
             text: l.expiresEntry(paper.name.of(v.turkish)),
           ),
       for (final effect in s.pending)
         (
           day: effect.day,
-          icon: Icons.history_toggle_off,
-          color: muted,
+          icon: Doodle.again,
+          color: sky,
           text: effect.eventId == null
               ? l.managerPending
               : l.choicePending(
@@ -97,9 +98,10 @@ class CalendarTab extends StatelessWidget {
                       decoration: BoxDecoration(
                         color: day < today ? panelDark : panel,
                         borderRadius: BorderRadius.circular(8),
-                        border: day == today
-                            ? Border.all(color: teal, width: 2)
-                            : null,
+                        border: Border.all(
+                          color: day < today ? panelDark : ink,
+                          width: day == today ? 2.5 : 1,
+                        ),
                       ),
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
@@ -112,10 +114,10 @@ class CalendarTab extends StatelessWidget {
                             ),
                           ),
                           if (marks.isNotEmpty)
-                            Icon(
+                            DoodleIcon(
                               marks.first.icon,
-                              size: 14,
-                              color: marks.first.color,
+                              size: 16,
+                              fill: marks.first.color,
                             ),
                         ],
                       ),
@@ -128,7 +130,7 @@ class CalendarTab extends StatelessWidget {
         for (final e in entries)
           ListTile(
             dense: true,
-            leading: Icon(e.icon, color: e.color),
+            leading: DoodleIcon(e.icon, fill: e.color),
             title: Text(e.text),
             trailing: Text('${l.day} ${e.day}'),
           ),

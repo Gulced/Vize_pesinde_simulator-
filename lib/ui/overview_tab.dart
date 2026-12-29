@@ -6,6 +6,7 @@ import '../engine/news.dart';
 import 'game/action_grid.dart';
 import 'game/hud.dart';
 import 'game/stage.dart';
+import 'doodle_icon.dart';
 import 'route_flag.dart';
 import 'theme.dart';
 import 'view_context.dart';
@@ -42,7 +43,7 @@ class OverviewContent {
     GameAction action(
       String title,
       String detail,
-      IconData icon,
+      Doodle icon,
       Color color,
       ActionId id,
     ) => GameAction(
@@ -61,24 +62,24 @@ class OverviewContent {
             child: StatChip(
               label: l.day,
               value: s.day,
-              icon: Icons.wb_sunny,
-              color: const Color(0xff8fb4ff),
+              icon: Doodle.sun,
+              color: sky,
             ),
           ),
           Expanded(
             child: StatChip(
               label: l.balance,
               value: s.balance,
-              icon: Icons.paid,
-              color: gold,
+              icon: Doodle.coin,
+              color: butter,
             ),
           ),
           Expanded(
             child: StatChip(
               label: l.energy,
               value: s.energy,
-              icon: Icons.bolt,
-              color: good,
+              icon: Doodle.bolt,
+              color: mint,
               gauge: true,
             ),
           ),
@@ -86,8 +87,8 @@ class OverviewContent {
             child: StatChip(
               label: l.stress,
               value: s.stress,
-              icon: Icons.favorite,
-              color: bad,
+              icon: Doodle.heart,
+              color: coral,
               gauge: true,
               risingIsBad: true,
             ),
@@ -96,8 +97,8 @@ class OverviewContent {
             child: StatChip(
               label: l.leave,
               value: s.leave,
-              icon: Icons.beach_access,
-              color: teal,
+              icon: Doodle.parasol,
+              color: lilac,
             ),
           ),
         ],
@@ -106,12 +107,7 @@ class OverviewContent {
       const SizedBox(height: 10),
       Container(
         padding: const EdgeInsets.all(12),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(20),
-          gradient: const LinearGradient(
-            colors: [Color(0xff254b55), panel, Color(0xff473d36)],
-          ),
-        ),
+        decoration: card(coral, radius: 18, by: 4),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -131,7 +127,7 @@ class OverviewContent {
                 IconButton(
                   tooltip: l.routeDetails,
                   onPressed: routeInfo,
-                  icon: const Icon(Icons.info_outline),
+                  icon: const DoodleIcon(Doodle.help, fill: panel),
                 ),
               ],
             ),
@@ -164,13 +160,10 @@ class OverviewContent {
       const SizedBox(height: 10),
       Container(
         padding: const EdgeInsets.all(12),
-        decoration: BoxDecoration(
-          color: const Color(0xff173238),
-          borderRadius: BorderRadius.circular(14),
-        ),
+        decoration: card(butter),
         child: Row(
           children: [
-            const Icon(Icons.lightbulb_outline, color: gold),
+            const DoodleIcon(Doodle.bulb, size: 28, fill: panel),
             const SizedBox(width: 10),
             Expanded(child: Text(advice(v))),
           ],
@@ -181,7 +174,7 @@ class OverviewContent {
           padding: const EdgeInsets.only(top: 10),
           child: Row(
             children: [
-              const Icon(Icons.newspaper, color: muted, size: 18),
+              const DoodleIcon(Doodle.news, size: 22, fill: sky),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
@@ -205,44 +198,44 @@ class OverviewContent {
           paper == null
               ? l.nothingToPrepare
               : '${paper.name.of(v.turkish)} · ${l.costLine(v.game.paperCost(paper), v.game.paperEnergy(paper))}',
-          Icons.folder_copy,
-          teal,
+          Doodle.folder,
+          sky,
           ActionId.prepare,
         ),
         action(
           l.appointment,
           l.appointmentDynamic(v.game.fee, v.game.waitDays),
-          Icons.event_available,
-          gold,
+          Doodle.calendar,
+          butter,
           ActionId.earlyAppointment,
         ),
         action(
           l.overtime,
           l.overtimeDetail(v.game.overtimePay),
-          Icons.work,
-          const Color(0xff8fb4ff),
+          Doodle.briefcase,
+          peach,
           ActionId.overtime,
         ),
-        action(
-          l.focus,
-          l.focusDetail,
-          Icons.trending_up,
-          const Color(0xffb79cff),
-          ActionId.focus,
-        ),
+        action(l.focus, l.focusDetail, Doodle.target, lilac, ActionId.focus),
         action(
           l.rest,
           l.restDetail(v.game.restGain),
-          Icons.coffee,
-          good,
+          Doodle.cup,
+          mint,
           ActionId.rest,
         ),
-        action(l.familyTime, l.familyDetail, Icons.home, warn, ActionId.family),
+        action(
+          l.familyTime,
+          l.familyDetail,
+          Doodle.house,
+          coral,
+          ActionId.family,
+        ),
         action(
           l.friendTime,
           l.friendDetail,
-          Icons.people,
-          bad,
+          Doodle.people,
+          lime,
           ActionId.friends,
         ),
       ]),

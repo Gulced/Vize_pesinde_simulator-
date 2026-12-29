@@ -493,5 +493,7 @@
   "settingsTitle": "Settings",
   "stampApproved": "APPROVED",
   "stampMore": "MORE",
-  "stampRejected": "REFUSED"
+  "stampRejected": "REFUSED",
+  "lookFacial": "Moustache / beard",
+  "startStrain": "Starting strain"
 }

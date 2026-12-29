@@ -90,18 +90,17 @@ class GameStage extends StatelessWidget {
   );
 }
 
-void _rrect(Canvas canvas, Rect rect, Color color, [double radius = 0]) =>
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(rect, Radius.circular(radius)),
-      Paint()..color = color,
-    );
+/// A flat shape with an inked edge; slivers stay unlined.
+void _rrect(Canvas canvas, Rect rect, Color color, [double radius = 0]) {
+  final shape = RRect.fromRectAndRadius(rect, Radius.circular(radius));
+  canvas.drawRRect(shape, Paint()..color = color);
+  if (color.a == 1 && rect.shortestSide > 4) canvas.drawRRect(shape, _pen);
+}
 
-Paint _gradient(Rect area, List<Color> colors) => Paint()
-  ..shader = LinearGradient(
-    begin: Alignment.topCenter,
-    end: Alignment.bottomCenter,
-    colors: colors,
-  ).createShader(area);
+final _pen = Paint()
+  ..color = ink
+  ..style = PaintingStyle.stroke
+  ..strokeWidth = 1.5;
 
 class _RoomPainter extends CustomPainter {
   const _RoomPainter(this.seed, this.evening, this.phase);
@@ -115,62 +114,48 @@ class _RoomPainter extends CustomPainter {
     final wall = Offset.zero & size;
     canvas.drawRect(
       wall,
-      _gradient(
-        wall,
-        evening
-            ? const [Color(0xff2a2344), Color(0xff1b2036)]
-            : const [Color(0xff2c5560), Color(0xff1c3240)],
-      ),
+      Paint()..color = evening ? lilac : const Color(0xffbfe0d2),
     );
     // Faint wallpaper stripes.
     for (var x = 8.0; x < w; x += 26) {
-      _rrect(canvas, Rect.fromLTWH(x, 0, 8, h), const Color(0x0cffffff));
+      _rrect(canvas, Rect.fromLTWH(x, 0, 8, h), const Color(0x2effffff));
     }
     _window(canvas, Rect.fromLTWH(w * .45, h * .08, w * .49, h * .55));
     // Shelf with books.
     _rrect(
       canvas,
       Rect.fromLTWH(w * .05, h * .2, w * .28, 5),
-      const Color(0xff8a6a4a),
+      const Color(0xffb98a5e),
       2,
     );
-    const spines = [teal, gold, bad, Color(0xff7d8fc9), good];
+    const spines = [coral, butter, sky, lime, peach];
     for (var i = 0; i < 6; i++) {
       final tall = 18.0 + (i * 7) % 13;
       _rrect(
         canvas,
         Rect.fromLTWH(w * .07 + i * 11, h * .2 - tall, 8, tall),
-        spines[i % spines.length].withValues(alpha: .85),
+        spines[i % spines.length],
         1.5,
       );
     }
   }
 
   void _window(Canvas canvas, Rect view) {
-    _rrect(canvas, view.inflate(7), const Color(0xffd9c7a3), 14);
+    _rrect(canvas, view.inflate(7), panel, 14);
     canvas.save();
     canvas.clipRRect(RRect.fromRectAndRadius(view, const Radius.circular(9)));
-    canvas.drawRect(
-      view,
-      _gradient(
-        view,
-        evening
-            ? const [Color(0xff1c1f4a), Color(0xffd0728a)]
-            : const [Color(0xff5aa9d6), Color(0xffd6efe6)],
-      ),
-    );
+    canvas.drawRect(view, Paint()..color = evening ? coral : sky);
     canvas.drawCircle(
       Offset(view.left + view.width * .2, view.top + view.height * .25),
       view.height * .09,
-      Paint()
-        ..color = evening ? const Color(0xfff4eeda) : const Color(0xffffe08a),
+      Paint()..color = evening ? panel : butter,
     );
     // Clouds drift and wrap around.
     for (var i = 0; i < 3; i++) {
       final x = view.left - 50 + ((phase + i / 3) % 1) * (view.width + 100);
       final y = view.top + view.height * (.16 + i * .14);
       final cloud = Paint()
-        ..color = Colors.white.withValues(alpha: evening ? .25 : .8);
+        ..color = Colors.white.withValues(alpha: evening ? .5 : .95);
       canvas
         ..drawCircle(Offset(x, y), 9, cloud)
         ..drawCircle(Offset(x + 11, y - 4), 12, cloud)
@@ -187,15 +172,19 @@ class _RoomPainter extends CustomPainter {
     );
     paintSkyline(canvas, view, seed, lit: evening);
     canvas.restore();
-    final frame = Paint()..color = const Color(0xffd9c7a3);
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(view, const Radius.circular(9)),
+      _pen,
+    );
+    final frame = Paint()..color = ink;
     canvas.drawRect(
-      Rect.fromLTWH(view.center.dx - 2, view.top, 4, view.height),
+      Rect.fromLTWH(view.center.dx - 1.5, view.top, 3, view.height),
       frame,
     );
     _rrect(
       canvas,
       Rect.fromLTWH(view.left - 12, view.bottom + 4, view.width + 24, 8),
-      const Color(0xffbfa77f),
+      const Color(0xffe0cfa8),
       3,
     );
   }
@@ -236,11 +225,8 @@ class _DeskPainter extends CustomPainter {
       );
     }
     final desk = Rect.fromLTWH(0, top, w, h - top);
-    canvas.drawRect(
-      desk,
-      _gradient(desk, const [Color(0xff9a6b45), Color(0xff5d3d29)]),
-    );
-    _rrect(canvas, Rect.fromLTWH(0, top, w, 5), const Color(0xffc59365));
+    canvas.drawRect(desk, Paint()..color = const Color(0xffd79a63));
+    _rrect(canvas, Rect.fromLTWH(-2, top, w + 4, 9), const Color(0xffe9b782));
     // One sheet per prepared paper, stacked a little askew.
     for (var i = 0; i < papers; i++) {
       final y = top + 14 - i * 4.0;
@@ -258,7 +244,7 @@ class _DeskPainter extends CustomPainter {
     }
     if (passport) {
       final book = Rect.fromLTWH(w * .64, top + 6, 28, 36);
-      _rrect(canvas, book, const Color(0xff7b2f45), 4);
+      _rrect(canvas, book, const Color(0xff9d3b4d), 4);
       canvas.drawCircle(
         book.center,
         7,
@@ -298,31 +284,21 @@ class _DeskPainter extends CustomPainter {
       );
     }
     // Plant.
-    _rrect(
-      canvas,
-      Rect.fromLTWH(w * .9 - 2, top - 14, 22, 20),
-      const Color(0xffc0684f),
-      4,
-    );
+    _rrect(canvas, Rect.fromLTWH(w * .9 - 2, top - 14, 22, 20), coral, 4);
     for (var i = -2; i <= 2; i++) {
       final sway = sin(phase * 2 * pi * 3 + i) * 1.5;
-      canvas.drawPath(
-        Path()
-          ..moveTo(w * .9 + 9, top - 13)
-          ..quadraticBezierTo(
-            w * .9 + 9 + i * 16,
-            top - 30,
-            w * .9 + 9 + i * 11 + sway,
-            top - 44 + i.abs() * 7,
-          )
-          ..quadraticBezierTo(
-            w * .9 + 9 + i * 3,
-            top - 30,
-            w * .9 + 9,
-            top - 13,
-          ),
-        Paint()..color = i.isEven ? good : const Color(0xff3f9b76),
-      );
+      final leaf = Path()
+        ..moveTo(w * .9 + 9, top - 13)
+        ..quadraticBezierTo(
+          w * .9 + 9 + i * 16,
+          top - 30,
+          w * .9 + 9 + i * 11 + sway,
+          top - 44 + i.abs() * 7,
+        )
+        ..quadraticBezierTo(w * .9 + 9 + i * 3, top - 30, w * .9 + 9, top - 13);
+      canvas
+        ..drawPath(leaf, Paint()..color = i.isEven ? mint : teal)
+        ..drawPath(leaf, _pen);
     }
     final days = appointmentIn;
     if (days != null) _calendar(canvas, Offset(w * .3, top + 8), days);
@@ -337,7 +313,7 @@ class _DeskPainter extends CustomPainter {
       canvas.drawCircle(
         Offset(at.dx + 4 + (i % 7) * 4.7, at.dy + 13 + (i ~/ 7) * 6),
         1.7,
-        Paint()..color = const Color(0xff3a4a5c),
+        Paint()..color = ink,
       );
     }
   }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'doodle_icon.dart';
 import 'difficulty_text.dart';
 import 'portrait.dart';
 import 'theme.dart';
@@ -78,7 +79,7 @@ class LifeTab extends StatelessWidget {
         Card(
           color: panel,
           child: ListTile(
-            leading: const Icon(Icons.help_outline, color: teal),
+            leading: const DoodleIcon(Doodle.help, fill: mint),
             title: Text(l.helpTitle),
             trailing: const Icon(Icons.chevron_right),
             onTap: v.help,
@@ -88,9 +89,10 @@ class LifeTab extends StatelessWidget {
         for (final (text, done) in milestones)
           ListTile(
             dense: true,
-            leading: Icon(
-              done ? Icons.emoji_events : Icons.radio_button_unchecked,
-              color: done ? gold : muted,
+            leading: DoodleIcon(
+              Doodle.trophy,
+              fill: done ? butter : null,
+              color: done ? ink : muted,
             ),
             title: Text(text),
           ),

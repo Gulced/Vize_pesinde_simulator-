@@ -45,22 +45,12 @@ class _ScenePainter extends CustomPainter {
         Paint()..color = color,
       );
 
-  void _sky(Canvas canvas, Size size, Color top, Color bottom) {
-    final area = Offset.zero & size;
-    canvas.drawRect(
-      area,
-      Paint()
-        ..shader = LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [top, bottom],
-        ).createShader(area),
-    );
-  }
+  void _sky(Canvas canvas, Size size, Color color) =>
+      canvas.drawRect(Offset.zero & size, Paint()..color = color);
 
   /// A waiting hall: tall windows, a queue board and the counter ledge.
   void _counter(Canvas canvas, Size size) {
-    _sky(canvas, size, const Color(0xff274b57), const Color(0xff172632));
+    _sky(canvas, size, peach);
     final w = size.width, h = size.height;
     for (var i = 0; i < 4; i++) {
       final window = Rect.fromLTWH(
@@ -69,24 +59,24 @@ class _ScenePainter extends CustomPainter {
         w * .16,
         h * .55,
       );
-      _fill(canvas, window, const Color(0x33a8d8e0), 6);
+      _fill(canvas, window, sky, 6);
       _fill(
         canvas,
         Rect.fromLTWH(window.center.dx - 1, window.top, 2, window.height),
-        const Color(0x33ffffff),
+        ink,
       );
     }
     _fill(
       canvas,
       Rect.fromCenter(center: Offset(w / 2, h * .2), width: 54, height: 24),
-      panelDark,
+      panel,
       5,
     );
     for (var i = 0; i < 3; i++) {
       canvas.drawCircle(
         Offset(w / 2 - 14 + i * 14, h * .2),
         3.5,
-        Paint()..color = i == 0 ? good : muted,
+        Paint()..color = i == 0 ? good : ink,
       );
     }
     _fill(canvas, Rect.fromLTWH(0, h - 9, w, 9), gold);
@@ -94,19 +84,15 @@ class _ScenePainter extends CustomPainter {
 
   void _city(Canvas canvas, Size size) {
     final w = size.width, h = size.height;
-    final (top, bottom) = switch (kind) {
-      SceneKind.arrival => (const Color(0xff23355c), const Color(0xffc98268)),
-      SceneKind.day => (const Color(0xff2f6f8f), const Color(0xffa9d3cf)),
-      _ => (const Color(0xff101a35), const Color(0xff5b4a72)),
-    };
-    _sky(canvas, size, top, bottom);
+    _sky(canvas, size, switch (kind) {
+      SceneKind.arrival => coral,
+      SceneKind.day => sky,
+      _ => lilac,
+    });
     canvas.drawCircle(
       Offset(w * (.15 + (seed % 7) / 10), h * .28),
       h * .11,
-      Paint()
-        ..color = kind == SceneKind.departure
-            ? const Color(0xfff2efe0)
-            : const Color(0xffffd58a),
+      Paint()..color = kind == SceneKind.departure ? panel : butter,
     );
     paintSkyline(canvas, Offset.zero & size, seed);
     if (kind != SceneKind.day) {
@@ -125,10 +111,11 @@ class _ScenePainter extends CustomPainter {
 /// Two layers of buildings along the bottom of [view], fixed by the seed.
 void paintSkyline(Canvas canvas, Rect view, int seed, {bool lit = true}) {
   final h = view.height;
-  for (final (layer, color) in [
-    (0, const Color(0x99223a4c)),
-    (1, const Color(0xff14212e)),
-  ]) {
+  final pen = Paint()
+    ..color = ink
+    ..style = PaintingStyle.stroke
+    ..strokeWidth = 1.3;
+  for (final (layer, color) in [(0, const Color(0xfff2ecdd)), (1, teal)]) {
     final random = Random(seed * 31 + layer);
     var x = view.left;
     while (x < view.right) {
@@ -138,19 +125,20 @@ void paintSkyline(Canvas canvas, Rect view, int seed, {bool lit = true}) {
       // A dome only reads as a roof on a building taller than it is wide.
       final domed = random.nextInt(3) == 0 && tall > width * 1.4;
       final roof = Radius.circular(domed ? width / 2 : 2);
-      canvas.drawRRect(
-        RRect.fromRectAndCorners(body, topLeft: roof, topRight: roof),
-        Paint()..color = color,
+      final block = RRect.fromRectAndCorners(
+        body,
+        topLeft: roof,
+        topRight: roof,
       );
+      canvas
+        ..drawRRect(block, Paint()..color = color)
+        ..drawRRect(block, pen);
       if (layer == 1) {
         for (var y = body.top + 10; y < view.bottom - 6; y += 11) {
           if (random.nextBool()) {
             canvas.drawRect(
               Rect.fromLTWH(x + width * .3, y, 4, 5),
-              Paint()
-                ..color = lit
-                    ? const Color(0xccffd58a)
-                    : const Color(0x559fd0e0),
+              Paint()..color = lit ? butter : const Color(0x99f2ecdd),
             );
           }
         }
@@ -171,25 +159,30 @@ void paintPlane(
   canvas.translate(at.dx, at.dy);
   if (flip) canvas.scale(-1, 1);
   canvas.rotate(tilt);
-  final paint = Paint()..color = Colors.white;
-  canvas.drawRRect(
-    RRect.fromRectAndRadius(
-      Rect.fromCenter(center: Offset.zero, width: 34, height: 7),
-      const Radius.circular(4),
-    ),
-    paint,
-  );
-  canvas.drawPath(
-    Path()
-      ..moveTo(-4, 0)
-      ..lineTo(8, 0)
-      ..lineTo(-6, 13)
-      ..close()
-      ..moveTo(-16, 0)
-      ..lineTo(-11, 0)
-      ..lineTo(-17, -8)
-      ..close(),
-    paint,
-  );
+  final body = Path()
+    ..addRRect(
+      RRect.fromRectAndRadius(
+        Rect.fromCenter(center: Offset.zero, width: 34, height: 7),
+        const Radius.circular(4),
+      ),
+    );
+  final wings = Path()
+    ..moveTo(-4, 0)
+    ..lineTo(8, 0)
+    ..lineTo(-6, 13)
+    ..close()
+    ..moveTo(-16, 0)
+    ..lineTo(-11, 0)
+    ..lineTo(-17, -8)
+    ..close();
+  final pen = Paint()
+    ..color = ink
+    ..style = PaintingStyle.stroke
+    ..strokeWidth = 1.2;
+  for (final part in [wings, body]) {
+    canvas
+      ..drawPath(part, Paint()..color = panel)
+      ..drawPath(part, pen);
+  }
   canvas.restore();
 }

@@ -800,4 +800,10 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get stampRejected => 'RET';
+
+  @override
+  String get lookFacial => 'Bıyık / sakal';
+
+  @override
+  String get startStrain => 'Başlangıç zorluğu';
 }

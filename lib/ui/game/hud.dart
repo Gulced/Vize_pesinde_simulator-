@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../doodle_icon.dart';
 import '../theme.dart';
 
 /// One game counter. A change floats up beside it and fades.
@@ -9,13 +10,13 @@ class StatChip extends StatefulWidget {
     required this.label,
     required this.value,
     required this.icon,
-    this.color = teal,
+    this.color = sky,
     this.gauge = false,
     this.risingIsBad = false,
   });
   final String label;
   final int value;
-  final IconData icon;
+  final Doodle icon;
   final Color color;
 
   /// Draws a 0 to 100 bar under the number.
@@ -55,54 +56,44 @@ class _StatChipState extends State<StatChip>
       children: [
         Container(
           width: double.infinity,
-          padding: const EdgeInsets.fromLTRB(4, 7, 4, 7),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(16),
-            gradient: LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: [Color.lerp(panel, widget.color, .3)!, panelDark],
-            ),
-            border: Border.all(color: widget.color.withValues(alpha: .55)),
-          ),
+          padding: const EdgeInsets.fromLTRB(3, 6, 3, 6),
+          decoration: card(widget.color, radius: 12, by: 2.5),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              CircleAvatar(
-                radius: 11,
-                backgroundColor: widget.color,
-                child: Icon(widget.icon, size: 14, color: panelDark),
-              ),
-              const SizedBox(height: 3),
+              DoodleIcon(widget.icon, size: 22, fill: panel),
               FittedBox(
                 fit: BoxFit.scaleDown,
                 child: Text(
                   '${widget.value}',
                   style: const TextStyle(
-                    fontSize: 18,
-                    height: 1.15,
-                    fontWeight: FontWeight.w900,
+                    fontFamily: displayFont,
+                    fontSize: 19,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
               ),
               FittedBox(
                 fit: BoxFit.scaleDown,
-                child: Text(
-                  widget.label,
-                  style: const TextStyle(fontSize: 10, color: muted),
-                ),
+                child: Text(widget.label, style: const TextStyle(fontSize: 10)),
               ),
               const SizedBox(height: 3),
               // Every chip keeps room for a gauge, so the row stays level.
-              SizedBox(
+              Container(
                 width: 40,
-                height: 4,
+                height: 6,
+                decoration: widget.gauge
+                    ? BoxDecoration(
+                        color: panel,
+                        border: Border.all(color: ink, width: 1),
+                      )
+                    : null,
+                alignment: Alignment.centerLeft,
                 child: widget.gauge
-                    ? LinearProgressIndicator(
-                        value: widget.value / 100,
-                        color: widget.color,
-                        backgroundColor: const Color(0x33ffffff),
-                        borderRadius: BorderRadius.circular(3),
+                    ? FractionallySizedBox(
+                        widthFactor: (widget.value / 100).clamp(0, 1),
+                        heightFactor: 1,
+                        child: const ColoredBox(color: ink),
                       )
                     : null,
               ),
@@ -110,8 +101,8 @@ class _StatChipState extends State<StatChip>
           ),
         ),
         Positioned(
-          right: 2,
-          top: -8,
+          right: -2,
+          top: -10,
           child: AnimatedBuilder(
             animation: controller,
             builder: (context, _) => controller.isCompleted
@@ -120,13 +111,16 @@ class _StatChipState extends State<StatChip>
                     offset: Offset(0, -16 * controller.value),
                     child: Opacity(
                       opacity: 1 - controller.value * controller.value,
-                      child: Text(
-                        delta > 0 ? '+$delta' : '−${-delta}',
-                        style: TextStyle(
-                          fontSize: 17,
-                          fontWeight: FontWeight.w900,
-                          color: helpful ? good : bad,
-                          shadows: const [Shadow(blurRadius: 4)],
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 5),
+                        decoration: card(panel, radius: 8, by: 1),
+                        child: Text(
+                          delta > 0 ? '+$delta' : '−${-delta}',
+                          style: TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w900,
+                            color: helpful ? good : bad,
+                          ),
                         ),
                       ),
                     ),

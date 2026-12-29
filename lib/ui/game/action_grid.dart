@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../doodle_icon.dart';
 import '../theme.dart';
 
 /// One thing the player can do today.
@@ -12,14 +13,14 @@ class GameAction {
     required this.onTap,
   });
   final String title, detail;
-  final IconData icon;
+  final Doodle icon;
   final Color color;
 
   /// Null when it cannot be done now.
   final VoidCallback? onTap;
 }
 
-/// Chunky game buttons, two abreast where there is room.
+/// Cut-out cards, two abreast where there is room.
 class ActionGrid extends StatelessWidget {
   const ActionGrid(this.actions, {super.key});
   final List<GameAction> actions;
@@ -32,9 +33,9 @@ class ActionGrid extends StatelessWidget {
           : box.maxWidth >= 330
           ? 2
           : 1;
-      final width = (box.maxWidth - (columns - 1) * 10) / columns;
+      final width = (box.maxWidth - (columns - 1) * 12) / columns;
       return Wrap(
-        spacing: 10,
+        spacing: 12,
         runSpacing: 14,
         children: [
           for (final action in actions)
@@ -52,56 +53,37 @@ class _Tile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final open = action.onTap != null;
-    final color = open ? action.color : const Color(0xff56667a);
     return Semantics(
       button: true,
       enabled: open,
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          borderRadius: BorderRadius.circular(18),
-          onTap: action.onTap,
-          child: Ink(
-            padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(18),
-              gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [Color.lerp(panel, color, .34)!, panelDark],
-              ),
-              border: Border.all(color: color.withValues(alpha: .55)),
-              // A solid lower lip makes it read as pressable.
-              boxShadow: [
-                BoxShadow(color: color, offset: Offset(0, open ? 4 : 1)),
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: action.onTap,
+        child: Container(
+          padding: const EdgeInsets.all(12),
+          decoration: card(open ? action.color : panelDark, by: open ? 4 : 1),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 112),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                DoodleIcon(action.icon, size: 38, fill: open ? panel : null),
+                const SizedBox(height: 8),
+                Text(
+                  action.title,
+                  style: TextStyle(
+                    fontFamily: displayFont,
+                    fontWeight: FontWeight.w700,
+                    fontSize: 14,
+                    color: open ? ink : muted,
+                  ),
+                ),
+                const SizedBox(height: 3),
+                Text(
+                  action.detail,
+                  style: TextStyle(fontSize: 11.5, color: open ? ink : muted),
+                ),
               ],
-            ),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(minHeight: 112),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  CircleAvatar(
-                    radius: 19,
-                    backgroundColor: color,
-                    child: Icon(action.icon, color: panelDark, size: 23),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    action.title,
-                    style: TextStyle(
-                      fontWeight: FontWeight.w800,
-                      fontSize: 14,
-                      color: open ? Colors.white : muted,
-                    ),
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    action.detail,
-                    style: const TextStyle(fontSize: 11.5, color: muted),
-                  ),
-                ],
-              ),
             ),
           ),
         ),

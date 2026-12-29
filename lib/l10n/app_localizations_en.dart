@@ -804,4 +804,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stampRejected => 'REFUSED';
+
+  @override
+  String get lookFacial => 'Moustache / beard';
+
+  @override
+  String get startStrain => 'Starting strain';
 }
