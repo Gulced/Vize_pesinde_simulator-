@@ -23,8 +23,8 @@ Nothing here has been submitted. Fields marked **you** need the account owner.
 - Export compliance: no non-exempt encryption (declared in Info.plist)
 
 ## Still needed
-- **you:** Apple Developer membership, and a bundle identifier of your own to
-  register `com.gulcedurukoc.vizepesinde` (it cannot change after the first upload)
+- **you:** register the bundle identifier `com.gulcedurukoc.vizepesinde`
+  in your Apple Developer account (it cannot change after the first upload)
 - **you:** host `PRIVACY.md` at a public address; give a support address
 - **you:** signing, upload and submission
 - Screenshots: 6.9" iPhone and 13" iPad, to be captured from the final design
