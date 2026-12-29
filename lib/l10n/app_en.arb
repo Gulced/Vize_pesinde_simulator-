@@ -512,5 +512,24 @@
   "tutorialDone": "Got it",
   "tutorialSkip": "Skip",
   "tutorialAgain": "Show the tutorial again",
-  "music": "Music"
+  "music": "Music",
+  "papersNeeded": "Required documents",
+  "yourRecord": "Your record",
+  "noApplications": "No interview result for this country yet.",
+  "visitedCity": "You have visited this city.",
+  "feeTrend": "Appointment fee over time",
+  "waitTrend": "Appointment wait over time (days)",
+  "historyCharts": "History charts",
+  "chartEmpty": "Let some time pass to draw this chart.",
+  "chartPoint": "Day {day}: {value}",
+  "@chartPoint": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      },
+      "value": {
+        "type": "int"
+      }
+    }
+  }
 }

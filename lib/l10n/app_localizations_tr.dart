@@ -862,4 +862,33 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get music => 'Müzik';
+
+  @override
+  String get papersNeeded => 'Gerekli belgeler';
+
+  @override
+  String get yourRecord => 'Senin geçmişin';
+
+  @override
+  String get noApplications => 'Bu ülke için henüz bir görüşme sonucun yok.';
+
+  @override
+  String get visitedCity => 'Bu şehri ziyaret ettin.';
+
+  @override
+  String get feeTrend => 'Randevu ücreti seyri';
+
+  @override
+  String get waitTrend => 'Randevu bekleme seyri (gün)';
+
+  @override
+  String get historyCharts => 'Geçmiş grafikleri';
+
+  @override
+  String get chartEmpty => 'Grafik için biraz zaman geçmesi gerekiyor.';
+
+  @override
+  String chartPoint(int day, int value) {
+    return 'Gün $day: $value';
+  }
 }

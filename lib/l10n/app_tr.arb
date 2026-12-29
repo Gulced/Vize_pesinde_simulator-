@@ -512,5 +512,24 @@
   "tutorialDone": "Anladım",
   "tutorialSkip": "Atla",
   "tutorialAgain": "Öğreticiyi yeniden göster",
-  "music": "Müzik"
+  "music": "Müzik",
+  "papersNeeded": "Gerekli belgeler",
+  "yourRecord": "Senin geçmişin",
+  "noApplications": "Bu ülke için henüz bir görüşme sonucun yok.",
+  "visitedCity": "Bu şehri ziyaret ettin.",
+  "feeTrend": "Randevu ücreti seyri",
+  "waitTrend": "Randevu bekleme seyri (gün)",
+  "historyCharts": "Geçmiş grafikleri",
+  "chartEmpty": "Grafik için biraz zaman geçmesi gerekiyor.",
+  "chartPoint": "Gün {day}: {value}",
+  "@chartPoint": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      },
+      "value": {
+        "type": "int"
+      }
+    }
+  }
 }

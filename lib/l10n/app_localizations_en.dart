@@ -866,4 +866,33 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get music => 'Music';
+
+  @override
+  String get papersNeeded => 'Required documents';
+
+  @override
+  String get yourRecord => 'Your record';
+
+  @override
+  String get noApplications => 'No interview result for this country yet.';
+
+  @override
+  String get visitedCity => 'You have visited this city.';
+
+  @override
+  String get feeTrend => 'Appointment fee over time';
+
+  @override
+  String get waitTrend => 'Appointment wait over time (days)';
+
+  @override
+  String get historyCharts => 'History charts';
+
+  @override
+  String get chartEmpty => 'Let some time pass to draw this chart.';
+
+  @override
+  String chartPoint(int day, int value) {
+    return 'Day $day: $value';
+  }
 }

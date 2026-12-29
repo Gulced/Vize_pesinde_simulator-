@@ -7,6 +7,7 @@ import 'audio/music.dart';
 import 'audio/sound.dart';
 import 'ui/splash.dart';
 import 'ui/about.dart';
+import 'ui/country_screen.dart';
 
 import 'l10n/app_localizations.dart';
 import 'engine/game.dart';
@@ -585,9 +586,17 @@ class _DashboardState extends State<Dashboard> {
                     title: Text(
                       '${route.name(Localizations.localeOf(context).languageCode == 'tr')} · ${route.city(Localizations.localeOf(context).languageCode == 'tr')}',
                     ),
-                    trailing: game.cities.contains(route.id)
-                        ? Text(l.visited)
-                        : null,
+                    trailing: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        if (game.cities.contains(route.id)) Text(l.visited),
+                        IconButton(
+                          tooltip: l.routeDetails,
+                          onPressed: () => routeDetails(route),
+                          icon: const DoodleIcon(Doodle.help, fill: panel),
+                        ),
+                      ],
+                    ),
                     subtitle: Text(
                       '${l.fee}: ${route.fee} · ${l.wait}: ${route.waitDays} ${l.days}',
                     ),
@@ -642,59 +651,11 @@ class _DashboardState extends State<Dashboard> {
     }
   }
 
-  Future<void> routeDetails() async {
-    final l = AppLocalizations.of(context)!;
-    final route = game.route;
-    final labels = [
-      l.density,
-      l.complexity,
-      l.costPressure,
-      l.access,
-      l.predictability,
-      l.variability,
-      l.capacity,
-      l.options,
-      l.seasonality,
-      l.stability,
-    ];
-    await showDialog<void>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(l.routeDetails),
-        content: SizedBox(
-          width: 420,
-          child: SingleChildScrollView(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(l.routeInfo),
-                const SizedBox(height: 8),
-                for (var i = 0; i < RouteDefinition.keys.length; i++)
-                  Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 3),
-                    child: Row(
-                      children: [
-                        Expanded(child: Text(labels[i])),
-                        Text('${route.metrics[RouteDefinition.keys[i]]}/100'),
-                      ],
-                    ),
-                  ),
-                const SizedBox(height: 14),
-                Text(l.routeNotice),
-              ],
-            ),
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: Text(l.cancel),
-          ),
-        ],
-      ),
-    );
-  }
+  void routeDetails([RouteDefinition? route]) => Navigator.of(context).push(
+    MaterialPageRoute<void>(
+      builder: (_) => CountryScreen(game: game, route: route ?? game.route),
+    ),
+  );
 
   @override
   Widget build(BuildContext context) {

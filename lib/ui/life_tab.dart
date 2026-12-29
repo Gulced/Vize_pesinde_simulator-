@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../engine/game.dart';
+import 'charts.dart';
 import 'doodle_icon.dart';
 import 'difficulty_text.dart';
 import 'portrait.dart';
@@ -67,6 +69,22 @@ class LifeTab extends StatelessWidget {
         meter(l.relationship, s.relationship, hint: l.relationshipHint),
         meter(l.familyTie, s.family, color: gold, hint: l.familyHint),
         meter(l.friendTie, s.friend, color: gold, hint: l.friendHint),
+        sectionTitle(l.historyCharts),
+        for (final (title, value) in <(String, int Function(Sample))>[
+          (l.balance, (s) => s.balance),
+          (l.stress, (s) => s.stress),
+          (l.documents, (s) => s.readiness),
+        ])
+          TrendChart(
+            title: title,
+            points: [
+              for (final sample in [
+                ...s.samples.where((e) => e.day < s.day),
+                v.game.today,
+              ])
+                (sample.day, value(sample)),
+            ],
+          ),
         sectionTitle(l.career(v.game.year)),
         Text(l.cityGoal(v.game.cities.length, v.game.cityTarget)),
         const SizedBox(height: 6),

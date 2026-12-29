@@ -10,7 +10,7 @@ import 'trip.dart';
 /// Versioned simulation state encoding; storage is managed by SaveRepository.
 class SaveCodec {
   static String encode(GameState s) => jsonEncode({
-    'version': 8,
+    'version': 9,
     'trip': s.trip == null
         ? null
         : {
@@ -56,6 +56,9 @@ class SaveCodec {
       for (final e in s.history)
         {'day': e.day, 'key': e.key, 'amount': e.amount},
     ],
+    'samples': [
+      for (final e in s.samples) [e.day, e.balance, e.stress, e.readiness],
+    ],
     'pending': [
       for (final e in s.pending)
         {
@@ -70,7 +73,7 @@ class SaveCodec {
   static GameState decode(String json) {
     final data = jsonDecode(json);
     if (data is! Map<String, dynamic> ||
-        !const [1, 2, 3, 4, 5, 6, 7, 8].contains(data['version'])) {
+        !const [1, 2, 3, 4, 5, 6, 7, 8, 9].contains(data['version'])) {
       throw const FormatException('Unsupported save version');
     }
     int number(String key, {int? min, int? max}) {
@@ -216,6 +219,20 @@ class SaveCodec {
         throw const FormatException('Invalid history');
       }
       s.history.add(HistoryEntry(item['day'], item['key'], item['amount']));
+    }
+    if (data['version'] >= 9) {
+      final samples = data['samples'];
+      if (samples is! List || samples.length > maxSamples) {
+        throw const FormatException('Invalid samples');
+      }
+      for (final item in samples) {
+        if (item case [int day, int balance, int stress, int readiness]
+            when day >= 1 && day <= s.day) {
+          s.samples.add(Sample(day, balance, stress, readiness));
+        } else {
+          throw const FormatException('Invalid sample');
+        }
+      }
     }
     for (final item in pending) {
       if (item is! Map ||

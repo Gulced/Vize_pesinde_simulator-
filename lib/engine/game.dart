@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'difficulty.dart';
 import 'documents.dart';
 import 'events.dart';
@@ -97,10 +99,19 @@ class GameState {
   bool applied = false;
   bool actedToday = false;
   final List<HistoryEntry> history = [];
+  final List<Sample> samples = [];
   final List<PendingEffect> pending = [];
   final Set<String> appliedDecisions = {};
 }
 
+/// How the career stood on one day, for the history charts.
+class Sample {
+  const Sample(this.day, this.balance, this.stress, this.readiness);
+  final int day, balance, stress, readiness;
+}
+
+/// One a week; this many cover the three career years and a little more.
+const maxSamples = 200;
 const yearDays = 360;
 const careerDays = 3 * yearDays;
 const carriedLeave = 3;
@@ -121,9 +132,12 @@ class GameEngine {
 
   Difficulty get rules => state.difficulty;
   int _scaledCost(int base) => base * rules.costPercent ~/ 100;
-  int get fee => _scaledCost(route.fee) * news.feePercent ~/ 100;
-  int get waitDays =>
-      (route.waitDays + news.waitDelta) * rules.waitPercent ~/ 100;
+  int _feeFor(RouteDefinition of, NewsItem item) =>
+      _scaledCost(of.fee) * item.feePercent ~/ 100;
+  int _waitFor(RouteDefinition of, NewsItem item) =>
+      (of.waitDays + item.waitDelta) * rules.waitPercent ~/ 100;
+  int get fee => _feeFor(route, news);
+  int get waitDays => _waitFor(route, news);
   int get overtimePay => rules.overtimePay * news.payPercent ~/ 100;
   int get expenses => state.monthlyExpenses * rules.expensePercent ~/ 100;
   int validDays(DocumentDefinition paper) =>
@@ -294,7 +308,15 @@ class GameEngine {
     return true;
   }
 
+  Sample get today => Sample(state.day, state.balance, state.stress, readiness);
+
+  void _keepSample() {
+    state.samples.add(today);
+    if (state.samples.length > maxSamples) state.samples.removeAt(0);
+  }
+
   void _passDay() {
+    if (state.samples.isEmpty) _keepSample();
     state.day++;
     state.actedToday = false;
     if (state.day % yearDays == 1) {
@@ -320,6 +342,7 @@ class GameEngine {
       _applyDue(effect);
       state.pending.remove(effect);
     }
+    if (state.day % 7 == 1) _keepSample();
   }
 
   static const raise = 80;
@@ -520,6 +543,7 @@ class GameEngine {
   /// Continue the same career after a completed application.
   bool beginJourney(RouteDefinition next) {
     if (!state.applied || state.trip != null) return false;
+    final left = state.routeId;
     state.routeId = next.id;
     route = next;
     state.appointmentDay = null;
@@ -528,7 +552,7 @@ class GameEngine {
     state.papers.removeWhere(
       (id, _) => DocumentDefinition.find(id)!.perJourney,
     );
-    state.history.add(HistoryEntry(state.day, 'journey:${next.id}', 0));
+    state.history.add(HistoryEntry(state.day, 'journey:${next.id}:$left', 0));
     return true;
   }
 
@@ -654,6 +678,35 @@ class GameEngine {
   }
 
   NewsItem get news => _newsIn((state.day - 1) ~/ newsPeriod);
+
+  /// Interview results for one country, oldest first. A journey entry names
+  /// the country left behind; a trip names the one just visited.
+  List<HistoryEntry> applicationsTo(String routeId) {
+    String? at = state.routeId;
+    final found = <HistoryEntry>[];
+    for (final e in state.history.reversed) {
+      final parts = e.key.split(':');
+      if (parts.first == 'journey') {
+        at = parts.length > 2 ? parts[2] : null;
+      } else if (parts.first == 'trip') {
+        at = parts[1];
+      } else if (at == routeId &&
+          const {'approved', 'moreDocuments', 'rejected'}.contains(e.key)) {
+        found.add(e);
+      }
+    }
+    return found.reversed.toList();
+  }
+
+  /// First day, appointment fee and wait for a country in the latest news
+  /// periods, oldest first.
+  List<(int, int, int)> quoteTrend(RouteDefinition of, {int periods = 8}) {
+    final now = (state.day - 1) ~/ newsPeriod;
+    return [
+      for (var p = max(0, now - periods + 1); p <= now; p++)
+        (p * newsPeriod + 1, _feeFor(of, _newsIn(p)), _waitFor(of, _newsIn(p))),
+    ];
+  }
 
   /// First day and headline of each period so far, newest first.
   List<(int, NewsItem)> get newsFeed => [

@@ -1627,6 +1627,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Music'**
   String get music;
+
+  /// No description provided for @papersNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Required documents'**
+  String get papersNeeded;
+
+  /// No description provided for @yourRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Your record'**
+  String get yourRecord;
+
+  /// No description provided for @noApplications.
+  ///
+  /// In en, this message translates to:
+  /// **'No interview result for this country yet.'**
+  String get noApplications;
+
+  /// No description provided for @visitedCity.
+  ///
+  /// In en, this message translates to:
+  /// **'You have visited this city.'**
+  String get visitedCity;
+
+  /// No description provided for @feeTrend.
+  ///
+  /// In en, this message translates to:
+  /// **'Appointment fee over time'**
+  String get feeTrend;
+
+  /// No description provided for @waitTrend.
+  ///
+  /// In en, this message translates to:
+  /// **'Appointment wait over time (days)'**
+  String get waitTrend;
+
+  /// No description provided for @historyCharts.
+  ///
+  /// In en, this message translates to:
+  /// **'History charts'**
+  String get historyCharts;
+
+  /// No description provided for @chartEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Let some time pass to draw this chart.'**
+  String get chartEmpty;
+
+  /// No description provided for @chartPoint.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {day}: {value}'**
+  String chartPoint(int day, int value);
 }
 
 class _AppLocalizationsDelegate

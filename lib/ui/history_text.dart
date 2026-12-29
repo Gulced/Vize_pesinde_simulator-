@@ -33,7 +33,7 @@ String historyText(
   'moreDocuments' => '${l.moreDocuments} (${l.fileScore(e.amount)})',
   'rejected' => '${l.rejected} (${l.fileScore(e.amount)})',
   _ => switch (e.key.split(':')) {
-    ['journey', final id] =>
+    ['journey', final id, ...] =>
       '${l.journeyEvent}: ${routes.find(id).name(turkish)}',
     ['answer', final question, final id] =>
       '${l.interviewEvent}: “${InterviewQuestion.find(question)!.answer(id)!.text.of(turkish)}” (−${e.amount})',

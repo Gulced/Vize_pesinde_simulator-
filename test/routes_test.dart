@@ -45,7 +45,7 @@ void main() {
       expect(game.state.appointmentDay, isNull);
       expect(game.state.applied, isFalse);
       expect(game.state.history.any((e) => e.key == 'rejected'), isTrue);
-      expect(game.state.history.last.key, 'journey:japan');
+      expect(game.state.history.last.key, 'journey:japan:italy');
       expect(game.decide(ActionId.earlyAppointment, 'second'), isTrue);
       expect(game.state.appointmentDay, game.state.day + game.waitDays);
       final restored = SaveCodec.decode(SaveCodec.encode(game.state));
