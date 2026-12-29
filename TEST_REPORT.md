@@ -1,5 +1,5 @@
 # Test report — 2026-12-29
-`flutter analyze`: no issues. `flutter test`: 93 passed. `flutter build ios --simulator --debug`: successful. `flutter build web`: last run before the visual redesign.
+`flutter analyze`: no issues. `flutter test`: 93 passed. `flutter build ios --simulator --debug`: successful. `flutter build web`: successful (not viewed in the new look).
 
 Redesign: checked by eye on the iPhone 18 Pro simulator (overview, documents, calendar, route and character choice, creator). Interview, trip, people tab and result stamp not viewed in the new look. No human playtest.
 
