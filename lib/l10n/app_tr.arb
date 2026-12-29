@@ -496,5 +496,6 @@
   "stampRejected": "RET",
   "lookFacial": "Bıyık / sakal",
   "startStrain": "Başlangıç zorluğu",
-  "talkLater": "Önce önündeki işi bitir."
+  "talkLater": "Önce önündeki işi bitir.",
+  "lookBuild": "Vücut yapısı"
 }

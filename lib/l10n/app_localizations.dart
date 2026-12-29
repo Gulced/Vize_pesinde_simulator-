@@ -1531,6 +1531,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Deal with what is in front of you first.'**
   String get talkLater;
+
+  /// No description provided for @lookBuild.
+  ///
+  /// In en, this message translates to:
+  /// **'Build'**
+  String get lookBuild;
 }
 
 class _AppLocalizationsDelegate

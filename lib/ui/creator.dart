@@ -77,6 +77,7 @@ class _CharacterCreatorState extends State<CharacterCreator> {
       'eyes': l.lookEyes,
       'glasses': l.lookGlasses,
       'outfit': l.lookOutfit,
+      'build': l.lookBuild,
     };
     final skills = {
       'organisation': (l.organisation, l.organisationHint),

@@ -18,7 +18,7 @@ class InterviewCard extends StatelessWidget {
     'hairColor': 5,
     'eyes': 1,
     'glasses': 2,
-    'outfit': 4,
+    'outfit': 8,
   };
 
   @override
@@ -47,7 +47,9 @@ class InterviewCard extends StatelessWidget {
                     Portrait(_officer, size: 128, bare: true, label: l.officer),
                     Portrait(
                       game.state.look,
-                      mood: v.mood,
+                      mood: v.mood == Mood.calm || v.mood == Mood.happy
+                          ? Mood.thinking
+                          : v.mood,
                       size: 112,
                       bare: true,
                       label: game.state.characterName,

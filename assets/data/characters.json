@@ -16,7 +16,8 @@
    "eyes": 1,
    "glasses": 0,
    "outfit": 0,
-   "facial": 0
+   "facial": 0,
+   "build": 1
   }
  },
  {
@@ -36,7 +37,8 @@
    "eyes": 0,
    "glasses": 1,
    "outfit": 1,
-   "facial": 0
+   "facial": 0,
+   "build": 0
   }
  },
  {
@@ -55,8 +57,9 @@
    "hairColor": 0,
    "eyes": 0,
    "glasses": 2,
-   "outfit": 2,
-   "facial": 0
+   "outfit": 5,
+   "facial": 0,
+   "build": 1
   }
  },
  {
@@ -75,8 +78,9 @@
    "hairColor": 0,
    "eyes": 1,
    "glasses": 0,
-   "outfit": 4,
-   "facial": 2
+   "outfit": 8,
+   "facial": 2,
+   "build": 2
   }
  },
  {
@@ -95,8 +99,9 @@
    "hairColor": 1,
    "eyes": 2,
    "glasses": 0,
-   "outfit": 3,
-   "facial": 0
+   "outfit": 6,
+   "facial": 0,
+   "build": 1
   }
  }
 ]

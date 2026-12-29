@@ -39,6 +39,7 @@ class ViewContext {
     final s = game.state;
     if (s.energy < 25) return Mood.tired;
     if (s.stress > 55) return Mood.worried;
+    if (s.activeEvent != null) return Mood.surprised;
     final recent = s.history.reversed.take(4);
     return recent.any((e) => e.key == 'approved' || e.key == 'raise')
         ? Mood.happy

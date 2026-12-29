@@ -12,10 +12,11 @@ const lookOptions = {
   'facial': 3,
   'eyes': 4,
   'glasses': 3,
-  'outfit': 5,
+  'outfit': 9,
+  'build': 3,
 };
 
-enum Mood { calm, happy, worried, tired }
+enum Mood { calm, happy, worried, tired, surprised, thinking }
 
 class Portrait extends StatelessWidget {
   const Portrait(
@@ -92,10 +93,35 @@ class _PortraitPainter extends CustomPainter {
     Color(0xff66759a),
     Color(0xffc3a067),
     Color(0xff6f716f),
+    Color(0xffd9822b),
+    Color(0xff3d4a5c),
+    Color(0xff4f6d9a),
+    Color(0xff8a5a83),
   ];
-  static const backdrops = [butter, mint, peach, sky, lilac];
+  static const backdrops = [
+    butter,
+    mint,
+    peach,
+    sky,
+    lilac,
+    sky,
+    butter,
+    peach,
+    mint,
+  ];
+  static const shoulders = [.78, 1.0, 1.24];
 
-  int _pick(String key) => (look[key] ?? 0) % lookOptions[key]!;
+  int _pick(String key) =>
+      (look[key] ?? (key == 'build' ? 1 : 0)) % lookOptions[key]!;
+
+  /// The head leans a little with the feeling.
+  double get _lean => switch (mood) {
+    Mood.happy => .05,
+    Mood.tired => .11,
+    Mood.thinking => -.06,
+    Mood.worried => -.04,
+    _ => 0,
+  };
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -137,7 +163,18 @@ class _PortraitPainter extends CustomPainter {
       );
     }
 
+    void lean() {
+      canvas
+        ..save()
+        ..translate(50, 68)
+        ..rotate(_lean)
+        ..translate(-50, -68);
+    }
+
+    final width = shoulders[_pick('build')];
+
     // Hair that falls behind the head and shoulders.
+    lean();
     if (style == 2) {
       shape(
         Path()
@@ -178,6 +215,8 @@ class _PortraitPainter extends CustomPainter {
       );
     }
 
+    canvas.restore();
+
     // Neck, then the clothes over it.
     shape(
       Path()
@@ -188,6 +227,11 @@ class _PortraitPainter extends CustomPainter {
         ..close(),
       shade,
     );
+    canvas
+      ..save()
+      ..translate(50, 0)
+      ..scale(width, 1)
+      ..translate(-50, 0);
     final body = Path()
       ..moveTo(12, 101)
       ..cubicTo(13, 85, 24, 78, 41, 74)
@@ -211,6 +255,10 @@ class _PortraitPainter extends CustomPainter {
       case 1: // Stripes.
         for (var y = 80.0; y < 101; y += 4.5) {
           canvas.drawLine(Offset(10, y + 1), Offset(90, y), print);
+        }
+      case 6: // Ribbed knit.
+        for (var x = 16.0; x < 88; x += 4) {
+          canvas.drawLine(Offset(x, 80), Offset(x, 101), print);
         }
       case 3: // Dotted knit.
         for (var y = 82.0; y < 101; y += 5) {
@@ -256,6 +304,106 @@ class _PortraitPainter extends CustomPainter {
             ..lineTo(64, 82)
             ..lineTo(59, 74),
         );
+      case 5: // Hoodie: hood, drawstrings and a pocket.
+        stroke(
+          Path()
+            ..moveTo(33, 76)
+            ..cubicTo(34, 90, 46, 90, 50, 83)
+            ..cubicTo(54, 90, 66, 90, 67, 76),
+          width: 1.3,
+        );
+        for (final x in [45.0, 55.0]) {
+          stroke(
+            Path()
+              ..moveTo(x, 84)
+              ..lineTo(x + (x - 50) * .1, 93),
+            color: const Color(0xfff7f2e4),
+            width: 1.4,
+          );
+        }
+        stroke(
+          Path()
+            ..moveTo(32, 101)
+            ..lineTo(36, 95)
+            ..lineTo(64, 95)
+            ..lineTo(68, 101),
+        );
+      case 6: // Turtleneck.
+        shape(
+          Path()
+            ..moveTo(40, 68)
+            ..quadraticBezierTo(50, 73, 60, 68)
+            ..lineTo(61, 77)
+            ..quadraticBezierTo(50, 84, 39, 77)
+            ..close(),
+          cloth,
+        );
+        for (var x = 43.0; x <= 57; x += 3.5) {
+          stroke(
+            Path()
+              ..moveTo(x, 71)
+              ..lineTo(x, 79),
+            width: .6,
+          );
+        }
+      case 7: // Dungarees over a light tee.
+        const tee = Color(0xfff7f2e4);
+        shape(
+          Path()
+            ..moveTo(33, 77)
+            ..quadraticBezierTo(50, 72, 67, 77)
+            ..lineTo(64, 90)
+            ..lineTo(36, 90)
+            ..close(),
+          tee,
+          outline: false,
+        );
+        stroke(
+          Path()
+            ..moveTo(40, 75)
+            ..quadraticBezierTo(50, 84, 60, 75),
+        );
+        for (final x in [37.0, 63.0]) {
+          shape(
+            Path()
+              ..moveTo(x - 3.5, 77)
+              ..lineTo(x + 3.5, 77)
+              ..lineTo(x + 3, 90)
+              ..lineTo(x - 3, 90)
+              ..close(),
+            cloth,
+          );
+          canvas.drawCircle(Offset(x, 88), 1.8, Paint()..color = butter);
+        }
+        shape(Path()..addRect(const Rect.fromLTRB(34, 89, 66, 101)), cloth);
+      case 8: // Shirt, tie and open jacket.
+        shape(
+          Path()
+            ..moveTo(40, 74)
+            ..lineTo(50, 101)
+            ..lineTo(60, 74)
+            ..quadraticBezierTo(50, 84, 40, 74)
+            ..close(),
+          const Color(0xfff7f2e4),
+        );
+        shape(
+          Path()
+            ..moveTo(48, 80)
+            ..lineTo(52, 80)
+            ..lineTo(54, 94)
+            ..lineTo(50, 99)
+            ..lineTo(46, 94)
+            ..close(),
+          coral,
+        );
+        stroke(
+          Path()
+            ..moveTo(40, 74)
+            ..lineTo(35, 84)
+            ..lineTo(50, 101)
+            ..lineTo(65, 84)
+            ..lineTo(60, 74),
+        );
       default: // Crew neck.
         stroke(
           Path()
@@ -264,6 +412,9 @@ class _PortraitPainter extends CustomPainter {
         );
     }
 
+    canvas.restore(); // Body width.
+
+    lean();
     // Ears, then a face that is not quite symmetrical.
     if (style != 7) {
       for (final x in [29.5, 70.5]) {
@@ -328,17 +479,42 @@ class _PortraitPainter extends CustomPainter {
     }
 
     // Eyes and brows. Brows lift in the middle when worried.
-    final raise = mood == Mood.worried ? 2.6 : 0.0;
+    final raise = switch (mood) {
+      Mood.worried => 2.6,
+      Mood.surprised => 1.2,
+      _ => 0.0,
+    };
+    final lift = mood == Mood.surprised ? 2.4 : 0.0;
+    // Thinking looks up and aside.
+    final gaze = mood == Mood.thinking ? const Offset(1.4, -1) : Offset.zero;
     for (final (x, dir) in [(40.0, 1.0), (60.0, -1.0)]) {
       shape(
         Path()
-          ..moveTo(x - 6 * dir, 40.5)
-          ..quadraticBezierTo(x, 36.6 - raise / 2, x + 5.4 * dir, 39.6 - raise)
-          ..quadraticBezierTo(x, 39.2 - raise / 2, x - 6 * dir, 40.5)
+          ..moveTo(x - 6 * dir, 40.5 - lift)
+          ..quadraticBezierTo(
+            x,
+            36.6 - raise / 2 - lift,
+            x + 5.4 * dir,
+            39.6 - raise - lift - (mood == Mood.thinking && dir < 0 ? 2.5 : 0),
+          )
+          ..quadraticBezierTo(
+            x,
+            39.2 - raise / 2 - lift,
+            x - 6 * dir,
+            40.5 - lift,
+          )
           ..close(),
         Color.lerp(hair, ink, .35)!,
       );
-      if (mood == Mood.tired || blink) {
+      if (mood == Mood.happy && !blink) {
+        // Smiling eyes.
+        stroke(
+          Path()
+            ..moveTo(x - 4.4, 47)
+            ..quadraticBezierTo(x, 42, x + 4.4, 47),
+          width: 1.4,
+        );
+      } else if (mood == Mood.tired || blink) {
         stroke(
           Path()
             ..moveTo(x - 4, 46)
@@ -355,13 +531,13 @@ class _PortraitPainter extends CustomPainter {
         canvas.save();
         canvas.clipPath(eye);
         canvas.drawCircle(
-          Offset(x, 46),
+          Offset(x, 46) + gaze,
           2.5,
           Paint()..color = eyeColors[_pick('eyes')],
         );
-        canvas.drawCircle(Offset(x, 46), 1.1, Paint()..color = ink);
+        canvas.drawCircle(Offset(x, 46) + gaze, 1.1, Paint()..color = ink);
         canvas.drawCircle(
-          Offset(x - .9, 45),
+          Offset(x - .9, 45) + gaze,
           .6,
           Paint()..color = Colors.white,
         );
@@ -387,6 +563,10 @@ class _PortraitPainter extends CustomPainter {
     switch (mood) {
       case Mood.happy:
         mouth.quadraticBezierTo(50, 68.5, 56.5, 62);
+      case Mood.surprised:
+        break;
+      case Mood.thinking:
+        mouth.quadraticBezierTo(51, 62, 55, 60.8);
       case Mood.worried:
         mouth.quadraticBezierTo(50, 59.5, 56.5, 63);
       case Mood.tired:
@@ -394,7 +574,36 @@ class _PortraitPainter extends CustomPainter {
       case Mood.calm:
         mouth.quadraticBezierTo(50, 65, 56.5, 62.3);
     }
-    stroke(mouth, width: 1.25);
+    if (mood == Mood.surprised) {
+      shape(
+        Path()..addOval(const Rect.fromLTRB(46.5, 60, 53.5, 68)),
+        const Color(0xff6b2f2c),
+      );
+    } else {
+      stroke(mouth, width: 1.25);
+    }
+    if (mood == Mood.happy) {
+      // Teeth in the open smile.
+      shape(
+        Path()
+          ..moveTo(43.5, 62.5)
+          ..quadraticBezierTo(50, 68.5, 56.5, 62)
+          ..quadraticBezierTo(50, 63.6, 43.5, 62.5)
+          ..close(),
+        const Color(0xfffbf8ef),
+      );
+    }
+    if (mood == Mood.worried) {
+      // A bead of sweat at the temple.
+      shape(
+        Path()
+          ..moveTo(68, 33)
+          ..quadraticBezierTo(72.5, 40, 68, 41)
+          ..quadraticBezierTo(63.5, 40, 68, 33)
+          ..close(),
+        sky,
+      );
+    }
     stroke(
       Path()
         ..moveTo(46.5, 66.3)
@@ -532,6 +741,70 @@ class _PortraitPainter extends CustomPainter {
           ..quadraticBezierTo(50, 43, 52.5, 45),
         width: 1.3,
       );
+    }
+    canvas.restore(); // Head lean.
+    _hands(canvas, skin, cloth, width, pen);
+  }
+
+  /// Arms come up into the picture to carry the feeling.
+  void _hands(Canvas canvas, Color skin, Color cloth, double width, Paint pen) {
+    void arm(Offset elbow, Offset wrist) {
+      for (final (thick, color) in [(12.4, ink), (10.2, cloth)]) {
+        canvas.drawLine(
+          elbow,
+          wrist,
+          Paint()
+            ..color = color
+            ..strokeWidth = thick
+            ..strokeCap = StrokeCap.round,
+        );
+      }
+    }
+
+    void palm(Offset at, {double turn = 0, bool fingers = true}) {
+      canvas
+        ..save()
+        ..translate(at.dx, at.dy)
+        ..rotate(turn);
+      final hand = Path()
+        ..addRRect(
+          RRect.fromRectAndRadius(
+            Rect.fromCenter(center: Offset.zero, width: 10, height: 12),
+            const Radius.circular(5),
+          ),
+        );
+      canvas
+        ..drawPath(hand, Paint()..color = skin)
+        ..drawPath(hand, pen);
+      if (fingers) {
+        for (final x in [-1.8, 1.8]) {
+          canvas.drawLine(Offset(x, -5.6), Offset(x, -1.5), pen);
+        }
+      }
+      canvas.restore();
+    }
+
+    final side = 33 * width;
+    switch (mood) {
+      case Mood.calm:
+        break;
+      case Mood.happy: // A wave.
+        arm(Offset(50 + side, 94), Offset(50 + side + 3, 70));
+        palm(Offset(50 + side + 4, 62), turn: .35);
+      case Mood.surprised: // Both palms up.
+        for (final dir in [-1.0, 1.0]) {
+          arm(Offset(50 + dir * side, 98), Offset(50 + dir * 30, 80));
+          palm(Offset(50 + dir * 30, 73), turn: dir * .25);
+        }
+      case Mood.thinking: // A hand on the chin.
+        arm(Offset(50 + side - 2, 98), const Offset(60, 80));
+        palm(const Offset(55, 72.5), turn: -.9, fingers: false);
+      case Mood.tired: // The cheek rests on a hand.
+        arm(Offset(50 + side, 100), const Offset(75, 72));
+        palm(const Offset(70, 63), turn: -.45);
+      case Mood.worried: // Fingers at the lips.
+        arm(Offset(50 - side + 2, 99), const Offset(41, 80));
+        palm(const Offset(45, 72), turn: .7);
     }
   }
 

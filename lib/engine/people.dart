@@ -29,7 +29,8 @@ enum Person {
     'hairColor': 4,
     'eyes': 1,
     'glasses': 1,
-    'outfit': 2,
+    'outfit': 6,
+    'build': 2,
   }),
   friend('Umut', LocalizedText('Arkadaşın', 'Your friend'), {
     'skin': 3,
@@ -37,7 +38,8 @@ enum Person {
     'hairColor': 0,
     'eyes': 0,
     'glasses': 0,
-    'outfit': 1,
+    'outfit': 5,
+    'build': 0,
   }),
   manager('Derin', LocalizedText('Yöneticin', 'Your manager'), {
     'skin': 1,
@@ -45,7 +47,7 @@ enum Person {
     'hairColor': 2,
     'eyes': 2,
     'glasses': 2,
-    'outfit': 3,
+    'outfit': 8,
   }),
   advisor(
     'Nur',
@@ -56,7 +58,8 @@ enum Person {
       'hairColor': 1,
       'eyes': 0,
       'glasses': 1,
-      'outfit': 5,
+      'outfit': 3,
+      'build': 2,
     },
   );
 

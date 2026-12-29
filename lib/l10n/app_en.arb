@@ -496,5 +496,6 @@
   "stampRejected": "REFUSED",
   "lookFacial": "Moustache / beard",
   "startStrain": "Starting strain",
-  "talkLater": "Deal with what is in front of you first."
+  "talkLater": "Deal with what is in front of you first.",
+  "lookBuild": "Build"
 }

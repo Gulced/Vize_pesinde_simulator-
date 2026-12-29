@@ -809,4 +809,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get talkLater => 'Önce önündeki işi bitir.';
+
+  @override
+  String get lookBuild => 'Vücut yapısı';
 }

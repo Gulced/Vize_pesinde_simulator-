@@ -89,6 +89,7 @@ class GameState {
     'eyes': 0,
     'glasses': 0,
     'outfit': 0,
+    'build': 1,
   };
   int relationship = 70;
   int leave = 8;
