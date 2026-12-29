@@ -1,0 +1,2 @@
+# Asset inventory
+No original illustrations, portraits, sound or music have been produced. Placeholder gradient and Material icons are drawn by Flutter; Material Icons are included with the Flutter SDK. Replace with original assets and maintain filename, intended screen, dimensions, file size, source/license and draft/final status here. Default Flutter platform icon and splash are placeholders, not release assets.

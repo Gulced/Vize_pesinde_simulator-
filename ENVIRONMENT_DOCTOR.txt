@@ -1,0 +1,83 @@
+Flutter is deprecating support for Intel-based Macs. A future version of Flutter will require an Apple Silicon Mac to build applications.
+[!] Flutter (Channel stable, 3.47.7, on macOS 26.6 25G72 darwin-x64, locale tr-TR) [484ms]
+    ! Flutter is deprecating support for Intel-based Macs. A future version of Flutter will require an Apple Silicon Mac to build applications.
+    • Flutter version 3.47.7 on channel stable at /Users/gulcedurukoc/Documents/Codex/2026-12-29/files-pasted-by-the-user-vi/work/flutter
+    ! Warning: `flutter` on your path resolves to /Users/gulcedurukoc/develop/flutter/bin/flutter, which is not inside your current Flutter SDK checkout at /Users/gulcedurukoc/Documents/Codex/2026-12-29/files-pasted-by-the-user-vi/work/flutter. Consider adding /Users/gulcedurukoc/Documents/Codex/2026-12-29/files-pasted-by-the-user-vi/work/flutter/bin to the front of your path.
+    ! Warning: `dart` on your path resolves to /Users/gulcedurukoc/develop/flutter/bin/dart, which is not inside your current Flutter SDK checkout at /Users/gulcedurukoc/Documents/Codex/2026-12-29/files-pasted-by-the-user-vi/work/flutter. Consider adding /Users/gulcedurukoc/Documents/Codex/2026-12-29/files-pasted-by-the-user-vi/work/flutter/bin to the front of your path.
+    • Upstream repository https://github.com/flutter/flutter.git
+    • Framework revision abaf9c5237 (3 months ago), 2026-10-08 09:51:21 -0700
+    • Engine revision deb287481e
+    • Dart version 3.13.5
+    • DevTools version 2.60.0
+    • Feature flags: enable-web, enable-linux-desktop, enable-macos-desktop, enable-windows-desktop, enable-android, enable-ios, cli-animations, enable-native-assets, enable-record-use, enable-swift-package-manager, omit-legacy-version-file, enable-lldb-debugging, enable-uiscene-migration
+    • If those were intentional, you can disregard the above warnings; however it is recommended to use "git" directly to perform update checks and upgrades.
+
+[✓] Android toolchain - develop for Android devices (Android SDK version 36.0.0) [619ms]
+    • Android SDK at /Users/gulcedurukoc/Library/Android/sdk
+    • Emulator version unknown
+    • Platform android-37.0, build-tools 36.0.0
+    • Java binary at: /Applications/Android Studio.app/Contents/jbr/Contents/Home/bin/java
+      This is the JDK bundled with the latest Android Studio installation on this machine.
+      To manually set the JDK path, use: `flutter config --jdk-dir="path/to/jdk"`.
+    • Java version OpenJDK Runtime Environment (build 25.0.3+-15898627-b508.16)
+    • All Android licenses accepted.
+
+[!] Xcode - develop for iOS and macOS [63ms]
+    ✗ Xcode installation is incomplete; a full installation is necessary for iOS and macOS development.
+      Download at: https://developer.apple.com/xcode/
+      Or install Xcode via the App Store.
+      Once installed, run:
+        sudo xcode-select --switch /Applications/Xcode.app/Contents/Developer
+        sudo xcodebuild -runFirstLaunch
+    ! CocoaPods not installed.
+        CocoaPods is a package manager for iOS or macOS platform code.
+        Without CocoaPods, plugins will not work on iOS or macOS.
+        For more info, see https://flutter.dev/to/platform-plugins
+      For installation instructions, see https://guides.cocoapods.org/using/getting-started.html#installation
+
+[✓] Chrome - develop for the web [24ms]
+    • Chrome at /Applications/Google Chrome.app/Contents/MacOS/Google Chrome
+
+[☠] Connected device (the doctor check crashed)
+    ✗ Due to an error, the doctor check did not complete. If the error message below is not helpful, please let us know about this issue at https://github.com/flutter/flutter/issues.
+    ✗ Error: Unable to run "adb", check your Android SDK installation and ANDROID_HOME environment variable: /Users/gulcedurukoc/Library/Android/sdk/platform-tools/adb
+      Error details: Process exited abnormally with exit code 1:
+      * daemon not running; starting now at tcp:5037
+      ADB server didn't ACK
+      Full server startup log: /var/folders/q3/vm30qf1s01b1sqld7rww56wm0000gn/T//adb.501.log
+      Server had pid: 64909
+      --- adb starting (pid 64909) ---
+      12-29 17:07:27.223 64909 24557255 I adb     : main.cpp:65 Android Debug Bridge version 1.0.41
+      12-29 17:07:27.223 64909 24557255 I adb     : main.cpp:65 Version 37.0.1-15733141
+      12-29 17:07:27.223 64909 24557255 I adb     : main.cpp:65 Installed as /Users/gulcedurukoc/Library/Android/sdk/platform-tools/adb
+      12-29 17:07:27.223 64909 24557255 I adb     : main.cpp:65 Running on Darwin 25.6.0 (arm64)
+      12-29 17:07:27.223 64909 24557255 I adb     : main.cpp:65 
+      12-29 17:07:27.859 64909 24557255 F adb     : main.cpp:168 could not install *smartsocket* listener: Operation not permitted
+
+      * failed to start daemon
+      adb: failed to check server version: cannot connect to daemon
+    • #0      throwToolExit (package:flutter_tools/src/base/common.dart:34:3)
+      #1      AndroidDevices.pollingGetDevices (package:flutter_tools/src/android/android_device_discovery.dart:77:7)
+      <asynchronous suspension>
+      #2      PollingDeviceDiscovery._populateDevices (package:flutter_tools/src/device.dart:558:36)
+      <asynchronous suspension>
+      #3      Future.wait.<anonymous closure> (dart:async/future.dart:567:21)
+      <asynchronous suspension>
+      #4      DeviceManager.refreshAllDevices (package:flutter_tools/src/device.dart:201:40)
+      <asynchronous suspension>
+      #5      DeviceValidator.validateImpl (package:flutter_tools/src/doctor.dart:781:34)
+      <asynchronous suspension>
+      #6      DoctorValidator.validate (package:flutter_tools/src/doctor_validator.dart:58:37)
+      <asynchronous suspension>
+      #7      Future.any.onValue (dart:async/future.dart:658:5)
+      <asynchronous suspension>
+
+
+[!] Network resources [17ms]
+    ✗ A network error occurred while checking "https://pub.dev/": Failed host lookup: 'pub.dev'
+    ✗ A network error occurred while checking "https://storage.googleapis.com/": Failed host lookup: 'storage.googleapis.com'
+    ✗ A network error occurred while checking "https://maven.google.com/": Failed host lookup: 'maven.google.com'
+    ✗ A network error occurred while checking "https://cocoapods.org/": Failed host lookup: 'cocoapods.org'
+    ✗ A network error occurred while checking "https://github.com/": Failed host lookup: 'github.com'
+
+! Doctor found issues in 4 categories.

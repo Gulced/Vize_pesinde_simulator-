@@ -1,0 +1,3 @@
+# Changelog
+## 0.1.0 prototype — 2026-12-29
+Initial Flutter scaffold, basic life/appointment simulation, bilingual dashboard, delayed consequence, tests and web build. Not production ready.

@@ -1,0 +1,2 @@
+# Country system
+Current destination is a fixed localized Italy/Rome label, not a functional country or route data model. Create five detailed fictional data-driven routes first, then expand to the requested 20 countries. Parameters must represent in-game administrative and economic conditions, not characteristics of people. Cite and date any future real rules separately. No actual acceptance statistics.

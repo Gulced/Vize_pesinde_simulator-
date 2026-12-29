@@ -1,0 +1,2 @@
+# Project instructions
+Read PROJECT_BRIEF.md, HANDOFF.md, ARCHITECTURE.md and TASKS.md before substantial work. Preserve the user's original scope and represent unfinished features honestly. Keep simulation independent of UI, avoid real-world visa claims and stereotypes, maintain TR/EN parity, test changes, and update progress and handoff. Never commit credentials or publish without explicit authorization. Use local Git checkpoints when possible.

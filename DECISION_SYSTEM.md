@@ -1,0 +1,2 @@
+# Decision system
+`decide` checks eligibility and a caller-provided unique ID before effects. One decision per day prevents the simplest earning loop. A leave choice schedules a manager effect with its originating day. The implementation is fixed in code, mutable and not yet a generic data-driven or transactional engine; persistence and recovery are absent. Add typed conditions/effects, atomic validated state transitions, durable IDs and causal references before expanding.

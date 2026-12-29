@@ -1,0 +1,140 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class AppLocalizationsEn extends AppLocalizations {
+  AppLocalizationsEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get title => 'Visa Quest';
+
+  @override
+  String get subtitle => 'A life in motion';
+
+  @override
+  String get fiction =>
+      'A fictional simulation. It does not predict real visa decisions.';
+
+  @override
+  String get day => 'Day';
+
+  @override
+  String get balance => 'Budget';
+
+  @override
+  String get energy => 'Energy';
+
+  @override
+  String get stress => 'Stress';
+
+  @override
+  String get documents => 'Documents';
+
+  @override
+  String get relationship => 'Manager relationship';
+
+  @override
+  String get leave => 'Leave days';
+
+  @override
+  String get destination => 'NEXT DESTINATION';
+
+  @override
+  String get destinationName => 'Italy · Rome';
+
+  @override
+  String get goal => 'Prepare for your first journey';
+
+  @override
+  String get prepare => 'Prepare documents';
+
+  @override
+  String get prepareDetail => '−100 budget · −10 energy · +25 preparation';
+
+  @override
+  String get overtime => 'Work overtime';
+
+  @override
+  String get overtimeDetail => '+180 budget · −15 energy · +8 stress';
+
+  @override
+  String get rest => 'Take a break';
+
+  @override
+  String get restDetail => '+20 energy · −10 stress';
+
+  @override
+  String get appointment => 'Book an earlier appointment';
+
+  @override
+  String get appointmentDetail =>
+      '−250 budget · −1 leave · appointment in 14 days';
+
+  @override
+  String get actions => 'YOUR CHOICES';
+
+  @override
+  String get advance => 'Advance one day';
+
+  @override
+  String get week => 'Advance one week';
+
+  @override
+  String get history => 'Recent history';
+
+  @override
+  String get none => 'No decisions yet.';
+
+  @override
+  String get submit => 'Attend appointment';
+
+  @override
+  String get approved => 'Fictional result: approved';
+
+  @override
+  String get moreDocuments =>
+      'Fictional result: additional documents requested';
+
+  @override
+  String get appointmentOn => 'Appointment: day';
+
+  @override
+  String get manager =>
+      'Your manager\'s response follows the leave taken on day';
+
+  @override
+  String get income => 'Monthly income after living costs';
+
+  @override
+  String get prepareEvent => 'Prepared documents';
+
+  @override
+  String get overtimeEvent => 'Worked overtime';
+
+  @override
+  String get restEvent => 'Took a break';
+
+  @override
+  String get appointmentEvent => 'Booked an early appointment';
+
+  @override
+  String get newGame => 'New career';
+
+  @override
+  String get language => 'Türkçe';
+
+  @override
+  String get ready =>
+      'Your appointment is today. Attend before time can advance.';
+
+  @override
+  String get result => 'Application result';
+
+  @override
+  String get intro =>
+      'Every choice leaves a trace. Prepare, make time and follow the consequences.';
+}
