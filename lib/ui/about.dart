@@ -9,11 +9,15 @@ class AboutScreen extends StatefulWidget {
     super.key,
     this.soundOn = true,
     this.onSound,
+    this.musicOn = true,
+    this.onMusic,
     this.onTutorial,
   });
   final bool soundOn;
   final void Function(bool on)? onSound;
   final VoidCallback? onTutorial;
+  final bool musicOn;
+  final void Function(bool on)? onMusic;
 
   @override
   State<AboutScreen> createState() => _AboutScreenState();
@@ -21,6 +25,7 @@ class AboutScreen extends StatefulWidget {
 
 class _AboutScreenState extends State<AboutScreen> {
   late var soundOn = widget.soundOn;
+  late var musicOn = widget.musicOn;
 
   @override
   Widget build(BuildContext context) {
@@ -50,6 +55,15 @@ class _AboutScreenState extends State<AboutScreen> {
                     },
                   ),
                 ],
+                if (widget.onMusic != null)
+                  SwitchListTile(
+                    title: Text(l.music),
+                    value: musicOn,
+                    onChanged: (on) {
+                      setState(() => musicOn = on);
+                      widget.onMusic!(on);
+                    },
+                  ),
                 if (widget.onTutorial != null)
                   OutlinedButton(
                     onPressed: () {

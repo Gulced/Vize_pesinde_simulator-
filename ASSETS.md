@@ -8,4 +8,5 @@ All artwork is drawn in code; no third-party images, fonts or icon files.
 - Fonts: American Typewriter and Avenir Next as installed on iOS, referenced by name, not bundled.
 - `assets/art/travel_desk.png`: generated earlier with OpenAI imagegen; no longer bundled or shown.
 - A few Material icons remain for plain controls (arrows, check).
-- Launch screen is still the Flutter placeholder. No audio files.
+- No audio files.
+- Music: an original 20-second loop synthesised at run time by `lib/audio/music.dart`; `tool/render_theme_test.dart` writes it to a WAV for listening. Launch screen images are resized from the app icon.

@@ -3,7 +3,9 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'audio/music.dart';
 import 'audio/sound.dart';
+import 'ui/splash.dart';
 import 'ui/about.dart';
 
 import 'l10n/app_localizations.dart';
@@ -34,7 +36,7 @@ import 'ui/route_flag.dart';
 import 'ui/theme.dart';
 import 'ui/view_context.dart';
 
-void main() => runApp(const VisaQuest());
+void main() => runApp(const VisaQuest(intro: true));
 
 class VisaQuest extends StatefulWidget {
   const VisaQuest({
@@ -44,8 +46,14 @@ class VisaQuest extends StatefulWidget {
     this.characters,
     this.events,
     this.sound,
+    this.music,
+    this.intro = false,
   });
   final SoundPlayer? sound;
+  final MusicPlayer? music;
+
+  /// Whether to open on the title page.
+  final bool intro;
   final EventCatalog? events;
   final KeyValueStore? store;
   final RouteCatalog? catalog;
@@ -56,6 +64,7 @@ class VisaQuest extends StatefulWidget {
 
 class _VisaQuestState extends State<VisaQuest> {
   Locale locale = const Locale('tr');
+  late bool intro = widget.intro;
   @override
   Widget build(BuildContext context) => MaterialApp(
     debugShowCheckedModeBanner: false,
@@ -63,7 +72,20 @@ class _VisaQuestState extends State<VisaQuest> {
     supportedLocales: AppLocalizations.supportedLocales,
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     theme: printTheme(),
+    builder: (context, child) => Stack(
+      children: [
+        child!,
+        if (intro)
+          Positioned.fill(
+            child: Splash(
+              key: const Key('intro'),
+              onDone: () => setState(() => intro = false),
+            ),
+          ),
+      ],
+    ),
     home: Dashboard(
+      music: widget.music,
       store: widget.store,
       catalog: widget.catalog,
       characters: widget.characters,
@@ -85,8 +107,10 @@ class Dashboard extends StatefulWidget {
     this.characters,
     this.events,
     this.sound,
+    this.music,
   });
   final SoundPlayer? sound;
+  final MusicPlayer? music;
   final EventCatalog? events;
   final VoidCallback onLanguage;
   final KeyValueStore? store;
@@ -132,6 +156,10 @@ class _DashboardState extends State<Dashboard> {
   late final KeyValueStore settings = widget.store ?? createPlatformStore();
   bool soundOn = true;
 
+  static const musicKey = 'visa_quest.music';
+  late final MusicPlayer music = widget.music ?? createPlatformMusic();
+  bool musicOn = true;
+
   Future<void> loadSettings() async {
     try {
       final off = await settings.read(settingsKey) == 'sound:off';
@@ -139,6 +167,26 @@ class _DashboardState extends State<Dashboard> {
     } catch (_) {
       // Without stored settings the defaults apply.
     }
+    try {
+      final quiet = await settings.read(musicKey) == 'off';
+      if (!mounted) return;
+      setState(() => musicOn = !quiet);
+    } catch (_) {
+      // As above.
+    }
+    if (mounted && musicOn) music.start();
+  }
+
+  void setMusic(bool on) {
+    setState(() => musicOn = on);
+    on ? music.start() : music.stop();
+    settings.write(musicKey, on ? 'on' : 'off').catchError((Object _) {});
+  }
+
+  @override
+  void dispose() {
+    music.stop();
+    super.dispose();
   }
 
   void setSound(bool on) {
@@ -149,6 +197,8 @@ class _DashboardState extends State<Dashboard> {
   }
 
   void cue(Cue kind) {
+    // A browser only lets music begin once the player has done something.
+    if (musicOn) music.start();
     if (soundOn) player.play(kind);
   }
 
@@ -157,6 +207,8 @@ class _DashboardState extends State<Dashboard> {
       builder: (_) => AboutScreen(
         soundOn: soundOn,
         onSound: setSound,
+        musicOn: musicOn,
+        onMusic: setMusic,
         onTutorial: replayTutorial,
       ),
     ),

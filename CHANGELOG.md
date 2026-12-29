@@ -1,5 +1,7 @@
 # Changelog
 ## Unreleased
+Background music made in code, with its own switch; a launch screen and a short opening page.
+
 A five-step tutorial for a new career, skippable and replayable from the help screen.
 
 Characters: three builds, nine outfits, six moods with head tilt and hand gestures (surprised on a pending event, thinking at the counter).

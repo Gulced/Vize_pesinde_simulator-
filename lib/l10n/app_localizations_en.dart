@@ -863,4 +863,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tutorialAgain => 'Show the tutorial again';
+
+  @override
+  String get music => 'Music';
 }

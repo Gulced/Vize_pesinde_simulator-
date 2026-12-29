@@ -1,5 +1,5 @@
 # Test report — 2026-12-29
-`flutter analyze`: no issues. `flutter test`: 103 passed. `flutter build ios --simulator --debug`: successful. `flutter build web`: successful (not viewed in the new look).
+`flutter analyze`: no issues. `flutter test`: 106 passed. `flutter build ios --simulator --debug`: successful. `flutter build web`: successful (not viewed in the new look).
 
 Redesign: checked by eye on the iPhone 18 Pro simulator (overview, documents, calendar, route and character choice, creator). Then, from prepared saves (`tool/make_saves_test.dart`): interview, approval stamp, trip planner, first trip moment, event card, people tab and one dialogue; fixed thin card borders, officer and player in round badges at the counter, confetti left over the text, a hard-to-read appointment line and no reason shown for unavailable people. Refusal and more-documents stamps, later trip moments and the career-end card were not viewed. No human playtest.
 
@@ -20,5 +20,7 @@ Sound: cue on action and the stored off switch, by widget test only; audio not l
 Checked by hand in a 375x812 web viewport: migrated old save, all four tabs, new career through the creator, preparing a document.
 
 Tutorial: widget tests at 320x568 and 1024x768 (walk-through, skip, older career, replay); walked once on the iPhone simulator, without the replay button.
+
+Music and opening page: the WAV is checked for format, clipping and a silent loop join; the setting by widget test; the opening page seen on the simulator. The music and iOS playback have not been listened to, nor has the web build been played.
 
 iOS simulator: a prepared document survived relaunch. Not tested: a full campaign by hand, physical device, app lifecycle, iOS sound.
