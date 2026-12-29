@@ -638,5 +638,62 @@
         "type": "int"
       }
     }
+  },
+  "visaType": "Visa type",
+  "visaTourist": "Tourist",
+  "visaBusiness": "Business",
+  "visaFamily": "Family visit",
+  "visaStudy": "Study",
+  "visaTouristHint": "The route’s usual papers.",
+  "visaBusinessHint": "Needs an invitation; work performance should be 60+.",
+  "visaFamilyHint": "An invitation instead of lodging; family ties should be 60+.",
+  "visaStudyHint": "Needs an acceptance (invitation); harder if you are not a student.",
+  "visaLocked": "The type is fixed once an appointment is booked.",
+  "factorPurpose": "Purpose",
+  "weakPurpose": "Your purpose is not supported: change the type or meet its demand.",
+  "crossroads": "A fork in the road",
+  "crossroadsBody": "Every decision opens a new path. Where from here?",
+  "pathAppeal": "Appeal",
+  "pathAppealHint": "{fee} budget · answer in {days} days · {chance}% chance",
+  "pathRetry": "Strengthen the file",
+  "pathRetryHint": "Go back to your papers, then book again.",
+  "pathCountry": "Try another country",
+  "pathCountryHint": "Your record comes with you; route papers start over.",
+  "appealPending": "Your appeal is under review: answer on day {day}.",
+  "appealEvent": "Appeal sent",
+  "appealLostEvent": "Appeal refused",
+  "visaChosen": "Visa type chosen: {type}",
+  "careerPath": "Your path",
+  "careerPathEmpty": "Your first big decision will show here.",
+  "passportPages": "Passport stamps",
+  "passportEmpty": "No stamps yet. Your first visa lands here.",
+  "stampVisa": "VISA",
+  "stampEntry": "ENTRY",
+  "@pathAppealHint": {
+    "placeholders": {
+      "fee": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      },
+      "chance": {
+        "type": "int"
+      }
+    }
+  },
+  "@appealPending": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "@visaChosen": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
   }
 }

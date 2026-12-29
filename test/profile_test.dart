@@ -121,7 +121,7 @@ void main() {
     );
 
     final old = SaveCodec.encode(GameState())
-        .replaceFirst('"version":10', '"version":9')
+        .replaceFirst('"version":11', '"version":9')
         .replaceFirst(RegExp('"employment":"[a-z]+",'), '')
         .replaceFirst(RegExp('"jobStart":-?[0-9]+,'), '');
     final loaded = SaveCodec.decode(old);

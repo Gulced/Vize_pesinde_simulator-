@@ -34,6 +34,7 @@ import 'engine/trip.dart';
 import 'ui/life_tab.dart';
 import 'ui/logo.dart';
 import 'ui/overview_tab.dart';
+import 'ui/paths.dart';
 import 'ui/route_flag.dart';
 import 'ui/theme.dart';
 import 'ui/verdict.dart';
@@ -368,16 +369,42 @@ class _DashboardState extends State<Dashboard> {
   void advance(int count) {
     if (busy || dirty) return;
     var changed = false;
+    final appeal = pendingAppeal();
     for (var i = 0; i < count; i++) {
       if (!game.advance()) break;
       changed = true;
     }
     if (changed) afterAdvance();
+    openAppealAnswer(appeal);
   }
 
   void skip() {
-    if (busy || dirty || !game.advanceToNext()) return;
+    if (busy || dirty) return;
+    final appeal = pendingAppeal();
+    if (!game.advanceToNext()) return;
     afterAdvance();
+    openAppealAnswer(appeal);
+  }
+
+  /// What an appeal will be judged on, read before time moves.
+  (int, int, List<Weakness>)? pendingAppeal() => game.state.appealDay == null
+      ? null
+      : (
+          game.state.appealScore,
+          game.chanceFor(score: game.state.appealScore),
+          game.weaknesses(penalty: 0),
+        );
+
+  void openAppealAnswer((int, int, List<Weakness>)? appeal) {
+    if (appeal == null || game.state.appealDay != null) return;
+    final (file, chance, weak) = appeal;
+    showResult(
+      game.state.applied ? 'approved' : 'rejected',
+      file,
+      0,
+      chance,
+      weak,
+    );
   }
 
   void afterAdvance() {
@@ -395,6 +422,20 @@ class _DashboardState extends State<Dashboard> {
   void prepare(String paperId) {
     if (busy || dirty) return;
     if (!game.prepare(paperId, 'day-${game.state.day}')) return;
+    cue(Cue.tap);
+    setState(() {});
+    persist();
+  }
+
+  void chooseVisa(VisaType type) {
+    if (busy || dirty || !game.chooseVisa(type)) return;
+    cue(Cue.tap);
+    setState(() {});
+    persist();
+  }
+
+  void appeal() {
+    if (busy || dirty || !game.appeal()) return;
     cue(Cue.tap);
     setState(() {});
     persist();
@@ -836,6 +877,7 @@ class _DashboardState extends State<Dashboard> {
     locked: busy || dirty,
     decide: choose,
     prepare: prepare,
+    chooseVisa: chooseVisa,
     help: openHelp,
   );
 
@@ -892,6 +934,19 @@ class _DashboardState extends State<Dashboard> {
               onPressed: v.locked ? null : startInterview,
               child: Text(v.l.submit),
             ),
+            const SizedBox(height: 12),
+          ],
+          if (game.refused) ...[
+            CrossroadsCard(
+              game,
+              onAppeal: v.locked ? null : appeal,
+              onRetry: v.locked ? null : () => openTab(1),
+              onCountry: v.locked ? null : nextJourney,
+            ),
+            const SizedBox(height: 12),
+          ],
+          if (s.appealDay != null) ...[
+            Text(v.l.appealPending(s.appealDay!)),
             const SizedBox(height: 12),
           ],
           if (game.careerOver) ...[

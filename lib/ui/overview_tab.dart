@@ -144,7 +144,7 @@ class OverviewContent {
               label: s.characterName,
               citySeed: v.routes.routes.indexWhere((r) => r.id == route.id) + 1,
               evening: s.actedToday,
-              papers: route.papers.where(v.game.isValid).length,
+              papers: v.game.papers.where(v.game.isValid).length,
               passport: v.game.isValid('passport'),
               appointmentIn: s.appointmentDay == null || s.applied
                   ? null

@@ -2035,6 +2035,186 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Trip'**
   String get stepTrip;
+
+  /// No description provided for @visaType.
+  ///
+  /// In en, this message translates to:
+  /// **'Visa type'**
+  String get visaType;
+
+  /// No description provided for @visaTourist.
+  ///
+  /// In en, this message translates to:
+  /// **'Tourist'**
+  String get visaTourist;
+
+  /// No description provided for @visaBusiness.
+  ///
+  /// In en, this message translates to:
+  /// **'Business'**
+  String get visaBusiness;
+
+  /// No description provided for @visaFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Family visit'**
+  String get visaFamily;
+
+  /// No description provided for @visaStudy.
+  ///
+  /// In en, this message translates to:
+  /// **'Study'**
+  String get visaStudy;
+
+  /// No description provided for @visaTouristHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The route’s usual papers.'**
+  String get visaTouristHint;
+
+  /// No description provided for @visaBusinessHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs an invitation; work performance should be 60+.'**
+  String get visaBusinessHint;
+
+  /// No description provided for @visaFamilyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'An invitation instead of lodging; family ties should be 60+.'**
+  String get visaFamilyHint;
+
+  /// No description provided for @visaStudyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs an acceptance (invitation); harder if you are not a student.'**
+  String get visaStudyHint;
+
+  /// No description provided for @visaLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'The type is fixed once an appointment is booked.'**
+  String get visaLocked;
+
+  /// No description provided for @factorPurpose.
+  ///
+  /// In en, this message translates to:
+  /// **'Purpose'**
+  String get factorPurpose;
+
+  /// No description provided for @weakPurpose.
+  ///
+  /// In en, this message translates to:
+  /// **'Your purpose is not supported: change the type or meet its demand.'**
+  String get weakPurpose;
+
+  /// No description provided for @crossroads.
+  ///
+  /// In en, this message translates to:
+  /// **'A fork in the road'**
+  String get crossroads;
+
+  /// No description provided for @crossroadsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Every decision opens a new path. Where from here?'**
+  String get crossroadsBody;
+
+  /// No description provided for @pathAppeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Appeal'**
+  String get pathAppeal;
+
+  /// No description provided for @pathAppealHint.
+  ///
+  /// In en, this message translates to:
+  /// **'{fee} budget · answer in {days} days · {chance}% chance'**
+  String pathAppealHint(int fee, int days, int chance);
+
+  /// No description provided for @pathRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Strengthen the file'**
+  String get pathRetry;
+
+  /// No description provided for @pathRetryHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Go back to your papers, then book again.'**
+  String get pathRetryHint;
+
+  /// No description provided for @pathCountry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try another country'**
+  String get pathCountry;
+
+  /// No description provided for @pathCountryHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your record comes with you; route papers start over.'**
+  String get pathCountryHint;
+
+  /// No description provided for @appealPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Your appeal is under review: answer on day {day}.'**
+  String appealPending(int day);
+
+  /// No description provided for @appealEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'Appeal sent'**
+  String get appealEvent;
+
+  /// No description provided for @appealLostEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'Appeal refused'**
+  String get appealLostEvent;
+
+  /// No description provided for @visaChosen.
+  ///
+  /// In en, this message translates to:
+  /// **'Visa type chosen: {type}'**
+  String visaChosen(String type);
+
+  /// No description provided for @careerPath.
+  ///
+  /// In en, this message translates to:
+  /// **'Your path'**
+  String get careerPath;
+
+  /// No description provided for @careerPathEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Your first big decision will show here.'**
+  String get careerPathEmpty;
+
+  /// No description provided for @passportPages.
+  ///
+  /// In en, this message translates to:
+  /// **'Passport stamps'**
+  String get passportPages;
+
+  /// No description provided for @passportEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No stamps yet. Your first visa lands here.'**
+  String get passportEmpty;
+
+  /// No description provided for @stampVisa.
+  ///
+  /// In en, this message translates to:
+  /// **'VISA'**
+  String get stampVisa;
+
+  /// No description provided for @stampEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'ENTRY'**
+  String get stampEntry;
 }
 
 class _AppLocalizationsDelegate

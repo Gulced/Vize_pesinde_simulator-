@@ -92,3 +92,13 @@ or 8 days (relaxed, balanced, realistic) plus at most 3 carried over. Targets fo
 different cities visited are 1, 3 and 5 by the end of years one to three. The
 career is complete once all five are seen and at least a year has passed; after
 day 1080 it has ended either way, and play may continue.
+
+## Visa types
+Tourist: route papers. Business: plus invitation; purpose +4 at performance 60+, else -4.
+Family: invitation instead of reservation; +4 at family tie 60+, else -4.
+Study: invitation, no reservation or itinerary; +4 for students, else -6.
+Weighted by difficulty like the other factors; fixed once an appointment is booked.
+
+## After a refusal
+Appeal: half the fee, one per refusal, answered after 14 days by a fresh roll on
+the refused file strength. Losing it leaves retry or another country.

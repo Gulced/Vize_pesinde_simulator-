@@ -1,5 +1,7 @@
 # Changelog
 ## Unreleased
+Four visa types with their own papers and a purpose factor. A refusal opens a fork: appeal (answered in 14 days, in the same envelope screen), strengthen the file, or try another country. Passport stamp pages and a career path timeline. Save format 11.
+
 Management-sim look: dark slate and gold, factor tables, lit portraits and scenes, a logo. Careers are listed by name. The verdict arrives in an envelope with a letter, the chance it was drawn from and what to fix. Privacy manifest, export-compliance key and a store listing draft.
 
 Two new routes, London and New York, with their own conditions, flags, skylines and events. The opening page now states in Turkish and English that the game is fiction and stays until accepted.

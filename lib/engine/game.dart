@@ -105,6 +105,11 @@ class GameState {
   int leave = 8;
   int? appointmentDay;
   bool applied = false;
+  VisaType visaType = VisaType.tourist;
+
+  /// When an appeal is answered, and the file it argues from.
+  int? appealDay;
+  int appealScore = 0;
   bool actedToday = false;
   final List<HistoryEntry> history = [];
   final List<Sample> samples = [];
@@ -123,7 +128,11 @@ const maxSamples = 200;
 
 /// What a visa chance is made of. The file sets the base; the rest nudges it.
 /// Nothing about looks, names or nationality is ever a factor.
+/// Why the applicant is going. Each asks for its own papers and proof.
+enum VisaType { tourist, business, family, study }
+
 enum Factor {
+  purpose,
   file,
   country,
   condition,
@@ -139,7 +148,7 @@ enum Factor {
 const maxChance = 97;
 
 /// What visibly held an application back.
-enum Weakness { papers, contradiction, savings, condition, work }
+enum Weakness { papers, contradiction, savings, condition, work, purpose }
 
 const yearDays = 360;
 const careerDays = 3 * yearDays;
@@ -177,8 +186,47 @@ class GameEngine {
 
   int _trait(String key) => state.traits[key] ?? 0;
 
+  /// What this route asks for, for this kind of visa.
+  List<String> get papers {
+    final (drop, add) = switch (state.visaType) {
+      VisaType.tourist => (const <String>[], const <String>[]),
+      VisaType.business => (const <String>[], const ['invitation']),
+      VisaType.family => (const ['reservation'], const ['invitation']),
+      VisaType.study => (
+        const ['reservation', 'itinerary'],
+        const ['invitation'],
+      ),
+    };
+    return [
+      for (final id in route.papers)
+        if (!drop.contains(id)) id,
+      for (final id in add)
+        if (!route.papers.contains(id)) id,
+    ];
+  }
+
+  /// The kind of visa is fixed once an appointment is taken.
+  bool chooseVisa(VisaType type) {
+    if (state.appointmentDay != null ||
+        state.applied ||
+        state.appealDay != null) {
+      return false;
+    }
+    if (type == state.visaType) return true;
+    state.visaType = type;
+    state.history.add(HistoryEntry(state.day, 'visa:${type.name}', 0));
+    return true;
+  }
+
+  int get _purposePoints => switch (state.visaType) {
+    VisaType.tourist => 0,
+    VisaType.business => state.performance >= 60 ? 4 : -4,
+    VisaType.family => state.family >= 60 ? 4 : -4,
+    VisaType.study => state.employment == Employment.student ? 4 : -6,
+  };
+
   List<DocumentDefinition> get requiredPapers => [
-    for (final id in route.papers) DocumentDefinition.find(id)!,
+    for (final id in papers) DocumentDefinition.find(id)!,
   ];
 
   /// First day on which the prepared paper no longer counts.
@@ -198,8 +246,8 @@ class GameEngine {
   int get readiness => readinessOn(state.day);
 
   int readinessOn(int day) {
-    final valid = route.papers.where((id) => isValid(id, day)).length;
-    return ((valid * 100 / route.papers.length).round() + state.fileNote).clamp(
+    final valid = papers.where((id) => isValid(id, day)).length;
+    return ((valid * 100 / papers.length).round() + state.fileNote).clamp(
       0,
       100,
     );
@@ -258,7 +306,7 @@ class GameEngine {
 
   /// The next required paper that is missing or expired and affordable.
   String? get nextPaper {
-    for (final id in route.papers) {
+    for (final id in papers) {
       if (needsPaper(id) &&
           state.balance >= paperCost(DocumentDefinition.find(id)!) &&
           state.energy >= paperEnergy(DocumentDefinition.find(id)!)) {
@@ -281,6 +329,7 @@ class GameEngine {
         ActionId.friends => state.balance >= 40,
         ActionId.earlyAppointment =>
           state.appointmentDay == null &&
+              state.appealDay == null &&
               state.balance >= fee &&
               state.leave > 0,
       };
@@ -351,6 +400,9 @@ class GameEngine {
     if (state.samples.isEmpty) _keepSample();
     state.day++;
     state.actedToday = false;
+    if (state.appealDay != null && state.day >= state.appealDay!) {
+      _answerAppeal();
+    }
     if (state.day % yearDays == 1) {
       final carried = state.leave < carriedLeave ? state.leave : carriedLeave;
       state.leave = rules.annualLeave + carried;
@@ -541,14 +593,14 @@ class GameEngine {
     var moved = false;
     for (var i = 0; i < 60; i++) {
       final logged = state.history.length;
-      final valid = route.papers.where(isValid).length;
+      final valid = papers.where(isValid).length;
       if (!advance()) break;
       moved = true;
       if (state.activeEvent != null ||
           state.history.length != logged ||
           (state.appointmentDay == state.day && !state.applied) ||
           travelling ||
-          route.papers.where(isValid).length < valid) {
+          papers.where(isValid).length < valid) {
         break;
       }
     }
@@ -575,8 +627,80 @@ class GameEngine {
   }
 
   /// Continue the same career after a completed application.
+  static const appealDays = 14;
+  int get appealFee => fee ~/ 2;
+
+  /// The last answer to this application, if nothing has replaced it.
+  HistoryEntry? get _answer {
+    for (final e in state.history.reversed) {
+      if (e.key.startsWith('journey:')) return null;
+      if (const {
+        'approved',
+        'moreDocuments',
+        'rejected',
+        'appeal',
+        'appealLost',
+      }.contains(e.key)) {
+        return e;
+      }
+    }
+    return null;
+  }
+
+  /// Standing at the fork a refusal leaves.
+  bool get refused =>
+      !state.applied &&
+      state.appointmentDay == null &&
+      state.appealDay == null &&
+      state.interview == null &&
+      const {'rejected', 'appealLost'}.contains(_answer?.key);
+
+  bool get canAppeal =>
+      refused && _answer!.key == 'rejected' && state.balance >= appealFee;
+
+  bool appeal() {
+    if (!canAppeal) return false;
+    state.appealScore = _answer!.amount.clamp(0, 100);
+    state.balance -= appealFee;
+    state.appealDay = state.day + appealDays;
+    state.history.add(HistoryEntry(state.day, 'appeal', appealFee));
+    return true;
+  }
+
+  void _answerAppeal() {
+    final won = _roll(13) % 100 < chanceFor(score: state.appealScore);
+    state.appealDay = null;
+    state.applied = won;
+    state.history.add(
+      HistoryEntry(
+        state.day,
+        won ? 'approved' : 'appealLost',
+        state.appealScore,
+      ),
+    );
+  }
+
+  /// A stamp for every visa granted and every border crossed, oldest first,
+  /// as (route, day, entry).
+  List<(String, int, bool)> get stamps {
+    final ids = {
+      state.routeId,
+      for (final e in state.history)
+        if (e.key.startsWith('journey:')) ...e.key.split(':').skip(1),
+      for (final e in state.history)
+        if (e.key.startsWith('trip:')) e.key.split(':')[1],
+    };
+    return [
+      for (final id in ids)
+        for (final e in applicationsTo(id))
+          if (e.key == 'approved') (id, e.day, false),
+      for (final e in state.history)
+        if (e.key.startsWith('trip:')) (e.key.split(':')[1], e.day, true),
+    ]..sort((a, b) => a.$2.compareTo(b.$2));
+  }
+
   bool beginJourney(RouteDefinition next) {
-    if (!state.applied || state.trip != null) return false;
+    if (!(state.applied || refused) || state.trip != null) return false;
     final left = state.routeId;
     state.routeId = next.id;
     route = next;
@@ -842,6 +966,7 @@ class GameEngine {
         Factor.condition,
         route.condition == null ? 0 : weighed(conditionMet ? 5 : -5),
       ),
+      (Factor.purpose, weighed(_purposePoints)),
       (Factor.profession, weighed(_professionPoints)),
       (Factor.seniority, weighed(_seniorityPoints)),
       (
@@ -923,10 +1048,11 @@ class GameEngine {
       : 0;
 
   List<Weakness> weaknesses({required int penalty}) => [
-    if (route.papers.any((id) => !isValid(id))) Weakness.papers,
+    if (papers.any((id) => !isValid(id))) Weakness.papers,
     if (penalty > 0) Weakness.contradiction,
     if (state.balance < fee * 4) Weakness.savings,
     if (route.condition != null && !conditionMet) Weakness.condition,
+    if (_purposePoints < 0) Weakness.purpose,
     if (state.performance < 40) Weakness.work,
   ];
 

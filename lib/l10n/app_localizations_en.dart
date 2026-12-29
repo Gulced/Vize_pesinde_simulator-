@@ -1095,4 +1095,106 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stepTrip => 'Trip';
+
+  @override
+  String get visaType => 'Visa type';
+
+  @override
+  String get visaTourist => 'Tourist';
+
+  @override
+  String get visaBusiness => 'Business';
+
+  @override
+  String get visaFamily => 'Family visit';
+
+  @override
+  String get visaStudy => 'Study';
+
+  @override
+  String get visaTouristHint => 'The route’s usual papers.';
+
+  @override
+  String get visaBusinessHint =>
+      'Needs an invitation; work performance should be 60+.';
+
+  @override
+  String get visaFamilyHint =>
+      'An invitation instead of lodging; family ties should be 60+.';
+
+  @override
+  String get visaStudyHint =>
+      'Needs an acceptance (invitation); harder if you are not a student.';
+
+  @override
+  String get visaLocked => 'The type is fixed once an appointment is booked.';
+
+  @override
+  String get factorPurpose => 'Purpose';
+
+  @override
+  String get weakPurpose =>
+      'Your purpose is not supported: change the type or meet its demand.';
+
+  @override
+  String get crossroads => 'A fork in the road';
+
+  @override
+  String get crossroadsBody =>
+      'Every decision opens a new path. Where from here?';
+
+  @override
+  String get pathAppeal => 'Appeal';
+
+  @override
+  String pathAppealHint(int fee, int days, int chance) {
+    return '$fee budget · answer in $days days · $chance% chance';
+  }
+
+  @override
+  String get pathRetry => 'Strengthen the file';
+
+  @override
+  String get pathRetryHint => 'Go back to your papers, then book again.';
+
+  @override
+  String get pathCountry => 'Try another country';
+
+  @override
+  String get pathCountryHint =>
+      'Your record comes with you; route papers start over.';
+
+  @override
+  String appealPending(int day) {
+    return 'Your appeal is under review: answer on day $day.';
+  }
+
+  @override
+  String get appealEvent => 'Appeal sent';
+
+  @override
+  String get appealLostEvent => 'Appeal refused';
+
+  @override
+  String visaChosen(String type) {
+    return 'Visa type chosen: $type';
+  }
+
+  @override
+  String get careerPath => 'Your path';
+
+  @override
+  String get careerPathEmpty => 'Your first big decision will show here.';
+
+  @override
+  String get passportPages => 'Passport stamps';
+
+  @override
+  String get passportEmpty => 'No stamps yet. Your first visa lands here.';
+
+  @override
+  String get stampVisa => 'VISA';
+
+  @override
+  String get stampEntry => 'ENTRY';
 }

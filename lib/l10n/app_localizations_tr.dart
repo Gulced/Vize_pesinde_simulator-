@@ -1091,4 +1091,105 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get stepTrip => 'Yolculuk';
+
+  @override
+  String get visaType => 'Vize türü';
+
+  @override
+  String get visaTourist => 'Turist';
+
+  @override
+  String get visaBusiness => 'İş';
+
+  @override
+  String get visaFamily => 'Aile ziyareti';
+
+  @override
+  String get visaStudy => 'Öğrenci';
+
+  @override
+  String get visaTouristHint => 'Rotanın olağan belgeleri.';
+
+  @override
+  String get visaBusinessHint =>
+      'Davet mektubu gerekir; iş performansı 60+ olmalı.';
+
+  @override
+  String get visaFamilyHint =>
+      'Konaklama yerine davet mektubu; aile bağı 60+ olmalı.';
+
+  @override
+  String get visaStudyHint =>
+      'Kabul mektubu (davet) gerekir; öğrenci olmayanın şansı düşer.';
+
+  @override
+  String get visaLocked => 'Randevu alındıktan sonra tür değişmez.';
+
+  @override
+  String get factorPurpose => 'Gidiş amacı';
+
+  @override
+  String get weakPurpose =>
+      'Gidiş amacını destekleyemiyorsun: türünü değiştir ya da şartını sağla.';
+
+  @override
+  String get crossroads => 'Yol ayrımı';
+
+  @override
+  String get crossroadsBody => 'Her karar yeni bir yol açar. Buradan nereye?';
+
+  @override
+  String get pathAppeal => 'İtiraz et';
+
+  @override
+  String pathAppealHint(int fee, int days, int chance) {
+    return '$fee bütçe · $days gün sonra yanıt · şansın %$chance';
+  }
+
+  @override
+  String get pathRetry => 'Dosyayı güçlendir';
+
+  @override
+  String get pathRetryHint => 'Belgelerine dön, sonra yeni randevu al.';
+
+  @override
+  String get pathCountry => 'Başka ülke dene';
+
+  @override
+  String get pathCountryHint =>
+      'Geçmişin seninle gelir; rota belgeleri yenilenir.';
+
+  @override
+  String appealPending(int day) {
+    return 'İtirazın inceleniyor: yanıt $day. günde.';
+  }
+
+  @override
+  String get appealEvent => 'İtiraz gönderildi';
+
+  @override
+  String get appealLostEvent => 'İtiraz reddedildi';
+
+  @override
+  String visaChosen(String type) {
+    return 'Vize türü seçildi: $type';
+  }
+
+  @override
+  String get careerPath => 'Kariyer yolun';
+
+  @override
+  String get careerPathEmpty => 'İlk büyük kararın burada görünecek.';
+
+  @override
+  String get passportPages => 'Pasaport damgaları';
+
+  @override
+  String get passportEmpty => 'Henüz damga yok. İlk vizen buraya basılacak.';
+
+  @override
+  String get stampVisa => 'VİZE';
+
+  @override
+  String get stampEntry => 'GİRİŞ';
 }

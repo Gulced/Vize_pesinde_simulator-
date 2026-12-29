@@ -1,3 +1,4 @@
+import 'paths.dart';
 import '../engine/documents.dart';
 import '../engine/events.dart';
 import '../engine/game.dart';
@@ -30,9 +31,14 @@ String historyText(
   'warning' => l.warningEvent,
   'approved' => '${l.approved} (${l.fileScore(e.amount)})',
   'newYear' => l.newYearEvent(e.amount),
+  'appeal' => '${l.appealEvent} (−${e.amount})',
+  'appealLost' => l.appealLostEvent,
   'moreDocuments' => '${l.moreDocuments} (${l.fileScore(e.amount)})',
   'rejected' => '${l.rejected} (${l.fileScore(e.amount)})',
   _ => switch (e.key.split(':')) {
+    ['visa', final type] => l.visaChosen(
+      visaName(l, VisaType.values.byName(type)),
+    ),
     ['journey', final id, ...] =>
       '${l.journeyEvent}: ${routes.find(id).name(turkish)}',
     ['answer', final question, final id] =>

@@ -11,7 +11,7 @@ import 'trip.dart';
 /// Versioned simulation state encoding; storage is managed by SaveRepository.
 class SaveCodec {
   static String encode(GameState s) => jsonEncode({
-    'version': 10,
+    'version': 11,
     'trip': s.trip == null
         ? null
         : {
@@ -43,6 +43,9 @@ class SaveCodec {
     'monthlyIncome': s.monthlyIncome,
     'employment': s.employment.name,
     'jobStart': s.jobStart,
+    'visaType': s.visaType.name,
+    'appealDay': s.appealDay,
+    'appealScore': s.appealScore,
     'monthlyExpenses': s.monthlyExpenses,
     'routeId': s.routeId,
     'day': s.day,
@@ -76,7 +79,7 @@ class SaveCodec {
   static GameState decode(String json) {
     final data = jsonDecode(json);
     if (data is! Map<String, dynamic> ||
-        !const [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].contains(data['version'])) {
+        !const [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].contains(data['version'])) {
       throw const FormatException('Unsupported save version');
     }
     int number(String key, {int? min, int? max}) {
@@ -191,6 +194,15 @@ class SaveCodec {
       s.jobStart = number('jobStart', max: s.day);
     } else {
       s.startJob(24);
+    }
+    if (data['version'] >= 11) {
+      final type = VisaType.values.asNameMap()[data['visaType']];
+      if (type == null) throw const FormatException('Invalid visaType');
+      s.visaType = type;
+      s.appealScore = number('appealScore', max: 100);
+      if (data['appealDay'] != null) {
+        s.appealDay = number('appealDay', min: 1, max: 100000);
+      }
     }
     if (data['appointmentDay'] != null) {
       s.appointmentDay = number('appointmentDay', min: 1);

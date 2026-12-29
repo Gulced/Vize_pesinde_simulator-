@@ -6,6 +6,7 @@ import 'chance.dart';
 import 'route_flag.dart';
 import 'doodle_icon.dart';
 import 'paper.dart';
+import 'paths.dart';
 import 'difficulty_text.dart';
 import 'portrait.dart';
 import 'theme.dart';
@@ -101,6 +102,10 @@ class LifeTab extends StatelessWidget {
           employmentHint(l, s.employment),
           style: const TextStyle(color: muted),
         ),
+        sectionTitle(l.passportPages),
+        PassportStamps(v),
+        sectionTitle(l.careerPath),
+        CareerPath(v),
         sectionTitle(l.chanceByCountry),
         Text(l.chanceByCountryNote, style: const TextStyle(color: muted)),
         for (final route in v.routes.routes)

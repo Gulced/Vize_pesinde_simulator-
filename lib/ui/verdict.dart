@@ -230,6 +230,7 @@ class _Fixes extends StatelessWidget {
           Weakness.savings => l.weakSavings,
           Weakness.condition => '${l.routeCondition}: $condition',
           Weakness.work => l.weakWork,
+          Weakness.purpose => l.weakPurpose,
         },
     ];
     return Container(

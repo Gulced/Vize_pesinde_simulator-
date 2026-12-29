@@ -80,6 +80,7 @@ class _DialPainter extends CustomPainter {
 }
 
 String factorName(AppLocalizations l, Factor factor) => switch (factor) {
+  Factor.purpose => l.factorPurpose,
   Factor.file => l.fileStrength,
   Factor.country => l.factorCountry,
   Factor.condition => l.factorCondition,

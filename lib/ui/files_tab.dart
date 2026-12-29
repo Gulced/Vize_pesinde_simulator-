@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'doodle_icon.dart';
 import 'paper.dart';
+import 'paths.dart';
 import 'theme.dart';
 import 'view_context.dart';
 
@@ -15,6 +16,7 @@ class FilesTab extends StatelessWidget {
     final l = v.l;
     final game = v.game;
     final appointment = game.state.applied ? null : game.state.appointmentDay;
+    final short = MediaQuery.sizeOf(context).height < 650;
     return TabList(
       children: [
         PageBanner(
@@ -43,6 +45,10 @@ class FilesTab extends StatelessWidget {
             style: const TextStyle(color: gold),
           ),
         const SizedBox(height: 10),
+        if (!short)
+          VisaTypeCard(game, onChoose: v.locked ? null : v.chooseVisa),
+        if (game.state.appealDay != null)
+          Text(l.appealPending(game.state.appealDay!)),
         for (final paper in game.requiredPapers)
           () {
             final expiry = game.expiresOn(paper.id);
@@ -134,6 +140,7 @@ class FilesTab extends StatelessWidget {
               ),
             );
           }(),
+        if (short) VisaTypeCard(game, onChoose: v.locked ? null : v.chooseVisa),
         if (game.state.actedToday)
           Text(l.actedToday, style: const TextStyle(color: muted)),
       ],

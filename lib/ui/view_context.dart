@@ -20,6 +20,7 @@ class ViewContext {
     required this.locked,
     required this.decide,
     required this.prepare,
+    required this.chooseVisa,
     required this.help,
   });
   final AppLocalizations l;
@@ -30,6 +31,7 @@ class ViewContext {
   final CharacterCatalog characters;
   final void Function(ActionId action) decide;
   final void Function(String paperId) prepare;
+  final ValueChanged<VisaType> chooseVisa;
   final VoidCallback help;
 
   String history(HistoryEntry e) =>

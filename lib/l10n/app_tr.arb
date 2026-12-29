@@ -638,5 +638,62 @@
         "type": "int"
       }
     }
+  },
+  "visaType": "Vize türü",
+  "visaTourist": "Turist",
+  "visaBusiness": "İş",
+  "visaFamily": "Aile ziyareti",
+  "visaStudy": "Öğrenci",
+  "visaTouristHint": "Rotanın olağan belgeleri.",
+  "visaBusinessHint": "Davet mektubu gerekir; iş performansı 60+ olmalı.",
+  "visaFamilyHint": "Konaklama yerine davet mektubu; aile bağı 60+ olmalı.",
+  "visaStudyHint": "Kabul mektubu (davet) gerekir; öğrenci olmayanın şansı düşer.",
+  "visaLocked": "Randevu alındıktan sonra tür değişmez.",
+  "factorPurpose": "Gidiş amacı",
+  "weakPurpose": "Gidiş amacını destekleyemiyorsun: türünü değiştir ya da şartını sağla.",
+  "crossroads": "Yol ayrımı",
+  "crossroadsBody": "Her karar yeni bir yol açar. Buradan nereye?",
+  "pathAppeal": "İtiraz et",
+  "pathAppealHint": "{fee} bütçe · {days} gün sonra yanıt · şansın %{chance}",
+  "pathRetry": "Dosyayı güçlendir",
+  "pathRetryHint": "Belgelerine dön, sonra yeni randevu al.",
+  "pathCountry": "Başka ülke dene",
+  "pathCountryHint": "Geçmişin seninle gelir; rota belgeleri yenilenir.",
+  "appealPending": "İtirazın inceleniyor: yanıt {day}. günde.",
+  "appealEvent": "İtiraz gönderildi",
+  "appealLostEvent": "İtiraz reddedildi",
+  "visaChosen": "Vize türü seçildi: {type}",
+  "careerPath": "Kariyer yolun",
+  "careerPathEmpty": "İlk büyük kararın burada görünecek.",
+  "passportPages": "Pasaport damgaları",
+  "passportEmpty": "Henüz damga yok. İlk vizen buraya basılacak.",
+  "stampVisa": "VİZE",
+  "stampEntry": "GİRİŞ",
+  "@pathAppealHint": {
+    "placeholders": {
+      "fee": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      },
+      "chance": {
+        "type": "int"
+      }
+    }
+  },
+  "@appealPending": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "@visaChosen": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
   }
 }
