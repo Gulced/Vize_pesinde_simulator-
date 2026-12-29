@@ -13,9 +13,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get title => 'Visa Quest';
 
   @override
-  String get subtitle => 'A life in motion';
-
-  @override
   String get fiction =>
       'A fictional simulation. It does not predict real visa decisions.';
 
@@ -32,7 +29,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stress => 'Stress';
 
   @override
-  String get documents => 'Documents';
+  String get documents => 'File strength';
 
   @override
   String get relationship => 'Manager relationship';
@@ -41,31 +38,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get leave => 'Leave days';
 
   @override
-  String get destination => 'NEXT DESTINATION';
-
-  @override
-  String get destinationName => 'Italy · Rome';
-
-  @override
-  String get goal => 'Prepare for your first journey';
-
-  @override
   String get prepare => 'Prepare documents';
-
-  @override
-  String get prepareDetail => '−100 budget · −10 energy · +25 preparation';
 
   @override
   String get overtime => 'Work overtime';
 
   @override
-  String get overtimeDetail => '+180 budget · −15 energy · +8 stress';
+  String get overtimeDetail =>
+      '+180 budget · −15 energy · +8 stress · +3 performance';
 
   @override
   String get rest => 'Take a break';
 
   @override
-  String get restDetail => '+20 energy · −10 stress';
+  String restDetail(int energy) {
+    return '+$energy energy · −10 stress';
+  }
 
   @override
   String get appointment => 'Book an earlier appointment';
@@ -76,12 +64,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get actions => 'YOUR CHOICES';
-
-  @override
-  String get advance => 'Advance one day';
-
-  @override
-  String get week => 'Advance one week';
 
   @override
   String get history => 'Recent history';
@@ -133,10 +115,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get result => 'Application result';
-
-  @override
-  String get intro =>
-      'Every choice leaves a trace. Prepare, make time and follow the consequences.';
 
   @override
   String get slots => 'Career slots';
@@ -258,12 +236,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get expensesLabel => 'Monthly expenses';
 
   @override
-  String get characterLabel => 'Character';
-
-  @override
-  String get characterOrigin => 'Country of residence';
-
-  @override
   String get eventTag => 'NEW DEVELOPMENT';
 
   @override
@@ -282,4 +254,296 @@ class AppLocalizationsEn extends AppLocalizations {
   String because(int day, String choice) {
     return 'On day $day you chose “$choice”.';
   }
+
+  @override
+  String get focusEvent => 'Focused on work';
+
+  @override
+  String get familyEvent => 'Spent time with family';
+
+  @override
+  String get friendsEvent => 'Met friends';
+
+  @override
+  String get supportEvent => 'Your family sent support';
+
+  @override
+  String get raiseEvent => 'You got a raise';
+
+  @override
+  String get warningEvent => 'You received a performance warning';
+
+  @override
+  String get paperEvent => 'Document prepared';
+
+  @override
+  String get rejected => 'Fictional result: refused';
+
+  @override
+  String fileScore(int score) {
+    return 'file $score/100';
+  }
+
+  @override
+  String get howToPlay =>
+      'You do one thing a day. Complete your file, book an appointment and attend on the day. Move time with the buttons below.';
+
+  @override
+  String get adviceEvent => 'Something happened: choose an option above.';
+
+  @override
+  String get adviceAttend => 'Your appointment is today. Attend!';
+
+  @override
+  String get advicePlan => 'This application is closed. Plan another journey.';
+
+  @override
+  String get adviceRest => 'You are running on empty. Take a break.';
+
+  @override
+  String get adviceEarn => 'Money is short. Work overtime or wait for payday.';
+
+  @override
+  String advicePrepare(String paper) {
+    return 'Next document: $paper.';
+  }
+
+  @override
+  String get adviceTomorrow =>
+      'That is today\'s work done. Move to the next day.';
+
+  @override
+  String get adviceBook => 'Your file is strong. Book an appointment now.';
+
+  @override
+  String get adviceWait => 'All set. Move on to your appointment.';
+
+  @override
+  String get nothingToPrepare => 'No document can be prepared right now';
+
+  @override
+  String get focus => 'Focus on work';
+
+  @override
+  String get focusDetail => '−10 energy · +7 performance · +2 manager';
+
+  @override
+  String get familyTime => 'Spend time with family';
+
+  @override
+  String get familyDetail => '−30 budget · −8 stress · stronger family tie';
+
+  @override
+  String get friendTime => 'Meet friends';
+
+  @override
+  String get friendDetail => '−40 budget · −10 stress · stronger friendship';
+
+  @override
+  String get fileStrength => 'File strength';
+
+  @override
+  String thresholds(int approve, int retry) {
+    return '$approve+ approval · $retry+ second chance · below that refusal';
+  }
+
+  @override
+  String fileNote(int value) {
+    return 'Effect of events: $value';
+  }
+
+  @override
+  String onAppointmentDay(int value) {
+    return 'Expected strength on appointment day: $value/100';
+  }
+
+  @override
+  String get paperMissing => 'Missing';
+
+  @override
+  String get paperExpired => 'Expired';
+
+  @override
+  String paperValid(int day) {
+    return 'Ready · valid until day $day';
+  }
+
+  @override
+  String paperLapses(int day) {
+    return 'Expires before the appointment (day $day)';
+  }
+
+  @override
+  String validFor(int days) {
+    return 'valid $days days';
+  }
+
+  @override
+  String get prepareShort => 'Prepare';
+
+  @override
+  String get actedToday => 'You have used today. Move time forward.';
+
+  @override
+  String get payday => 'Payday';
+
+  @override
+  String get reviewDay => 'Work review';
+
+  @override
+  String get appointmentShort => 'Application appointment';
+
+  @override
+  String expiresEntry(String paper) {
+    return 'Expires: $paper';
+  }
+
+  @override
+  String get managerPending => 'Your manager will raise the leave';
+
+  @override
+  String choicePending(String choice) {
+    return 'Result of “$choice”';
+  }
+
+  @override
+  String get nextFourWeeks => 'The next four weeks';
+
+  @override
+  String get upcoming => 'Coming up';
+
+  @override
+  String get approvalsCount => 'Approved journeys';
+
+  @override
+  String get skills => 'Skills';
+
+  @override
+  String get workAndTies => 'Work and ties';
+
+  @override
+  String get performance => 'Work performance';
+
+  @override
+  String get performanceHint =>
+      '70+ with a good manager tie brings a raise every 60 days.';
+
+  @override
+  String get relationshipHint => 'A raise needs at least 60.';
+
+  @override
+  String get familyTie => 'Family';
+
+  @override
+  String get familyHint => 'At 75+ they help out on payday.';
+
+  @override
+  String get friendTie => 'Friends';
+
+  @override
+  String get friendHint => 'At 75+ your booking costs half.';
+
+  @override
+  String get milestones => 'Milestones';
+
+  @override
+  String get goalFirstPaper => 'Prepare your first document';
+
+  @override
+  String get goalFullFile => 'Reach a file strength of 100';
+
+  @override
+  String get goalFirstApproval => 'Get your first approval';
+
+  @override
+  String get goalRaise => 'Earn a raise';
+
+  @override
+  String get goalTies => 'Family and friends both 80+';
+
+  @override
+  String goalTraveller(int count) {
+    return '$count approved journeys';
+  }
+
+  @override
+  String get createCharacter => 'Make your character';
+
+  @override
+  String get startCareer => 'Start career';
+
+  @override
+  String get characterName => 'Name';
+
+  @override
+  String get appearance => 'Appearance';
+
+  @override
+  String get lookSkin => 'Skin';
+
+  @override
+  String get lookHair => 'Hair';
+
+  @override
+  String get lookHairColor => 'Hair colour';
+
+  @override
+  String get lookEyes => 'Eye colour';
+
+  @override
+  String get lookGlasses => 'Glasses';
+
+  @override
+  String get lookOutfit => 'Outfit';
+
+  @override
+  String pointsLeft(int count) {
+    return '$count points left';
+  }
+
+  @override
+  String get organisation => 'Organisation';
+
+  @override
+  String get organisationHint => 'Documents take less energy.';
+
+  @override
+  String get communication => 'Communication';
+
+  @override
+  String get communicationHint =>
+      'Ties grow faster and leave upsets your manager less.';
+
+  @override
+  String get stamina => 'Stamina';
+
+  @override
+  String get staminaHint => 'Breaks restore more energy.';
+
+  @override
+  String get tabOverview => 'Overview';
+
+  @override
+  String get tabFiles => 'Documents';
+
+  @override
+  String get tabCalendar => 'Calendar';
+
+  @override
+  String get tabLife => 'Character';
+
+  @override
+  String get skip => 'Next key day';
+
+  @override
+  String get dayShort => '+1 day';
+
+  @override
+  String get weekShort => '+1 week';
+
+  @override
+  String get familyEffect => 'Family';
+
+  @override
+  String get friendEffect => 'Friendship';
 }

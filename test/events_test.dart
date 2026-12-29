@@ -147,7 +147,7 @@ void main() {
           g.decide(switch (strategy) {
             0 => ActionId.earlyAppointment,
             1 => ActionId.overtime,
-            _ => ActionId.prepare,
+            _ => s.day.isEven ? ActionId.overtime : ActionId.prepare,
           }, 'd${s.day}');
           g.decide(ActionId.rest, 'r${s.day}');
           if (!g.advance()) {
@@ -186,7 +186,7 @@ void main() {
 
   test('version 3 saves migrate; bad event state is rejected', () {
     final old = SaveCodec.encode(GameState())
-        .replaceFirst('"version":4', '"version":3')
+        .replaceFirst('"version":5', '"version":3,"documents":0')
         .replaceFirst('"seed":1,', '')
         .replaceFirst('"activeEvent":null,', '');
     expect(SaveCodec.decode(old).seed, 1);

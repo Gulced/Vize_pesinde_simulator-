@@ -1,29 +1,22 @@
 {
   "@@locale": "tr",
   "title": "Vize Peşinde",
-  "subtitle": "Hareket hâlinde bir hayat",
   "fiction": "Kurgusal bir simülasyondur. Gerçek vize sonuçlarını öngörmez.",
   "day": "Gün",
   "balance": "Bütçe",
   "energy": "Enerji",
   "stress": "Stres",
-  "documents": "Belgeler",
+  "documents": "Dosya gücü",
   "relationship": "Yönetici ilişkisi",
   "leave": "İzin günü",
-  "destination": "SIRADAKİ DURAK",
-  "destinationName": "İtalya · Roma",
-  "goal": "İlk yolculuğuna hazırlan",
   "prepare": "Belgeleri hazırla",
-  "prepareDetail": "−100 bütçe · −10 enerji · +25 hazırlık",
   "overtime": "Fazla mesai yap",
-  "overtimeDetail": "+180 bütçe · −15 enerji · +8 stres",
+  "overtimeDetail": "+180 bütçe · −15 enerji · +8 stres · +3 performans",
   "rest": "Mola ver",
-  "restDetail": "+20 enerji · −10 stres",
+  "restDetail": "+{energy} enerji · −10 stres",
   "appointment": "Erken randevu al",
   "appointmentDetail": "−250 bütçe · −1 izin · 14 gün sonra randevu",
   "actions": "SEÇİMLERİN",
-  "advance": "Bir gün ilerle",
-  "week": "Bir hafta ilerle",
   "history": "Son gelişmeler",
   "none": "Henüz bir karar alınmadı.",
   "submit": "Randevuya katıl",
@@ -40,7 +33,6 @@
   "language": "English",
   "ready": "Randevun bugün. Zamanı ilerletmeden katıl.",
   "result": "Başvuru sonucu",
-  "intro": "Her seçimin bir izi var. Hazırlan, zaman yarat ve sonuçları takip et.",
   "slots": "Kariyer kayıtları",
   "slot": "Kayıt",
   "emptySlot": "Boş kayıt",
@@ -89,8 +81,6 @@
   "characterSelect": "Karakter seç",
   "incomeLabel": "Aylık gelir",
   "expensesLabel": "Aylık gider",
-  "characterLabel": "Karakter",
-  "characterOrigin": "Yaşadığı ülke",
   "eventTag": "YENİ GELİŞME",
   "eventWaiting": "Zaman, bir seçim yapana kadar durur.",
   "followUpHint": "İlerleyen günlerde bir yansıması olacak.",
@@ -106,5 +96,187 @@
         "type": "String"
       }
     }
-  }
+  },
+  "focusEvent": "İşe odaklanıldı",
+  "familyEvent": "Aileyle zaman geçirildi",
+  "friendsEvent": "Arkadaşlarla buluşuldu",
+  "supportEvent": "Ailen destek gönderdi",
+  "raiseEvent": "Zam aldın",
+  "warningEvent": "Performans uyarısı aldın",
+  "paperEvent": "Belge hazırlandı",
+  "rejected": "Kurgusal sonuç: ret",
+  "fileScore": "dosya {score}/100",
+  "@fileScore": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "howToPlay": "Her gün bir iş yaparsın. Dosyanı tamamla, randevu al, randevu günü katıl. Zamanı aşağıdan ilerlet.",
+  "adviceEvent": "Yeni bir gelişme var: yukarıdan bir seçim yap.",
+  "adviceAttend": "Randevun bugün. Katıl!",
+  "advicePlan": "Başvuru sonuçlandı. Yeni bir yolculuk planla.",
+  "adviceRest": "Enerjin çok düşük. Mola ver.",
+  "adviceEarn": "Bütçe yetmiyor. Fazla mesai yap veya maaş gününü bekle.",
+  "advicePrepare": "Sıradaki belge: {paper}.",
+  "@advicePrepare": {
+    "placeholders": {
+      "paper": {
+        "type": "String"
+      }
+    }
+  },
+  "adviceTomorrow": "Bugünlük hazırlık bitti. Sonraki güne geç.",
+  "adviceBook": "Dosyan güçlü. Şimdi randevu al.",
+  "adviceWait": "Her şey hazır. Randevu gününe ilerle.",
+  "nothingToPrepare": "Şu an hazırlanabilecek belge yok",
+  "focus": "İşine odaklan",
+  "focusDetail": "−10 enerji · +7 performans · +2 yönetici",
+  "familyTime": "Aileye zaman ayır",
+  "familyDetail": "−30 bütçe · −8 stres · aile bağı güçlenir",
+  "friendTime": "Arkadaşlarla buluş",
+  "friendDetail": "−40 bütçe · −10 stres · arkadaşlık güçlenir",
+  "fileStrength": "Dosya gücü",
+  "thresholds": "{approve}+ onay · {retry}+ ek belge hakkı · altı ret",
+  "@thresholds": {
+    "placeholders": {
+      "approve": {
+        "type": "int"
+      },
+      "retry": {
+        "type": "int"
+      }
+    }
+  },
+  "fileNote": "Olayların etkisi: {value}",
+  "@fileNote": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "onAppointmentDay": "Randevu günündeki tahmini güç: {value}/100",
+  "@onAppointmentDay": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "paperMissing": "Eksik",
+  "paperExpired": "Süresi doldu",
+  "paperValid": "Hazır · {day}. güne kadar geçerli",
+  "@paperValid": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "paperLapses": "Randevudan önce doluyor (gün {day})",
+  "@paperLapses": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "validFor": "{days} gün geçerli",
+  "@validFor": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "prepareShort": "Hazırla",
+  "actedToday": "Bugünkü işini yaptın. Yeni gün için zamanı ilerlet.",
+  "payday": "Maaş günü",
+  "reviewDay": "İş değerlendirmesi",
+  "appointmentShort": "Başvuru randevusu",
+  "expiresEntry": "Süresi doluyor: {paper}",
+  "@expiresEntry": {
+    "placeholders": {
+      "paper": {
+        "type": "String"
+      }
+    }
+  },
+  "managerPending": "Yönetici izin konusunu açacak",
+  "choicePending": "“{choice}” seçiminin yansıması",
+  "@choicePending": {
+    "placeholders": {
+      "choice": {
+        "type": "String"
+      }
+    }
+  },
+  "nextFourWeeks": "Önündeki dört hafta",
+  "upcoming": "Yaklaşanlar",
+  "approvalsCount": "Onaylanan yolculuk",
+  "skills": "Beceriler",
+  "workAndTies": "İş ve ilişkiler",
+  "performance": "İş performansı",
+  "performanceHint": "70+ ve iyi yönetici ilişkisi 60 günde bir zam getirir.",
+  "relationshipHint": "Zam için en az 60 gerekir.",
+  "familyTie": "Aile",
+  "familyHint": "75+ olursa maaş gününde destek gelir.",
+  "friendTie": "Arkadaşlar",
+  "friendHint": "75+ olursa konaklama yarı fiyat.",
+  "milestones": "Başarımlar",
+  "goalFirstPaper": "İlk belgeni hazırla",
+  "goalFullFile": "Dosyayı 100'e ulaştır",
+  "goalFirstApproval": "İlk onayını al",
+  "goalRaise": "Zam al",
+  "goalTies": "Aile ve arkadaşlık 80+",
+  "goalTraveller": "{count} onaylı yolculuk",
+  "@goalTraveller": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "createCharacter": "Karakterini düzenle",
+  "startCareer": "Kariyere başla",
+  "characterName": "İsim",
+  "appearance": "Görünüm",
+  "lookSkin": "Ten",
+  "lookHair": "Saç",
+  "lookHairColor": "Saç rengi",
+  "lookEyes": "Göz rengi",
+  "lookGlasses": "Gözlük",
+  "lookOutfit": "Kıyafet",
+  "pointsLeft": "{count} puan kaldı",
+  "@pointsLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "organisation": "Organizasyon",
+  "organisationHint": "Belge hazırlamak daha az enerji ister.",
+  "communication": "İletişim",
+  "communicationHint": "Bağlar hızlı güçlenir, izin tepkisi hafifler.",
+  "stamina": "Dayanıklılık",
+  "staminaHint": "Mola daha çok enerji verir.",
+  "tabOverview": "Genel",
+  "tabFiles": "Belgeler",
+  "tabCalendar": "Takvim",
+  "tabLife": "Karakter",
+  "skip": "Sonraki önemli gün",
+  "dayShort": "+1 gün",
+  "weekShort": "+1 hafta",
+  "@restDetail": {
+    "placeholders": {
+      "energy": {
+        "type": "int"
+      }
+    }
+  },
+  "familyEffect": "Aile",
+  "friendEffect": "Arkadaşlık"
 }

@@ -24,6 +24,9 @@ class EventCard extends StatelessWidget {
       'relationship': l.relationship,
       'leave': l.leave,
       'appointment': l.appointmentShift,
+      'family': l.familyEffect,
+      'friend': l.friendEffect,
+      'performance': l.performance,
     };
     if (effects.isEmpty) return l.noImmediateEffect;
     return [

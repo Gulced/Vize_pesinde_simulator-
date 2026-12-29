@@ -1,11 +1,20 @@
 import 'dart:convert';
 
+import 'documents.dart';
 import 'game.dart';
+import 'routes.dart';
 
 /// Versioned simulation state encoding; storage is managed by SaveRepository.
 class SaveCodec {
   static String encode(GameState s) => jsonEncode({
-    'version': 4,
+    'version': 5,
+    'papers': s.papers,
+    'fileNote': s.fileNote,
+    'performance': s.performance,
+    'family': s.family,
+    'friend': s.friend,
+    'traits': s.traits,
+    'look': s.look,
     'seed': s.seed,
     'activeEvent': s.activeEvent,
     'characterId': s.characterId,
@@ -17,7 +26,6 @@ class SaveCodec {
     'balance': s.balance,
     'stress': s.stress,
     'energy': s.energy,
-    'documents': s.documents,
     'relationship': s.relationship,
     'leave': s.leave,
     'appointmentDay': s.appointmentDay,
@@ -42,7 +50,7 @@ class SaveCodec {
   static GameState decode(String json) {
     final data = jsonDecode(json);
     if (data is! Map<String, dynamic> ||
-        !const [1, 2, 3, 4].contains(data['version'])) {
+        !const [1, 2, 3, 4, 5].contains(data['version'])) {
       throw const FormatException('Unsupported save version');
     }
     int number(String key, {int? min, int? max}) {
@@ -66,7 +74,6 @@ class SaveCodec {
       ..balance = number('balance')
       ..stress = number('stress', min: 0, max: 100)
       ..energy = number('energy', min: 0, max: 100)
-      ..documents = number('documents', min: 0, max: 100)
       ..relationship = number('relationship', min: 0, max: 100)
       ..leave = number('leave', min: 0)
       ..applied = flag('applied')
@@ -77,6 +84,48 @@ class SaveCodec {
         throw const FormatException('Invalid route');
       }
       s.routeId = routeId;
+    }
+    if (data['version'] >= 5) {
+      s.fileNote = number('fileNote', min: -30, max: 20);
+      s.performance = number('performance', min: 0, max: 100);
+      s.family = number('family', min: 0, max: 100);
+      s.friend = number('friend', min: 0, max: 100);
+      final papers = data['papers'];
+      if (papers is! Map ||
+          papers.entries.any(
+            (e) =>
+                DocumentDefinition.find(e.key as String) == null ||
+                e.value is! int ||
+                e.value < 1 ||
+                e.value > s.day,
+          )) {
+        throw const FormatException('Invalid papers');
+      }
+      s.papers.addAll(papers.cast<String, int>());
+      void merge(String key, Map<String, int> target) {
+        final values = data[key];
+        if (values is! Map ||
+            values.entries.any(
+              (e) =>
+                  !target.containsKey(e.key) ||
+                  e.value is! int ||
+                  e.value < 0 ||
+                  e.value > 9,
+            )) {
+          throw FormatException('Invalid $key');
+        }
+        target.addAll(values.cast<String, int>());
+      }
+
+      merge('traits', s.traits);
+      merge('look', s.look);
+    } else {
+      // Older saves stored one readiness number; turn it into whole papers.
+      final percent = number('documents', min: 0, max: 100);
+      final required = RouteDefinition.basicPapers;
+      for (final id in required.take(percent * required.length ~/ 100)) {
+        s.papers[id] = s.day;
+      }
     }
     if (data['version'] >= 4) {
       s.seed = number('seed', min: 1, max: 2147483646);

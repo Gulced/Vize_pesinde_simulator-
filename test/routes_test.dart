@@ -35,26 +35,27 @@ void main() {
       for (var i = 0; i < 14; i++) {
         game.advance();
       }
-      expect(game.submit(), 'moreDocuments');
+      expect(game.submit(), 'rejected');
       final balance = game.state.balance;
       expect(game.beginJourney(catalog.find('japan')), isTrue);
       expect(game.state.balance, balance);
       expect(game.state.routeId, 'japan');
       expect(game.state.appointmentDay, isNull);
       expect(game.state.applied, isFalse);
-      expect(game.state.history.any((e) => e.key == 'moreDocuments'), isTrue);
+      expect(game.state.history.any((e) => e.key == 'rejected'), isTrue);
       expect(game.state.history.last.key, 'journey:japan');
       expect(game.decide(ActionId.earlyAppointment, 'second'), isTrue);
       expect(game.state.appointmentDay, game.state.day + 21);
       final restored = SaveCodec.decode(SaveCodec.encode(game.state));
       expect(restored.routeId, 'japan');
-      expect(restored.history.any((e) => e.key == 'moreDocuments'), isTrue);
+      expect(restored.history.any((e) => e.key == 'rejected'), isTrue);
     },
   );
   test('version 1 save migrates to Italy', () {
     final data =
         jsonDecode(SaveCodec.encode(GameState())) as Map<String, dynamic>;
     data['version'] = 1;
+    data['documents'] = 0;
     data.remove('routeId');
     expect(SaveCodec.decode(jsonEncode(data)).routeId, 'italy');
   });

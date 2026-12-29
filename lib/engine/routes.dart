@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import 'documents.dart';
+
 /// Fictional gameplay route parameters, never real visa statistics.
 class RouteDefinition {
   const RouteDefinition({
@@ -12,7 +14,17 @@ class RouteDefinition {
     required this.fee,
     required this.waitDays,
     required this.metrics,
+    this.papers = basicPapers,
   });
+  final List<String> papers;
+  static const basicPapers = [
+    'passport',
+    'photo',
+    'form',
+    'work',
+    'bank',
+    'insurance',
+  ];
   final String id, tr, en, cityTr, cityEn, flag;
   final int fee, waitDays;
   final Map<String, int> metrics;
@@ -54,7 +66,15 @@ class RouteDefinition {
       return v;
     }
 
+    final papers = json['papers'];
+    if (papers is! List ||
+        papers.isEmpty ||
+        papers.any((p) => p is! String || DocumentDefinition.find(p) == null)) {
+      throw const FormatException('Invalid papers');
+    }
+
     return RouteDefinition(
+      papers: List.unmodifiable(papers.cast<String>()),
       id: string('id'),
       tr: string('tr'),
       en: string('en'),

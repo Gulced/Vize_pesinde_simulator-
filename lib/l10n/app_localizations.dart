@@ -104,12 +104,6 @@ abstract class AppLocalizations {
   /// **'Visa Quest'**
   String get title;
 
-  /// No description provided for @subtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'A life in motion'**
-  String get subtitle;
-
   /// No description provided for @fiction.
   ///
   /// In en, this message translates to:
@@ -143,7 +137,7 @@ abstract class AppLocalizations {
   /// No description provided for @documents.
   ///
   /// In en, this message translates to:
-  /// **'Documents'**
+  /// **'File strength'**
   String get documents;
 
   /// No description provided for @relationship.
@@ -158,35 +152,11 @@ abstract class AppLocalizations {
   /// **'Leave days'**
   String get leave;
 
-  /// No description provided for @destination.
-  ///
-  /// In en, this message translates to:
-  /// **'NEXT DESTINATION'**
-  String get destination;
-
-  /// No description provided for @destinationName.
-  ///
-  /// In en, this message translates to:
-  /// **'Italy · Rome'**
-  String get destinationName;
-
-  /// No description provided for @goal.
-  ///
-  /// In en, this message translates to:
-  /// **'Prepare for your first journey'**
-  String get goal;
-
   /// No description provided for @prepare.
   ///
   /// In en, this message translates to:
   /// **'Prepare documents'**
   String get prepare;
-
-  /// No description provided for @prepareDetail.
-  ///
-  /// In en, this message translates to:
-  /// **'−100 budget · −10 energy · +25 preparation'**
-  String get prepareDetail;
 
   /// No description provided for @overtime.
   ///
@@ -197,7 +167,7 @@ abstract class AppLocalizations {
   /// No description provided for @overtimeDetail.
   ///
   /// In en, this message translates to:
-  /// **'+180 budget · −15 energy · +8 stress'**
+  /// **'+180 budget · −15 energy · +8 stress · +3 performance'**
   String get overtimeDetail;
 
   /// No description provided for @rest.
@@ -209,8 +179,8 @@ abstract class AppLocalizations {
   /// No description provided for @restDetail.
   ///
   /// In en, this message translates to:
-  /// **'+20 energy · −10 stress'**
-  String get restDetail;
+  /// **'+{energy} energy · −10 stress'**
+  String restDetail(int energy);
 
   /// No description provided for @appointment.
   ///
@@ -229,18 +199,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'YOUR CHOICES'**
   String get actions;
-
-  /// No description provided for @advance.
-  ///
-  /// In en, this message translates to:
-  /// **'Advance one day'**
-  String get advance;
-
-  /// No description provided for @week.
-  ///
-  /// In en, this message translates to:
-  /// **'Advance one week'**
-  String get week;
 
   /// No description provided for @history.
   ///
@@ -337,12 +295,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Application result'**
   String get result;
-
-  /// No description provided for @intro.
-  ///
-  /// In en, this message translates to:
-  /// **'Every choice leaves a trace. Prepare, make time and follow the consequences.'**
-  String get intro;
 
   /// No description provided for @slots.
   ///
@@ -572,18 +524,6 @@ abstract class AppLocalizations {
   /// **'Monthly expenses'**
   String get expensesLabel;
 
-  /// No description provided for @characterLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Character'**
-  String get characterLabel;
-
-  /// No description provided for @characterOrigin.
-  ///
-  /// In en, this message translates to:
-  /// **'Country of residence'**
-  String get characterOrigin;
-
   /// No description provided for @eventTag.
   ///
   /// In en, this message translates to:
@@ -619,6 +559,534 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'On day {day} you chose “{choice}”.'**
   String because(int day, String choice);
+
+  /// No description provided for @focusEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'Focused on work'**
+  String get focusEvent;
+
+  /// No description provided for @familyEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'Spent time with family'**
+  String get familyEvent;
+
+  /// No description provided for @friendsEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'Met friends'**
+  String get friendsEvent;
+
+  /// No description provided for @supportEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'Your family sent support'**
+  String get supportEvent;
+
+  /// No description provided for @raiseEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'You got a raise'**
+  String get raiseEvent;
+
+  /// No description provided for @warningEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'You received a performance warning'**
+  String get warningEvent;
+
+  /// No description provided for @paperEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'Document prepared'**
+  String get paperEvent;
+
+  /// No description provided for @rejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Fictional result: refused'**
+  String get rejected;
+
+  /// No description provided for @fileScore.
+  ///
+  /// In en, this message translates to:
+  /// **'file {score}/100'**
+  String fileScore(int score);
+
+  /// No description provided for @howToPlay.
+  ///
+  /// In en, this message translates to:
+  /// **'You do one thing a day. Complete your file, book an appointment and attend on the day. Move time with the buttons below.'**
+  String get howToPlay;
+
+  /// No description provided for @adviceEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'Something happened: choose an option above.'**
+  String get adviceEvent;
+
+  /// No description provided for @adviceAttend.
+  ///
+  /// In en, this message translates to:
+  /// **'Your appointment is today. Attend!'**
+  String get adviceAttend;
+
+  /// No description provided for @advicePlan.
+  ///
+  /// In en, this message translates to:
+  /// **'This application is closed. Plan another journey.'**
+  String get advicePlan;
+
+  /// No description provided for @adviceRest.
+  ///
+  /// In en, this message translates to:
+  /// **'You are running on empty. Take a break.'**
+  String get adviceRest;
+
+  /// No description provided for @adviceEarn.
+  ///
+  /// In en, this message translates to:
+  /// **'Money is short. Work overtime or wait for payday.'**
+  String get adviceEarn;
+
+  /// No description provided for @advicePrepare.
+  ///
+  /// In en, this message translates to:
+  /// **'Next document: {paper}.'**
+  String advicePrepare(String paper);
+
+  /// No description provided for @adviceTomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'That is today\'s work done. Move to the next day.'**
+  String get adviceTomorrow;
+
+  /// No description provided for @adviceBook.
+  ///
+  /// In en, this message translates to:
+  /// **'Your file is strong. Book an appointment now.'**
+  String get adviceBook;
+
+  /// No description provided for @adviceWait.
+  ///
+  /// In en, this message translates to:
+  /// **'All set. Move on to your appointment.'**
+  String get adviceWait;
+
+  /// No description provided for @nothingToPrepare.
+  ///
+  /// In en, this message translates to:
+  /// **'No document can be prepared right now'**
+  String get nothingToPrepare;
+
+  /// No description provided for @focus.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus on work'**
+  String get focus;
+
+  /// No description provided for @focusDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'−10 energy · +7 performance · +2 manager'**
+  String get focusDetail;
+
+  /// No description provided for @familyTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Spend time with family'**
+  String get familyTime;
+
+  /// No description provided for @familyDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'−30 budget · −8 stress · stronger family tie'**
+  String get familyDetail;
+
+  /// No description provided for @friendTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Meet friends'**
+  String get friendTime;
+
+  /// No description provided for @friendDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'−40 budget · −10 stress · stronger friendship'**
+  String get friendDetail;
+
+  /// No description provided for @fileStrength.
+  ///
+  /// In en, this message translates to:
+  /// **'File strength'**
+  String get fileStrength;
+
+  /// No description provided for @thresholds.
+  ///
+  /// In en, this message translates to:
+  /// **'{approve}+ approval · {retry}+ second chance · below that refusal'**
+  String thresholds(int approve, int retry);
+
+  /// No description provided for @fileNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Effect of events: {value}'**
+  String fileNote(int value);
+
+  /// No description provided for @onAppointmentDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected strength on appointment day: {value}/100'**
+  String onAppointmentDay(int value);
+
+  /// No description provided for @paperMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Missing'**
+  String get paperMissing;
+
+  /// No description provided for @paperExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get paperExpired;
+
+  /// No description provided for @paperValid.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready · valid until day {day}'**
+  String paperValid(int day);
+
+  /// No description provided for @paperLapses.
+  ///
+  /// In en, this message translates to:
+  /// **'Expires before the appointment (day {day})'**
+  String paperLapses(int day);
+
+  /// No description provided for @validFor.
+  ///
+  /// In en, this message translates to:
+  /// **'valid {days} days'**
+  String validFor(int days);
+
+  /// No description provided for @prepareShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepare'**
+  String get prepareShort;
+
+  /// No description provided for @actedToday.
+  ///
+  /// In en, this message translates to:
+  /// **'You have used today. Move time forward.'**
+  String get actedToday;
+
+  /// No description provided for @payday.
+  ///
+  /// In en, this message translates to:
+  /// **'Payday'**
+  String get payday;
+
+  /// No description provided for @reviewDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Work review'**
+  String get reviewDay;
+
+  /// No description provided for @appointmentShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Application appointment'**
+  String get appointmentShort;
+
+  /// No description provided for @expiresEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Expires: {paper}'**
+  String expiresEntry(String paper);
+
+  /// No description provided for @managerPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Your manager will raise the leave'**
+  String get managerPending;
+
+  /// No description provided for @choicePending.
+  ///
+  /// In en, this message translates to:
+  /// **'Result of “{choice}”'**
+  String choicePending(String choice);
+
+  /// No description provided for @nextFourWeeks.
+  ///
+  /// In en, this message translates to:
+  /// **'The next four weeks'**
+  String get nextFourWeeks;
+
+  /// No description provided for @upcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming up'**
+  String get upcoming;
+
+  /// No description provided for @approvalsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved journeys'**
+  String get approvalsCount;
+
+  /// No description provided for @skills.
+  ///
+  /// In en, this message translates to:
+  /// **'Skills'**
+  String get skills;
+
+  /// No description provided for @workAndTies.
+  ///
+  /// In en, this message translates to:
+  /// **'Work and ties'**
+  String get workAndTies;
+
+  /// No description provided for @performance.
+  ///
+  /// In en, this message translates to:
+  /// **'Work performance'**
+  String get performance;
+
+  /// No description provided for @performanceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'70+ with a good manager tie brings a raise every 60 days.'**
+  String get performanceHint;
+
+  /// No description provided for @relationshipHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A raise needs at least 60.'**
+  String get relationshipHint;
+
+  /// No description provided for @familyTie.
+  ///
+  /// In en, this message translates to:
+  /// **'Family'**
+  String get familyTie;
+
+  /// No description provided for @familyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'At 75+ they help out on payday.'**
+  String get familyHint;
+
+  /// No description provided for @friendTie.
+  ///
+  /// In en, this message translates to:
+  /// **'Friends'**
+  String get friendTie;
+
+  /// No description provided for @friendHint.
+  ///
+  /// In en, this message translates to:
+  /// **'At 75+ your booking costs half.'**
+  String get friendHint;
+
+  /// No description provided for @milestones.
+  ///
+  /// In en, this message translates to:
+  /// **'Milestones'**
+  String get milestones;
+
+  /// No description provided for @goalFirstPaper.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepare your first document'**
+  String get goalFirstPaper;
+
+  /// No description provided for @goalFullFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Reach a file strength of 100'**
+  String get goalFullFile;
+
+  /// No description provided for @goalFirstApproval.
+  ///
+  /// In en, this message translates to:
+  /// **'Get your first approval'**
+  String get goalFirstApproval;
+
+  /// No description provided for @goalRaise.
+  ///
+  /// In en, this message translates to:
+  /// **'Earn a raise'**
+  String get goalRaise;
+
+  /// No description provided for @goalTies.
+  ///
+  /// In en, this message translates to:
+  /// **'Family and friends both 80+'**
+  String get goalTies;
+
+  /// No description provided for @goalTraveller.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} approved journeys'**
+  String goalTraveller(int count);
+
+  /// No description provided for @createCharacter.
+  ///
+  /// In en, this message translates to:
+  /// **'Make your character'**
+  String get createCharacter;
+
+  /// No description provided for @startCareer.
+  ///
+  /// In en, this message translates to:
+  /// **'Start career'**
+  String get startCareer;
+
+  /// No description provided for @characterName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get characterName;
+
+  /// No description provided for @appearance.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get appearance;
+
+  /// No description provided for @lookSkin.
+  ///
+  /// In en, this message translates to:
+  /// **'Skin'**
+  String get lookSkin;
+
+  /// No description provided for @lookHair.
+  ///
+  /// In en, this message translates to:
+  /// **'Hair'**
+  String get lookHair;
+
+  /// No description provided for @lookHairColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Hair colour'**
+  String get lookHairColor;
+
+  /// No description provided for @lookEyes.
+  ///
+  /// In en, this message translates to:
+  /// **'Eye colour'**
+  String get lookEyes;
+
+  /// No description provided for @lookGlasses.
+  ///
+  /// In en, this message translates to:
+  /// **'Glasses'**
+  String get lookGlasses;
+
+  /// No description provided for @lookOutfit.
+  ///
+  /// In en, this message translates to:
+  /// **'Outfit'**
+  String get lookOutfit;
+
+  /// No description provided for @pointsLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} points left'**
+  String pointsLeft(int count);
+
+  /// No description provided for @organisation.
+  ///
+  /// In en, this message translates to:
+  /// **'Organisation'**
+  String get organisation;
+
+  /// No description provided for @organisationHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Documents take less energy.'**
+  String get organisationHint;
+
+  /// No description provided for @communication.
+  ///
+  /// In en, this message translates to:
+  /// **'Communication'**
+  String get communication;
+
+  /// No description provided for @communicationHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Ties grow faster and leave upsets your manager less.'**
+  String get communicationHint;
+
+  /// No description provided for @stamina.
+  ///
+  /// In en, this message translates to:
+  /// **'Stamina'**
+  String get stamina;
+
+  /// No description provided for @staminaHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Breaks restore more energy.'**
+  String get staminaHint;
+
+  /// No description provided for @tabOverview.
+  ///
+  /// In en, this message translates to:
+  /// **'Overview'**
+  String get tabOverview;
+
+  /// No description provided for @tabFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Documents'**
+  String get tabFiles;
+
+  /// No description provided for @tabCalendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar'**
+  String get tabCalendar;
+
+  /// No description provided for @tabLife.
+  ///
+  /// In en, this message translates to:
+  /// **'Character'**
+  String get tabLife;
+
+  /// No description provided for @skip.
+  ///
+  /// In en, this message translates to:
+  /// **'Next key day'**
+  String get skip;
+
+  /// No description provided for @dayShort.
+  ///
+  /// In en, this message translates to:
+  /// **'+1 day'**
+  String get dayShort;
+
+  /// No description provided for @weekShort.
+  ///
+  /// In en, this message translates to:
+  /// **'+1 week'**
+  String get weekShort;
+
+  /// No description provided for @familyEffect.
+  ///
+  /// In en, this message translates to:
+  /// **'Family'**
+  String get familyEffect;
+
+  /// No description provided for @friendEffect.
+  ///
+  /// In en, this message translates to:
+  /// **'Friendship'**
+  String get friendEffect;
 }
 
 class _AppLocalizationsDelegate

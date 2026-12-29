@@ -26,6 +26,9 @@ const effectKeys = {
   'relationship',
   'leave',
   'appointment',
+  'family',
+  'friend',
+  'performance',
 };
 
 const _conditionKeys = {
@@ -38,7 +41,14 @@ const _conditionKeys = {
   'maxDocuments',
   'minRelationship',
   'maxRelationship',
+  'minFamily',
+  'maxFamily',
+  'minFriend',
+  'maxFriend',
+  'minPerformance',
   'appointment',
+  'route',
+  'after',
 };
 
 Effects _effects(Object? data) {
@@ -133,7 +143,11 @@ class EventDefinition {
         when.entries.any(
           (e) =>
               !_conditionKeys.contains(e.key) ||
-              (e.key == 'appointment' ? e.value is! bool : e.value is! int),
+              switch (e.key) {
+                'appointment' => e.value is! bool,
+                'route' || 'after' => e.value is! String,
+                _ => e.value is! int,
+              },
         )) {
       throw const FormatException('Invalid conditions');
     }

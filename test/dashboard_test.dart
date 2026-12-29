@@ -38,16 +38,19 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Priya'));
     await tester.pumpAndSettle();
+    await tester.tap(find.text('Kariyere başla'));
+    await tester.pumpAndSettle();
     expect(find.textContaining('Japonya · Tokyo'), findsOneWidget);
-    await tester.scrollUntilVisible(find.text('Priya · Araştırmacı'), 250);
-    expect(find.text('Priya · Araştırmacı'), findsOneWidget);
     expect(store.values['visa_quest.slot.1'], contains('"routeId":"japan"'));
-    await tester.scrollUntilVisible(find.text('Erken randevu al'), 300);
+    await tester.scrollUntilVisible(find.text('Erken randevu al'), 200);
     await tester.pumpAndSettle();
     expect(
       find.text('−330 bütçe · −1 izin · 21 gün sonra randevu'),
       findsOneWidget,
     );
+    await tester.tap(find.text('Karakter'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Araştırmacı'), findsOneWidget);
   });
   testWidgets('failed save preserves state and retry succeeds', (tester) async {
     final store = FailingStore();
@@ -59,13 +62,11 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Belgeleri hazırla'));
     await tester.pumpAndSettle();
-    await tester.drag(find.byType(ListView), const Offset(0, 1000));
-    await tester.pumpAndSettle();
     expect(find.text('Tekrar dene'), findsOneWidget);
     store.fail = false;
     await tester.tap(find.text('Tekrar dene'));
     await tester.pumpAndSettle();
-    expect(store.values['visa_quest.slot.1'], contains('"documents":25'));
+    expect(store.values['visa_quest.slot.1'], contains('"passport":1'));
   });
 
   testWidgets('autosave reloads after a new app instance', (tester) async {
@@ -83,7 +84,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Belgeleri hazırla'));
     await tester.pumpAndSettle();
-    expect(store.values['visa_quest.slot.1'], contains('"documents":25'));
+    expect(store.values['visa_quest.slot.1'], contains('"passport":1'));
     await tester.pumpWidget(
       VisaQuest(
         key: const ValueKey('second'),
@@ -93,9 +94,8 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text('Belgeler · 25%'), findsOneWidget);
-    await tester.scrollUntilVisible(find.text('1700'), 200);
-    expect(find.text('1700'), findsOneWidget);
+    expect(find.text('Dosya gücü · 17%'), findsOneWidget);
+    expect(find.text('1710'), findsOneWidget);
   });
 
   for (final size in [const Size(320, 568), const Size(1024, 768)]) {

@@ -1,29 +1,22 @@
 {
   "@@locale": "en",
   "title": "Visa Quest",
-  "subtitle": "A life in motion",
   "fiction": "A fictional simulation. It does not predict real visa decisions.",
   "day": "Day",
   "balance": "Budget",
   "energy": "Energy",
   "stress": "Stress",
-  "documents": "Documents",
+  "documents": "File strength",
   "relationship": "Manager relationship",
   "leave": "Leave days",
-  "destination": "NEXT DESTINATION",
-  "destinationName": "Italy · Rome",
-  "goal": "Prepare for your first journey",
   "prepare": "Prepare documents",
-  "prepareDetail": "−100 budget · −10 energy · +25 preparation",
   "overtime": "Work overtime",
-  "overtimeDetail": "+180 budget · −15 energy · +8 stress",
+  "overtimeDetail": "+180 budget · −15 energy · +8 stress · +3 performance",
   "rest": "Take a break",
-  "restDetail": "+20 energy · −10 stress",
+  "restDetail": "+{energy} energy · −10 stress",
   "appointment": "Book an earlier appointment",
   "appointmentDetail": "−250 budget · −1 leave · appointment in 14 days",
   "actions": "YOUR CHOICES",
-  "advance": "Advance one day",
-  "week": "Advance one week",
   "history": "Recent history",
   "none": "No decisions yet.",
   "submit": "Attend appointment",
@@ -40,7 +33,6 @@
   "language": "Türkçe",
   "ready": "Your appointment is today. Attend before time can advance.",
   "result": "Application result",
-  "intro": "Every choice leaves a trace. Prepare, make time and follow the consequences.",
   "slots": "Career slots",
   "slot": "Slot",
   "emptySlot": "Empty slot",
@@ -89,8 +81,6 @@
   "characterSelect": "Choose a character",
   "incomeLabel": "Monthly income",
   "expensesLabel": "Monthly expenses",
-  "characterLabel": "Character",
-  "characterOrigin": "Country of residence",
   "eventTag": "NEW DEVELOPMENT",
   "eventWaiting": "Time is paused until you choose.",
   "followUpHint": "This will have a consequence later.",
@@ -106,5 +96,187 @@
         "type": "String"
       }
     }
-  }
+  },
+  "focusEvent": "Focused on work",
+  "familyEvent": "Spent time with family",
+  "friendsEvent": "Met friends",
+  "supportEvent": "Your family sent support",
+  "raiseEvent": "You got a raise",
+  "warningEvent": "You received a performance warning",
+  "paperEvent": "Document prepared",
+  "rejected": "Fictional result: refused",
+  "fileScore": "file {score}/100",
+  "@fileScore": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "howToPlay": "You do one thing a day. Complete your file, book an appointment and attend on the day. Move time with the buttons below.",
+  "adviceEvent": "Something happened: choose an option above.",
+  "adviceAttend": "Your appointment is today. Attend!",
+  "advicePlan": "This application is closed. Plan another journey.",
+  "adviceRest": "You are running on empty. Take a break.",
+  "adviceEarn": "Money is short. Work overtime or wait for payday.",
+  "advicePrepare": "Next document: {paper}.",
+  "@advicePrepare": {
+    "placeholders": {
+      "paper": {
+        "type": "String"
+      }
+    }
+  },
+  "adviceTomorrow": "That is today's work done. Move to the next day.",
+  "adviceBook": "Your file is strong. Book an appointment now.",
+  "adviceWait": "All set. Move on to your appointment.",
+  "nothingToPrepare": "No document can be prepared right now",
+  "focus": "Focus on work",
+  "focusDetail": "−10 energy · +7 performance · +2 manager",
+  "familyTime": "Spend time with family",
+  "familyDetail": "−30 budget · −8 stress · stronger family tie",
+  "friendTime": "Meet friends",
+  "friendDetail": "−40 budget · −10 stress · stronger friendship",
+  "fileStrength": "File strength",
+  "thresholds": "{approve}+ approval · {retry}+ second chance · below that refusal",
+  "@thresholds": {
+    "placeholders": {
+      "approve": {
+        "type": "int"
+      },
+      "retry": {
+        "type": "int"
+      }
+    }
+  },
+  "fileNote": "Effect of events: {value}",
+  "@fileNote": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "onAppointmentDay": "Expected strength on appointment day: {value}/100",
+  "@onAppointmentDay": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "paperMissing": "Missing",
+  "paperExpired": "Expired",
+  "paperValid": "Ready · valid until day {day}",
+  "@paperValid": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "paperLapses": "Expires before the appointment (day {day})",
+  "@paperLapses": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "validFor": "valid {days} days",
+  "@validFor": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "prepareShort": "Prepare",
+  "actedToday": "You have used today. Move time forward.",
+  "payday": "Payday",
+  "reviewDay": "Work review",
+  "appointmentShort": "Application appointment",
+  "expiresEntry": "Expires: {paper}",
+  "@expiresEntry": {
+    "placeholders": {
+      "paper": {
+        "type": "String"
+      }
+    }
+  },
+  "managerPending": "Your manager will raise the leave",
+  "choicePending": "Result of “{choice}”",
+  "@choicePending": {
+    "placeholders": {
+      "choice": {
+        "type": "String"
+      }
+    }
+  },
+  "nextFourWeeks": "The next four weeks",
+  "upcoming": "Coming up",
+  "approvalsCount": "Approved journeys",
+  "skills": "Skills",
+  "workAndTies": "Work and ties",
+  "performance": "Work performance",
+  "performanceHint": "70+ with a good manager tie brings a raise every 60 days.",
+  "relationshipHint": "A raise needs at least 60.",
+  "familyTie": "Family",
+  "familyHint": "At 75+ they help out on payday.",
+  "friendTie": "Friends",
+  "friendHint": "At 75+ your booking costs half.",
+  "milestones": "Milestones",
+  "goalFirstPaper": "Prepare your first document",
+  "goalFullFile": "Reach a file strength of 100",
+  "goalFirstApproval": "Get your first approval",
+  "goalRaise": "Earn a raise",
+  "goalTies": "Family and friends both 80+",
+  "goalTraveller": "{count} approved journeys",
+  "@goalTraveller": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "createCharacter": "Make your character",
+  "startCareer": "Start career",
+  "characterName": "Name",
+  "appearance": "Appearance",
+  "lookSkin": "Skin",
+  "lookHair": "Hair",
+  "lookHairColor": "Hair colour",
+  "lookEyes": "Eye colour",
+  "lookGlasses": "Glasses",
+  "lookOutfit": "Outfit",
+  "pointsLeft": "{count} points left",
+  "@pointsLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "organisation": "Organisation",
+  "organisationHint": "Documents take less energy.",
+  "communication": "Communication",
+  "communicationHint": "Ties grow faster and leave upsets your manager less.",
+  "stamina": "Stamina",
+  "staminaHint": "Breaks restore more energy.",
+  "tabOverview": "Overview",
+  "tabFiles": "Documents",
+  "tabCalendar": "Calendar",
+  "tabLife": "Character",
+  "skip": "Next key day",
+  "dayShort": "+1 day",
+  "weekShort": "+1 week",
+  "@restDetail": {
+    "placeholders": {
+      "energy": {
+        "type": "int"
+      }
+    }
+  },
+  "familyEffect": "Family",
+  "friendEffect": "Friendship"
 }

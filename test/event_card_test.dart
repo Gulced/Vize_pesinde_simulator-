@@ -52,6 +52,8 @@ void main() {
       expect(saved.activeEvent, isNull);
       expect(saved.energy, 60);
       expect(saved.pending.single.eventId, 'extra_project');
+      await tester.tap(find.text('Character'));
+      await tester.pumpAndSettle();
       await tester.scrollUntilVisible(
         find.textContaining('An extra project: Take it on'),
         300,
@@ -112,9 +114,9 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(find.text('Bir hafta ilerle'), 300);
+    await tester.drag(find.byType(ListView), const Offset(0, -500));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Bir hafta ilerle'));
+    await tester.tap(find.text('+1 hafta'));
     await tester.pumpAndSettle();
     final position = tester
         .state<ScrollableState>(find.byType(Scrollable).first)

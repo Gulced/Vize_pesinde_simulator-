@@ -36,6 +36,7 @@ void main() {
   test('version 2 records migrate with default character economics', () {
     final d = jsonDecode(SaveCodec.encode(GameState())) as Map<String, dynamic>;
     d['version'] = 2;
+    d['documents'] = 0;
     for (final k in [
       'characterId',
       'characterName',

@@ -13,9 +13,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get title => 'Vize Peşinde';
 
   @override
-  String get subtitle => 'Hareket hâlinde bir hayat';
-
-  @override
   String get fiction =>
       'Kurgusal bir simülasyondur. Gerçek vize sonuçlarını öngörmez.';
 
@@ -32,7 +29,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get stress => 'Stres';
 
   @override
-  String get documents => 'Belgeler';
+  String get documents => 'Dosya gücü';
 
   @override
   String get relationship => 'Yönetici ilişkisi';
@@ -41,31 +38,22 @@ class AppLocalizationsTr extends AppLocalizations {
   String get leave => 'İzin günü';
 
   @override
-  String get destination => 'SIRADAKİ DURAK';
-
-  @override
-  String get destinationName => 'İtalya · Roma';
-
-  @override
-  String get goal => 'İlk yolculuğuna hazırlan';
-
-  @override
   String get prepare => 'Belgeleri hazırla';
-
-  @override
-  String get prepareDetail => '−100 bütçe · −10 enerji · +25 hazırlık';
 
   @override
   String get overtime => 'Fazla mesai yap';
 
   @override
-  String get overtimeDetail => '+180 bütçe · −15 enerji · +8 stres';
+  String get overtimeDetail =>
+      '+180 bütçe · −15 enerji · +8 stres · +3 performans';
 
   @override
   String get rest => 'Mola ver';
 
   @override
-  String get restDetail => '+20 enerji · −10 stres';
+  String restDetail(int energy) {
+    return '+$energy enerji · −10 stres';
+  }
 
   @override
   String get appointment => 'Erken randevu al';
@@ -75,12 +63,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get actions => 'SEÇİMLERİN';
-
-  @override
-  String get advance => 'Bir gün ilerle';
-
-  @override
-  String get week => 'Bir hafta ilerle';
 
   @override
   String get history => 'Son gelişmeler';
@@ -129,10 +111,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get result => 'Başvuru sonucu';
-
-  @override
-  String get intro =>
-      'Her seçimin bir izi var. Hazırlan, zaman yarat ve sonuçları takip et.';
 
   @override
   String get slots => 'Kariyer kayıtları';
@@ -253,12 +231,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get expensesLabel => 'Aylık gider';
 
   @override
-  String get characterLabel => 'Karakter';
-
-  @override
-  String get characterOrigin => 'Yaşadığı ülke';
-
-  @override
   String get eventTag => 'YENİ GELİŞME';
 
   @override
@@ -277,4 +249,297 @@ class AppLocalizationsTr extends AppLocalizations {
   String because(int day, String choice) {
     return '$day. günde “$choice” seçimini yapmıştın.';
   }
+
+  @override
+  String get focusEvent => 'İşe odaklanıldı';
+
+  @override
+  String get familyEvent => 'Aileyle zaman geçirildi';
+
+  @override
+  String get friendsEvent => 'Arkadaşlarla buluşuldu';
+
+  @override
+  String get supportEvent => 'Ailen destek gönderdi';
+
+  @override
+  String get raiseEvent => 'Zam aldın';
+
+  @override
+  String get warningEvent => 'Performans uyarısı aldın';
+
+  @override
+  String get paperEvent => 'Belge hazırlandı';
+
+  @override
+  String get rejected => 'Kurgusal sonuç: ret';
+
+  @override
+  String fileScore(int score) {
+    return 'dosya $score/100';
+  }
+
+  @override
+  String get howToPlay =>
+      'Her gün bir iş yaparsın. Dosyanı tamamla, randevu al, randevu günü katıl. Zamanı aşağıdan ilerlet.';
+
+  @override
+  String get adviceEvent => 'Yeni bir gelişme var: yukarıdan bir seçim yap.';
+
+  @override
+  String get adviceAttend => 'Randevun bugün. Katıl!';
+
+  @override
+  String get advicePlan => 'Başvuru sonuçlandı. Yeni bir yolculuk planla.';
+
+  @override
+  String get adviceRest => 'Enerjin çok düşük. Mola ver.';
+
+  @override
+  String get adviceEarn =>
+      'Bütçe yetmiyor. Fazla mesai yap veya maaş gününü bekle.';
+
+  @override
+  String advicePrepare(String paper) {
+    return 'Sıradaki belge: $paper.';
+  }
+
+  @override
+  String get adviceTomorrow => 'Bugünlük hazırlık bitti. Sonraki güne geç.';
+
+  @override
+  String get adviceBook => 'Dosyan güçlü. Şimdi randevu al.';
+
+  @override
+  String get adviceWait => 'Her şey hazır. Randevu gününe ilerle.';
+
+  @override
+  String get nothingToPrepare => 'Şu an hazırlanabilecek belge yok';
+
+  @override
+  String get focus => 'İşine odaklan';
+
+  @override
+  String get focusDetail => '−10 enerji · +7 performans · +2 yönetici';
+
+  @override
+  String get familyTime => 'Aileye zaman ayır';
+
+  @override
+  String get familyDetail => '−30 bütçe · −8 stres · aile bağı güçlenir';
+
+  @override
+  String get friendTime => 'Arkadaşlarla buluş';
+
+  @override
+  String get friendDetail => '−40 bütçe · −10 stres · arkadaşlık güçlenir';
+
+  @override
+  String get fileStrength => 'Dosya gücü';
+
+  @override
+  String thresholds(int approve, int retry) {
+    return '$approve+ onay · $retry+ ek belge hakkı · altı ret';
+  }
+
+  @override
+  String fileNote(int value) {
+    return 'Olayların etkisi: $value';
+  }
+
+  @override
+  String onAppointmentDay(int value) {
+    return 'Randevu günündeki tahmini güç: $value/100';
+  }
+
+  @override
+  String get paperMissing => 'Eksik';
+
+  @override
+  String get paperExpired => 'Süresi doldu';
+
+  @override
+  String paperValid(int day) {
+    return 'Hazır · $day. güne kadar geçerli';
+  }
+
+  @override
+  String paperLapses(int day) {
+    return 'Randevudan önce doluyor (gün $day)';
+  }
+
+  @override
+  String validFor(int days) {
+    return '$days gün geçerli';
+  }
+
+  @override
+  String get prepareShort => 'Hazırla';
+
+  @override
+  String get actedToday =>
+      'Bugünkü işini yaptın. Yeni gün için zamanı ilerlet.';
+
+  @override
+  String get payday => 'Maaş günü';
+
+  @override
+  String get reviewDay => 'İş değerlendirmesi';
+
+  @override
+  String get appointmentShort => 'Başvuru randevusu';
+
+  @override
+  String expiresEntry(String paper) {
+    return 'Süresi doluyor: $paper';
+  }
+
+  @override
+  String get managerPending => 'Yönetici izin konusunu açacak';
+
+  @override
+  String choicePending(String choice) {
+    return '“$choice” seçiminin yansıması';
+  }
+
+  @override
+  String get nextFourWeeks => 'Önündeki dört hafta';
+
+  @override
+  String get upcoming => 'Yaklaşanlar';
+
+  @override
+  String get approvalsCount => 'Onaylanan yolculuk';
+
+  @override
+  String get skills => 'Beceriler';
+
+  @override
+  String get workAndTies => 'İş ve ilişkiler';
+
+  @override
+  String get performance => 'İş performansı';
+
+  @override
+  String get performanceHint =>
+      '70+ ve iyi yönetici ilişkisi 60 günde bir zam getirir.';
+
+  @override
+  String get relationshipHint => 'Zam için en az 60 gerekir.';
+
+  @override
+  String get familyTie => 'Aile';
+
+  @override
+  String get familyHint => '75+ olursa maaş gününde destek gelir.';
+
+  @override
+  String get friendTie => 'Arkadaşlar';
+
+  @override
+  String get friendHint => '75+ olursa konaklama yarı fiyat.';
+
+  @override
+  String get milestones => 'Başarımlar';
+
+  @override
+  String get goalFirstPaper => 'İlk belgeni hazırla';
+
+  @override
+  String get goalFullFile => 'Dosyayı 100\'e ulaştır';
+
+  @override
+  String get goalFirstApproval => 'İlk onayını al';
+
+  @override
+  String get goalRaise => 'Zam al';
+
+  @override
+  String get goalTies => 'Aile ve arkadaşlık 80+';
+
+  @override
+  String goalTraveller(int count) {
+    return '$count onaylı yolculuk';
+  }
+
+  @override
+  String get createCharacter => 'Karakterini düzenle';
+
+  @override
+  String get startCareer => 'Kariyere başla';
+
+  @override
+  String get characterName => 'İsim';
+
+  @override
+  String get appearance => 'Görünüm';
+
+  @override
+  String get lookSkin => 'Ten';
+
+  @override
+  String get lookHair => 'Saç';
+
+  @override
+  String get lookHairColor => 'Saç rengi';
+
+  @override
+  String get lookEyes => 'Göz rengi';
+
+  @override
+  String get lookGlasses => 'Gözlük';
+
+  @override
+  String get lookOutfit => 'Kıyafet';
+
+  @override
+  String pointsLeft(int count) {
+    return '$count puan kaldı';
+  }
+
+  @override
+  String get organisation => 'Organizasyon';
+
+  @override
+  String get organisationHint => 'Belge hazırlamak daha az enerji ister.';
+
+  @override
+  String get communication => 'İletişim';
+
+  @override
+  String get communicationHint =>
+      'Bağlar hızlı güçlenir, izin tepkisi hafifler.';
+
+  @override
+  String get stamina => 'Dayanıklılık';
+
+  @override
+  String get staminaHint => 'Mola daha çok enerji verir.';
+
+  @override
+  String get tabOverview => 'Genel';
+
+  @override
+  String get tabFiles => 'Belgeler';
+
+  @override
+  String get tabCalendar => 'Takvim';
+
+  @override
+  String get tabLife => 'Karakter';
+
+  @override
+  String get skip => 'Sonraki önemli gün';
+
+  @override
+  String get dayShort => '+1 gün';
+
+  @override
+  String get weekShort => '+1 hafta';
+
+  @override
+  String get familyEffect => 'Aile';
+
+  @override
+  String get friendEffect => 'Arkadaşlık';
 }
