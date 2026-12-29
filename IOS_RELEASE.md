@@ -20,6 +20,6 @@ Before release:
 - add Google's `SKAdNetworkItems` to Info.plist
 - host `store/PRIVACY.md`; answer App Privacy and age rating for advertising
 
-The interstitial before a decision is the only unskippable advert; AdMob policy
+Interstitials play before a decision and after a trip; AdMob policy
 forbids forcing rewarded ones. There is no premium. The game is online only
 (`lib/network.dart`): say so in the store description and review notes.

@@ -849,7 +849,7 @@ class _DashboardState extends State<Dashboard> {
     persist();
   }
 
-  void takeMoment(String choiceId) {
+  Future<void> takeMoment(String choiceId) async {
     if (busy || dirty || !game.take(choiceId)) return;
     final home = game.state.trip == null;
     cue(home ? Cue.good : Cue.tap);
@@ -859,6 +859,8 @@ class _DashboardState extends State<Dashboard> {
       final l = AppLocalizations.of(context)!;
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(l.tripDone)));
+      // The journey is over and saved: a natural pause for an advert.
+      await widget.ads.showBreak();
     }
   }
 

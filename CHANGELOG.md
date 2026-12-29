@@ -1,5 +1,6 @@
 # Changelog
 ## Unreleased
+An advert also plays when a trip ends.
 New title page: a passport opens, is stamped and is circled by a plane, over a plain night-blue field. The launch screen is a flat colour.
 No premium. The game needs a connection, and an advert plays before a decision envelope opens; the video that shortens the wait stays optional.
 Decisions and appeals now wait in real time (10 and 20 minutes) apart from the game calendar, also while the app is closed, with an optional local notification. A rewarded video (Google AdMob, test ids) can halve the remaining wait, at most twice. Layout checked on every iPhone and iPad size. A What's new page. Save format 12.
