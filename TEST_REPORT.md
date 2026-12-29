@@ -26,3 +26,5 @@ Tutorial: widget tests at 320x568 and 1024x768 (walk-through, skip, older career
 Music and opening page: the WAV is checked for format, clipping and a silent loop join; the setting by widget test; the opening page seen on the simulator. The music and iOS playback have not been listened to, nor has the web build been played.
 
 iOS simulator: a prepared document survived relaunch. Not tested: a full campaign by hand, physical device, app lifecycle, iOS sound.
+
+2026-12-29 (ads): 199+ widget and unit tests; release (no codesign) and simulator builds succeed; test banner seen on the iPad simulator. Not run: real ads, a StoreKit purchase, the consent form, the offline cover on a simulator, a physical device.

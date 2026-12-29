@@ -167,6 +167,11 @@ class _BannerState extends State<_Banner> {
 
   // The room is kept even while empty, so nothing jumps under a finger.
   @override
-  Widget build(BuildContext context) =>
-      loaded ? AdWidget(ad: ad!) : const SizedBox();
+  Widget build(BuildContext context) => Center(
+    // The advert's own width: left to itself it paints the sides black.
+    child: SizedBox(
+      width: AdSize.banner.width.toDouble(),
+      child: loaded ? AdWidget(ad: ad!) : null,
+    ),
+  );
 }
