@@ -1281,4 +1281,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get splashStamp => 'APPROVED';
+
+  @override
+  String showAll(int count) {
+    return 'Show all ($count)';
+  }
 }

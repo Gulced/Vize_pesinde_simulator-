@@ -1277,4 +1277,9 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get splashStamp => 'ONAY';
+
+  @override
+  String showAll(int count) {
+    return 'Tümünü göster ($count)';
+  }
 }

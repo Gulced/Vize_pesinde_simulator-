@@ -2359,6 +2359,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'APPROVED'**
   String get splashStamp;
+
+  /// No description provided for @showAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all ({count})'**
+  String showAll(int count);
 }
 
 class _AppLocalizationsDelegate

@@ -5,6 +5,7 @@ import 'charts.dart';
 import 'chance.dart';
 import 'route_flag.dart';
 import 'doodle_icon.dart';
+import 'history_timeline.dart';
 import 'paper.dart';
 import 'paths.dart';
 import 'difficulty_text.dart';
@@ -240,12 +241,7 @@ class LifeTab extends StatelessWidget {
             title: Text(text),
           ),
         sectionTitle(l.history),
-        if (s.history.isEmpty) Text(l.none),
-        for (final e in s.history.reversed.take(60))
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 4),
-            child: Text('${l.day} ${e.day}  ·  ${v.history(e)}'),
-          ),
+        HistoryTimeline(v),
       ],
     );
   }

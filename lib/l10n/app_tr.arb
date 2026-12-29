@@ -747,5 +747,13 @@
   "breakNote": "Zarf açılmadan önce bir reklam gösterilir.",
   "adviceReview": "Kararın yolda. Beklerken başka işlerine bakabilirsin.",
   "splashPassport": "PASAPORT",
-  "splashStamp": "ONAY"
+  "splashStamp": "ONAY",
+  "showAll": "Tümünü göster ({count})",
+  "@showAll": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

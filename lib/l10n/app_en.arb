@@ -747,5 +747,13 @@
   "breakNote": "An advert plays before the envelope opens.",
   "adviceReview": "Your decision is on its way. Meanwhile, get on with your life.",
   "splashPassport": "PASSPORT",
-  "splashStamp": "APPROVED"
+  "splashStamp": "APPROVED",
+  "showAll": "Show all ({count})",
+  "@showAll": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

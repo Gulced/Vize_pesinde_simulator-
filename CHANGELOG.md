@@ -1,5 +1,6 @@
 # Changelog
 ## Unreleased
+Recent events on the character page are a timeline with an icon per kind, eight at first.
 An advert also plays when a trip ends.
 New title page: a passport opens, is stamped and is circled by a plane, over a plain night-blue field. The launch screen is a flat colour.
 No premium. The game needs a connection, and an advert plays before a decision envelope opens; the video that shortens the wait stays optional.
