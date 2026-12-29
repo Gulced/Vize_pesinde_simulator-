@@ -891,4 +891,16 @@ class AppLocalizationsTr extends AppLocalizations {
   String chartPoint(int day, int value) {
     return 'Gün $day: $value';
   }
+
+  @override
+  String get stampReady => 'TAMAM';
+
+  @override
+  String get stampMissing => 'YOK';
+
+  @override
+  String get stampExpired => 'GEÇTİ';
+
+  @override
+  String get stampDue => 'DİKKAT';
 }

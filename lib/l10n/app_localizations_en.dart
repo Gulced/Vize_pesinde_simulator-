@@ -895,4 +895,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String chartPoint(int day, int value) {
     return 'Day $day: $value';
   }
+
+  @override
+  String get stampReady => 'FILED';
+
+  @override
+  String get stampMissing => 'NONE';
+
+  @override
+  String get stampExpired => 'LAPSED';
+
+  @override
+  String get stampDue => 'CHECK';
 }

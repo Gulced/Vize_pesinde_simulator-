@@ -67,8 +67,8 @@ class _StatChipState extends State<StatChip>
                 child: Text(
                   '${widget.value}',
                   style: const TextStyle(
-                    fontFamily: displayFont,
-                    fontSize: 19,
+                    fontFamily: numberFont,
+                    fontSize: 22,
                     fontWeight: FontWeight.w700,
                   ),
                 ),

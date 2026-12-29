@@ -1681,6 +1681,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Day {day}: {value}'**
   String chartPoint(int day, int value);
+
+  /// No description provided for @stampReady.
+  ///
+  /// In en, this message translates to:
+  /// **'FILED'**
+  String get stampReady;
+
+  /// No description provided for @stampMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'NONE'**
+  String get stampMissing;
+
+  /// No description provided for @stampExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'LAPSED'**
+  String get stampExpired;
+
+  /// No description provided for @stampDue.
+  ///
+  /// In en, this message translates to:
+  /// **'CHECK'**
+  String get stampDue;
 }
 
 class _AppLocalizationsDelegate

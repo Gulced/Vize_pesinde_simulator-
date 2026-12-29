@@ -72,10 +72,28 @@ class _AboutScreenState extends State<AboutScreen> {
                     },
                     child: Text(l.tutorialAgain),
                   ),
-                for (final (title, body) in sections) ...[
-                  sectionTitle(title),
-                  Text(body, style: const TextStyle(height: 1.5)),
-                ],
+                for (final (title, body) in sections)
+                  Container(
+                    width: double.infinity,
+                    margin: const EdgeInsets.only(top: 14),
+                    padding: const EdgeInsets.all(16),
+                    decoration: card(panel, radius: 12, by: 2),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          title,
+                          style: const TextStyle(
+                            fontFamily: displayFont,
+                            fontWeight: FontWeight.w700,
+                            fontSize: 21,
+                          ),
+                        ),
+                        const SizedBox(height: 6),
+                        Text(body, style: const TextStyle(height: 1.55)),
+                      ],
+                    ),
+                  ),
                 const SizedBox(height: 20),
                 OutlinedButton(
                   onPressed: () => showLicensePage(

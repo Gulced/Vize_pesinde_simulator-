@@ -135,14 +135,20 @@ class _PortraitPainter extends CustomPainter {
     final cloth = outfits[outfit];
 
     final pen = Paint()
-      ..color = ink
+      ..color = const Color(0x8a3a2418)
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.05
+      ..strokeWidth = .55
       ..strokeCap = StrokeCap.round
       ..strokeJoin = StrokeJoin.round
       ..isAntiAlias = true;
     void shape(Path path, Color color, {bool outline = true}) {
-      canvas.drawPath(path, Paint()..color = color);
+      // Lit from the upper left.
+      canvas.drawPath(
+        path,
+        Paint()
+          ..color = color
+          ..shader = sheenOn(path.getBounds(), color),
+      );
       if (outline) canvas.drawPath(path, pen);
     }
 
@@ -815,3 +821,15 @@ class _PortraitPainter extends CustomPainter {
       old.bare != bare ||
       old.look.toString() != look.toString();
 }
+
+/// Light falling from the upper left across one shape.
+Shader sheenOn(Rect bounds, Color color) => LinearGradient(
+  begin: Alignment.topLeft,
+  end: Alignment.bottomRight,
+  colors: [
+    Color.lerp(color, Colors.white, .2)!,
+    color,
+    Color.lerp(color, const Color(0xff2a1408), .24)!,
+  ],
+  stops: const [0, .45, 1],
+).createShader(bounds);

@@ -1,5 +1,7 @@
 # Changelog
 ## Unreleased
+A more material look: paper, soft shadows, shaded figures, new title type, covers for the secondary pages and a skyline per country.
+
 A page for each country and history charts; save v9.
 
 Relaxed is now clearly easier: 16 leave days at the start and shorter appointment waits. Careers already under way keep their leave.

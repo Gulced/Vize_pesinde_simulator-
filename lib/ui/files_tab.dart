@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'doodle_icon.dart';
+import 'paper.dart';
 import 'theme.dart';
 import 'view_context.dart';
 
@@ -16,6 +17,11 @@ class FilesTab extends StatelessWidget {
     final appointment = game.state.applied ? null : game.state.appointmentDay;
     return TabList(
       children: [
+        PageBanner(
+          title: l.tabFiles,
+          art: BannerArt.folder,
+          color: const Color(0xff9a7437),
+        ),
         meter(
           l.fileStrength,
           game.readiness,
@@ -54,33 +60,77 @@ class FilesTab extends StatelessWidget {
                 : l.paperValid(expiry);
             final open = !v.locked && game.canPrepare(paper.id);
             final renew = game.needsPaper(paper.id);
+            final mark = lapses
+                ? (l.stampDue, warn)
+                : valid
+                ? (l.stampReady, good)
+                : expiry == null
+                ? (l.stampMissing, muted)
+                : (l.stampExpired, bad);
             return Card(
               color: panel,
-              child: ListTile(
-                leading: DoodleIcon(
-                  lapses
-                      ? Doodle.alert
-                      : valid
-                      ? Doodle.tick
-                      : Doodle.paper,
-                  size: 30,
-                  fill: lapses
-                      ? butter
-                      : valid
-                      ? mint
-                      : panelDark,
+              clipBehavior: Clip.antiAlias,
+              child: Container(
+                // The coloured spine of a filed sheet.
+                decoration: BoxDecoration(
+                  border: Border(left: BorderSide(color: mark.$2, width: 6)),
                 ),
-                title: Text(paper.name.of(v.turkish)),
-                subtitle: Text(
-                  '$status\n${l.costLine(game.paperCost(paper), game.paperEnergy(paper))} · ${l.validFor(game.validDays(paper))}',
-                ),
-                isThreeLine: true,
-                trailing: !renew
-                    ? null
-                    : FilledButton(
-                        onPressed: open ? () => v.prepare(paper.id) : null,
-                        child: Text(l.prepareShort),
+                padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        DoodleIcon(
+                          lapses
+                              ? Doodle.alert
+                              : valid
+                              ? Doodle.tick
+                              : Doodle.paper,
+                          size: 30,
+                          fill: lapses
+                              ? butter
+                              : valid
+                              ? mint
+                              : panelDark,
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Text(
+                            paper.name.of(v.turkish),
+                            style: const TextStyle(
+                              fontFamily: displayFont,
+                              fontWeight: FontWeight.w700,
+                              fontSize: 19,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        // A sheet to prepare offers the button; a filed one
+                        // carries its stamp.
+                        if (renew)
+                          FilledButton(
+                            onPressed: open ? () => v.prepare(paper.id) : null,
+                            child: Text(l.prepareShort),
+                          )
+                        else
+                          InkStamp(mark.$1, color: mark.$2),
+                      ],
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      status,
+                      style: TextStyle(
+                        fontWeight: FontWeight.w700,
+                        color: mark.$2,
                       ),
+                    ),
+                    Text(
+                      '${l.costLine(game.paperCost(paper), game.paperEnergy(paper))} · ${l.validFor(game.validDays(paper))}',
+                      style: const TextStyle(color: muted, fontSize: 13.5),
+                    ),
+                  ],
+                ),
               ),
             );
           }(),

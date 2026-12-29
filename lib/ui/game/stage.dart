@@ -93,14 +93,19 @@ class GameStage extends StatelessWidget {
 /// A flat shape with an inked edge; slivers stay unlined.
 void _rrect(Canvas canvas, Rect rect, Color color, [double radius = 0]) {
   final shape = RRect.fromRectAndRadius(rect, Radius.circular(radius));
-  canvas.drawRRect(shape, Paint()..color = color);
+  canvas.drawRRect(
+    shape,
+    Paint()
+      ..color = color
+      ..shader = sheenOn(rect, color),
+  );
   if (color.a == 1 && rect.shortestSide > 4) canvas.drawRRect(shape, _pen);
 }
 
 final _pen = Paint()
-  ..color = ink
+  ..color = const Color(0x663a2418)
   ..style = PaintingStyle.stroke
-  ..strokeWidth = 1.5;
+  ..strokeWidth = .8;
 
 class _RoomPainter extends CustomPainter {
   const _RoomPainter(this.seed, this.evening, this.phase);

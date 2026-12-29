@@ -5,6 +5,8 @@ import '../engine/game.dart';
 import '../engine/routes.dart';
 import '../l10n/app_localizations.dart';
 import 'charts.dart';
+import 'doodle_icon.dart';
+import 'paper.dart';
 import 'route_flag.dart';
 import 'theme.dart';
 import 'view_context.dart';
@@ -14,6 +16,26 @@ class CountryScreen extends StatelessWidget {
   const CountryScreen({super.key, required this.game, required this.route});
   final GameEngine game;
   final RouteDefinition route;
+
+  Widget _stub(String label, String value) => Expanded(
+    child: Column(
+      children: [
+        Text(
+          label,
+          textAlign: TextAlign.center,
+          style: const TextStyle(color: muted, fontSize: 12),
+        ),
+        Text(
+          value,
+          style: const TextStyle(
+            fontFamily: numberFont,
+            fontSize: 30,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+      ],
+    ),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -37,6 +59,8 @@ class CountryScreen extends StatelessWidget {
       appBar: AppBar(backgroundColor: paper, title: Text(l.routeDetails)),
       body: TabList(
         children: [
+          CityView(route.id),
+          const SizedBox(height: 14),
           Row(
             children: [
               RouteFlag(route.id),
@@ -47,19 +71,52 @@ class CountryScreen extends StatelessWidget {
                   style: const TextStyle(
                     fontFamily: displayFont,
                     fontWeight: FontWeight.w700,
-                    fontSize: 24,
+                    fontSize: 30,
                   ),
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 8),
-          Text(
-            '${l.fee}: ${trend.last.$2} · ${l.wait}: ${trend.last.$3} ${l.days}',
+          const SizedBox(height: 10),
+          Container(
+            padding: const EdgeInsets.symmetric(vertical: 12),
+            decoration: card(panel, radius: 12, by: 3),
+            child: IntrinsicHeight(
+              child: Row(
+                children: [
+                  _stub(l.fee, '${trend.last.$2}'),
+                  const VerticalDivider(color: Color(0x553a2a14)),
+                  _stub(l.wait, '${trend.last.$3} ${l.days}'),
+                ],
+              ),
+            ),
           ),
           sectionTitle(l.papersNeeded),
-          for (final id in route.papers)
-            Text('• ${DocumentDefinition.find(id)!.name.of(turkish)}'),
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+            decoration: card(panel, radius: 12, by: 2),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                for (final id in route.papers)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 6),
+                    child: Row(
+                      children: [
+                        const DoodleIcon(Doodle.paper, size: 20, fill: manila),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Text(
+                            DocumentDefinition.find(id)!.name.of(turkish),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+              ],
+            ),
+          ),
           sectionTitle(l.yourRecord),
           if (game.cities.contains(route.id)) Text(l.visitedCity),
           if (applications.isEmpty) Text(l.noApplications),

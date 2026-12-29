@@ -531,5 +531,9 @@
         "type": "int"
       }
     }
-  }
+  },
+  "stampReady": "FILED",
+  "stampMissing": "NONE",
+  "stampExpired": "LAPSED",
+  "stampDue": "CHECK"
 }

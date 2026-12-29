@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../engine/game.dart';
 import 'charts.dart';
 import 'doodle_icon.dart';
+import 'paper.dart';
 import 'difficulty_text.dart';
 import 'portrait.dart';
 import 'theme.dart';
@@ -32,37 +33,85 @@ class LifeTab extends StatelessWidget {
     ];
     return TabList(
       children: [
-        Row(
-          children: [
-            Portrait(s.look, mood: v.mood, size: 110, label: s.characterName),
-            const SizedBox(width: 16),
-            Expanded(
-              child: Column(
+        PageBanner(
+          title: l.tabLife,
+          art: BannerArt.passport,
+          color: const Color(0xff7d353b),
+        ),
+        Container(
+          padding: const EdgeInsets.all(14),
+          decoration: card(const Color(0xfff6efdc), radius: 14, by: 4),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    s.characterName,
-                    style: const TextStyle(
-                      fontSize: 24,
-                      fontWeight: FontWeight.w800,
+                  Portrait(
+                    s.look,
+                    mood: v.mood,
+                    size: 108,
+                    label: s.characterName,
+                  ),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          s.characterName,
+                          style: const TextStyle(
+                            fontFamily: displayFont,
+                            fontSize: 28,
+                            height: 1.1,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        Text(
+                          '${person.profession(v.turkish)} · ${person.home(v.turkish)}',
+                          style: const TextStyle(color: muted),
+                        ),
+                      ],
                     ),
                   ),
-                  Text(
-                    '${person.profession(v.turkish)} · ${person.home(v.turkish)}',
-                    style: const TextStyle(color: muted),
-                  ),
-                  Text('${l.incomeLabel}: ${s.monthlyIncome}'),
-                  Text('${l.expensesLabel}: ${v.game.expenses}'),
-                  Text('${l.difficulty}: ${difficultyName(l, s.difficulty)}'),
-                  Text('${l.approvalsCount}: ${v.game.approvals}'),
                 ],
               ),
-            ),
-          ],
+              const Divider(height: 22, color: Color(0x553a2a14)),
+              for (final field in [
+                '${l.incomeLabel}: ${s.monthlyIncome}',
+                '${l.expensesLabel}: ${v.game.expenses}',
+                '${l.difficulty}: ${difficultyName(l, s.difficulty)}',
+                '${l.approvalsCount}: ${v.game.approvals}',
+              ])
+                Text(
+                  field,
+                  style: const TextStyle(fontFamily: typeFont, height: 1.6),
+                ),
+            ],
+          ),
         ),
         sectionTitle(l.skills),
-        Text(
-          '${l.organisation} ${s.traits['organisation']} · ${l.communication} ${s.traits['communication']} · ${l.stamina} ${s.traits['stamina']}',
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            for (final (name, key, color) in [
+              (l.organisation, 'organisation', sky),
+              (l.communication, 'communication', butter),
+              (l.stamina, 'stamina', mint),
+            ])
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 8,
+                ),
+                decoration: card(color, radius: 10, by: 2),
+                child: Text(
+                  '$name ${s.traits[key]}',
+                  style: const TextStyle(fontWeight: FontWeight.w700),
+                ),
+              ),
+          ],
         ),
         sectionTitle(l.workAndTies),
         meter(l.performance, s.performance, hint: l.performanceHint),
@@ -107,6 +156,7 @@ class LifeTab extends StatelessWidget {
         for (final (text, done) in milestones)
           ListTile(
             dense: true,
+            trailing: done ? InkStamp(l.stampReady, color: good) : null,
             leading: DoodleIcon(
               Doodle.trophy,
               fill: done ? butter : null,

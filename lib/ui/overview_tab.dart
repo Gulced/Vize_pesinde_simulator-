@@ -119,8 +119,9 @@ class OverviewContent {
                   child: Text(
                     '${route.name(v.turkish)} · ${route.city(v.turkish)}',
                     style: const TextStyle(
-                      fontSize: 24,
-                      fontWeight: FontWeight.w800,
+                      fontFamily: displayFont,
+                      fontSize: 26,
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
                 ),

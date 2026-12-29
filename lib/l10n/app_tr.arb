@@ -531,5 +531,9 @@
         "type": "int"
       }
     }
-  }
+  },
+  "stampReady": "TAMAM",
+  "stampMissing": "YOK",
+  "stampExpired": "GEÇTİ",
+  "stampDue": "DİKKAT"
 }

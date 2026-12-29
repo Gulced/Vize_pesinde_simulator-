@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'doodle_icon.dart';
+import 'paper.dart';
 import '../engine/news.dart';
 import '../engine/people.dart';
 import 'event_card.dart';
@@ -52,6 +53,11 @@ class PeopleTab extends StatelessWidget {
     final l = v.l;
     return TabList(
       children: [
+        PageBanner(
+          title: l.tabPeople,
+          art: BannerArt.people,
+          color: const Color(0xff3f6b77),
+        ),
         sectionTitle(l.people),
         for (final person in Person.values)
           Card(
@@ -78,6 +84,7 @@ class PeopleTab extends StatelessWidget {
   }
 }
 
+/// A clipping from the game's own invented paper.
 class NewsTile extends StatelessWidget {
   const NewsTile(
     this.v, {
@@ -94,14 +101,45 @@ class NewsTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Card(
     color: current ? panel : panelDark,
-    child: ListTile(
-      leading: DoodleIcon(Doodle.news, fill: current ? butter : null),
-      title: Text(item.title.of(v.turkish)),
-      subtitle: Text(
-        '${v.l.newsDay(day)}${current ? ' · ${v.l.inEffect}' : ''}\n'
-        '${item.body.of(v.turkish)}',
+    shape: const RoundedRectangleBorder(),
+    child: Padding(
+      padding: const EdgeInsets.all(14),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              DoodleIcon(Doodle.news, size: 22, fill: current ? butter : null),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  '${v.l.newsDay(day)}${current ? ' · ${v.l.inEffect}' : ''}',
+                  style: const TextStyle(
+                    fontFamily: typeFont,
+                    fontSize: 12,
+                    color: muted,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const Divider(color: ink, thickness: 1.2, height: 14),
+          Text(
+            item.title.of(v.turkish),
+            style: const TextStyle(
+              fontFamily: displayFont,
+              fontWeight: FontWeight.w700,
+              fontSize: 21,
+              height: 1.2,
+            ),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            item.body.of(v.turkish),
+            style: const TextStyle(fontFamily: 'Georgia', height: 1.45),
+          ),
+        ],
       ),
-      isThreeLine: true,
     ),
   );
 }

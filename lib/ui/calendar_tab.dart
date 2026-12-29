@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'doodle_icon.dart';
+import 'paper.dart';
 import 'theme.dart';
 import 'view_context.dart';
 
@@ -83,6 +84,11 @@ class CalendarTab extends StatelessWidget {
     final first = today - (today - 1) % 7;
     return TabList(
       children: [
+        PageBanner(
+          title: l.tabCalendar,
+          art: BannerArt.calendar,
+          color: const Color(0xff5c7350),
+        ),
         sectionTitle(l.nextFourWeeks),
         for (var week = 0; week < 4; week++)
           Row(
@@ -93,15 +99,16 @@ class CalendarTab extends StatelessWidget {
                     final day = first + week * 7 + i;
                     final marks = entries.where((e) => e.day == day);
                     return Container(
-                      height: 46,
+                      height: 52,
                       margin: const EdgeInsets.all(2),
                       decoration: BoxDecoration(
                         color: day < today ? panelDark : panel,
                         borderRadius: BorderRadius.circular(8),
-                        border: Border.all(
-                          color: day < today ? panelDark : ink,
-                          width: day == today ? 2.5 : 1,
-                        ),
+                        boxShadow: day < today ? null : lift(2),
+                        // Today is ringed in red pencil.
+                        border: day == today
+                            ? Border.all(color: bad, width: 2.5)
+                            : null,
                       ),
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
@@ -109,8 +116,9 @@ class CalendarTab extends StatelessWidget {
                           Text(
                             '$day',
                             style: TextStyle(
+                              fontFamily: numberFont,
                               color: day < today ? muted : null,
-                              fontSize: 12,
+                              fontSize: 15,
                             ),
                           ),
                           if (marks.isNotEmpty)
@@ -128,11 +136,35 @@ class CalendarTab extends StatelessWidget {
           ),
         sectionTitle(l.upcoming),
         for (final e in entries)
-          ListTile(
-            dense: true,
-            leading: DoodleIcon(e.icon, fill: e.color),
-            title: Text(e.text),
-            trailing: Text('${l.day} ${e.day}'),
+          Card(
+            color: panel,
+            child: ListTile(
+              // A tear-off leaf with the day on it.
+              leading: Container(
+                width: 56,
+                padding: const EdgeInsets.symmetric(vertical: 4),
+                decoration: card(e.color, radius: 8, by: 1),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(l.day, style: const TextStyle(fontSize: 10)),
+                    FittedBox(
+                      child: Text(
+                        '${e.day}',
+                        style: const TextStyle(
+                          fontFamily: numberFont,
+                          fontSize: 20,
+                          fontWeight: FontWeight.w700,
+                          height: 1,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              title: Text(e.text),
+              trailing: DoodleIcon(e.icon, fill: e.color),
+            ),
           ),
       ],
     );

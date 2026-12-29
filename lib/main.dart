@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'audio/music.dart';
 import 'audio/sound.dart';
 import 'ui/splash.dart';
+import 'ui/paper.dart';
 import 'ui/about.dart';
 import 'ui/country_screen.dart';
 
@@ -75,7 +76,7 @@ class _VisaQuestState extends State<VisaQuest> {
     theme: printTheme(),
     builder: (context, child) => Stack(
       children: [
-        child!,
+        PaperGrain(child: child!),
         if (intro)
           Positioned.fill(
             child: Splash(
