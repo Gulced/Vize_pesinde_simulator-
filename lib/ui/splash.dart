@@ -48,6 +48,11 @@ class _SplashState extends State<Splash> with SingleTickerProviderStateMixin {
         (l.localeName == 'tr' ? l.title.replaceAll('i', 'İ') : l.title)
             .toUpperCase()
             .split(' ');
+    // Lettering grows with a tablet's width.
+    final scale = (MediaQuery.sizeOf(context).shortestSide / 390).clamp(
+      1.0,
+      1.8,
+    );
     return Material(
       color: paper,
       child: Stack(
@@ -94,7 +99,7 @@ class _SplashState extends State<Splash> with SingleTickerProviderStateMixin {
                                             style: TextStyle(
                                               fontFamily: displayFont,
                                               fontWeight: FontWeight.w800,
-                                              fontSize: 62,
+                                              fontSize: 62 * scale,
                                               height: .98,
                                               letterSpacing: 4,
                                               color: i == 0 ? chalk : gold,
@@ -115,9 +120,9 @@ class _SplashState extends State<Splash> with SingleTickerProviderStateMixin {
                               Text(
                                 l.splashTagline,
                                 textAlign: TextAlign.center,
-                                style: const TextStyle(
+                                style: TextStyle(
                                   color: chalk,
-                                  fontSize: 15,
+                                  fontSize: 15 * scale,
                                   letterSpacing: 1,
                                 ),
                               ),

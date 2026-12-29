@@ -20,7 +20,7 @@ class GameAction {
   final VoidCallback? onTap;
 }
 
-/// Cut-out cards, two abreast where there is room.
+/// Choice cards, two abreast where there is room.
 class ActionGrid extends StatelessWidget {
   const ActionGrid(this.actions, {super.key});
   final List<GameAction> actions;
@@ -61,13 +61,13 @@ class _Tile extends StatelessWidget {
         onTap: action.onTap,
         child: Container(
           padding: const EdgeInsets.all(12),
-          decoration: card(open ? action.color : panelDark, by: open ? 4 : 1),
+          decoration: card(open ? panel : paper),
           child: ConstrainedBox(
             constraints: const BoxConstraints(minHeight: 112),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                DoodleIcon(action.icon, size: 38, fill: open ? panel : null),
+                DoodleIcon(action.icon, size: 30, color: open ? gold : muted),
                 const SizedBox(height: 8),
                 Text(
                   action.title,
