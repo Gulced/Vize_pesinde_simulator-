@@ -7,6 +7,8 @@ import 'package:visa_quest/engine/events.dart';
 import 'package:visa_quest/engine/game.dart';
 import 'package:visa_quest/engine/routes.dart';
 
+import 'support.dart';
+
 String _read(String name) => File('assets/data/$name.json').readAsStringSync();
 
 /// Does only what the on-screen hint says, taking the first free event choice.
@@ -18,7 +20,7 @@ void _followAdvice(GameEngine g) {
       final event = g.events.find(s.activeEvent!);
       g.resolve(event.choices.firstWhere((c) => c.isFree).id);
     case Advice.attend:
-      g.submit();
+      attend(g);
     case Advice.plan:
       g.beginJourney(g.route);
     case Advice.rest:

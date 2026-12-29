@@ -15,6 +15,7 @@ import 'ui/event_card.dart';
 import 'ui/calendar_tab.dart';
 import 'ui/creator.dart';
 import 'ui/files_tab.dart';
+import 'ui/interview_card.dart';
 import 'ui/life_tab.dart';
 import 'ui/overview_tab.dart';
 import 'ui/route_flag.dart';
@@ -240,10 +241,46 @@ class _DashboardState extends State<Dashboard> {
     persist();
   }
 
-  void submit() {
-    if (busy || dirty || game.submit() == null) return;
+  void startInterview() {
+    if (busy || dirty || !game.startInterview()) return;
+    // Start the list at the top, where the counter is.
+    setState(() => eventViews++);
+    persist();
+  }
+
+  Future<void> answerInterview(String answerId) async {
+    if (busy || dirty) return;
+    final file = game.readiness;
+    final penalty = game.interviewPenalty;
+    final chosen = game.question!.answer(answerId)!;
+    final lost = penalty + game.penaltyFor(chosen);
+    final result = game.answer(answerId);
     setState(() {});
     persist();
+    if (result != null) await showResult(result, file, lost);
+  }
+
+  Future<void> showResult(String result, int file, int lost) async {
+    final l = AppLocalizations.of(context)!;
+    await showDialog<void>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(switch (result) {
+          'approved' => l.approved,
+          'moreDocuments' => l.moreDocuments,
+          _ => l.rejected,
+        }),
+        content: Text(
+          '${l.resultBreakdown(file, lost)}\n${l.thresholds(game.rules.approvedAt, game.rules.retryAt)}',
+        ),
+        actions: [
+          FilledButton(
+            onPressed: () => Navigator.pop(context),
+            child: Text(l.continueLabel),
+          ),
+        ],
+      ),
+    );
   }
 
   void resolveEvent(String choiceId) {
@@ -625,10 +662,13 @@ class _DashboardState extends State<Dashboard> {
             ),
             const SizedBox(height: 12),
           ],
-          if (s.appointmentDay == s.day && !s.applied) ...[
+          if (s.interview != null) ...[
+            InterviewCard(v, onAnswer: answerInterview),
+            const SizedBox(height: 12),
+          ] else if (s.appointmentDay == s.day && !s.applied) ...[
             Text(v.l.ready),
             FilledButton(
-              onPressed: v.locked ? null : submit,
+              onPressed: v.locked ? null : startInterview,
               child: Text(v.l.submit),
             ),
             const SizedBox(height: 12),

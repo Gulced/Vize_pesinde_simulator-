@@ -3,12 +3,19 @@ import 'dart:convert';
 import 'difficulty.dart';
 import 'documents.dart';
 import 'game.dart';
+import 'interview.dart';
 import 'routes.dart';
 
 /// Versioned simulation state encoding; storage is managed by SaveRepository.
 class SaveCodec {
   static String encode(GameState s) => jsonEncode({
-    'version': 6,
+    'version': 7,
+    'interview': s.interview == null
+        ? null
+        : {
+            'questions': s.interview!.questions,
+            'answers': s.interview!.answers,
+          },
     'difficulty': s.difficulty.name,
     'papers': s.papers,
     'fileNote': s.fileNote,
@@ -52,7 +59,7 @@ class SaveCodec {
   static GameState decode(String json) {
     final data = jsonDecode(json);
     if (data is! Map<String, dynamic> ||
-        !const [1, 2, 3, 4, 5, 6].contains(data['version'])) {
+        !const [1, 2, 3, 4, 5, 6, 7].contains(data['version'])) {
       throw const FormatException('Unsupported save version');
     }
     int number(String key, {int? min, int? max}) {
@@ -163,6 +170,13 @@ class SaveCodec {
     if (s.applied && s.appointmentDay == null) {
       throw const FormatException('Missing appointment');
     }
+    final interview = data['interview'];
+    if (interview != null) {
+      s.interview = _interview(interview);
+      if (s.applied || s.appointmentDay != s.day) {
+        throw const FormatException('Interview outside its appointment');
+      }
+    }
     final decisions = data['decisions'];
     final history = data['history'];
     final pending = data['pending'];
@@ -206,5 +220,21 @@ class SaveCodec {
       );
     }
     return s;
+  }
+
+  static InterviewState _interview(Object? data) {
+    if (data case {'questions': List questions, 'answers': List answers}
+        when questions.isNotEmpty && answers.length < questions.length) {
+      for (var i = 0; i < questions.length; i++) {
+        final question = InterviewQuestion.find(questions[i] as String);
+        if (question == null ||
+            (i < answers.length &&
+                question.answer(answers[i] as String) == null)) {
+          throw const FormatException('Invalid interview');
+        }
+      }
+      return InterviewState(questions.cast(), [...answers.cast<String>()]);
+    }
+    throw const FormatException('Invalid interview');
   }
 }

@@ -73,7 +73,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get none => 'No decisions yet.';
 
   @override
-  String get submit => 'Attend appointment';
+  String get submit => 'Go to the interview';
 
   @override
   String get approved => 'Fictional result: approved';
@@ -576,4 +576,30 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get realisticHint =>
       'A flawless file, thin savings, a close appointment, short-lived documents and frequent events. A fictional game challenge only; it does not predict real visa outcomes.';
+
+  @override
+  String get officer => 'Officer';
+
+  @override
+  String questionNumber(int current, int total) {
+    return 'Question $current/$total';
+  }
+
+  @override
+  String get contradicts => 'Your file contradicts this';
+
+  @override
+  String get interviewNote =>
+      'A fictional interview. Keep your answers consistent with your file and history.';
+
+  @override
+  String resultBreakdown(int file, int lost) {
+    return 'File $file · interview −$lost';
+  }
+
+  @override
+  String get continueLabel => 'Continue';
+
+  @override
+  String get interviewEvent => 'Interview';
 }

@@ -1,6 +1,7 @@
 import 'difficulty.dart';
 import 'documents.dart';
 import 'events.dart';
+import 'interview.dart';
 import 'routes.dart';
 
 /// Pure simulation. All amounts and routes are fictional.
@@ -34,6 +35,7 @@ class PendingEffect {
 }
 
 class GameState {
+  InterviewState? interview;
   Difficulty difficulty = Difficulty.balanced;
   int seed = 1;
   String? activeEvent;
@@ -160,6 +162,7 @@ class GameEngine {
   bool canPrepare(String id) {
     final paper = DocumentDefinition.find(id);
     return paper != null &&
+        state.interview == null &&
         !state.actedToday &&
         needsPaper(id) &&
         state.balance >= paperCost(paper) &&
@@ -194,6 +197,7 @@ class GameEngine {
   }
 
   bool canDo(ActionId action) =>
+      state.interview == null &&
       !state.actedToday &&
       switch (action) {
         ActionId.prepare => nextPaper != null,
@@ -490,11 +494,88 @@ class GameEngine {
     return true;
   }
 
+  /// Opens the interview on the appointment day. History questions come first
+  /// after the purpose; the rest rotate with the seed and day.
+  bool startInterview() {
+    if (state.appointmentDay != state.day ||
+        state.applied ||
+        state.interview != null) {
+      return false;
+    }
+    final raised = <String>[];
+    final general = <String>[];
+    for (final q in InterviewQuestion.all.skip(1)) {
+      if (q.when == null) {
+        general.add(q.id);
+      } else if (q.when!(this)) {
+        raised.add(q.id);
+      }
+    }
+    final turn = _roll(2) % general.length;
+    state.interview = InterviewState(
+      [
+        InterviewQuestion.all.first.id,
+        ...raised,
+        ...general.skip(turn),
+        ...general.take(turn),
+      ].take(rules.questions).toList(),
+    );
+    return true;
+  }
+
+  InterviewQuestion? get question {
+    final interview = state.interview;
+    return interview == null
+        ? null
+        : InterviewQuestion.find(interview.questions[interview.answers.length]);
+  }
+
+  /// Answers in an order that does not give the best one away.
+  List<InterviewAnswer> get offeredAnswers {
+    final answers = question!.answers;
+    final turn = _roll(3 + state.interview!.answers.length) % answers.length;
+    return [...answers.skip(turn), ...answers.take(turn)];
+  }
+
+  int penaltyFor(InterviewAnswer answer) {
+    final holds = answer.holds;
+    if (holds == null) return InterviewQuestion.vaguePenalty;
+    // Honestly admitting a gap costs nothing extra: the gap already counts.
+    return holds(this) ? 0 : InterviewQuestion.falsePenalty;
+  }
+
+  /// Records one answer; returns the result once the last one is given.
+  String? answer(String answerId) {
+    final current = question;
+    final chosen = current?.answer(answerId);
+    if (chosen == null) return null;
+    final penalty = penaltyFor(chosen);
+    if (penalty > 0) {
+      state.history.add(
+        HistoryEntry(state.day, 'answer:${current!.id}:$answerId', penalty),
+      );
+    }
+    final interview = state.interview!..answers.add(answerId);
+    if (interview.answers.length < interview.questions.length) return null;
+    return _decide();
+  }
+
+  /// Total points lost so far in the open interview.
+  int get interviewPenalty {
+    final interview = state.interview;
+    if (interview == null) return 0;
+    var total = 0;
+    for (var i = 0; i < interview.answers.length; i++) {
+      final q = InterviewQuestion.find(interview.questions[i])!;
+      total += penaltyFor(q.answer(interview.answers[i])!);
+    }
+    return total;
+  }
+
   /// A strong file is approved, a thin one rejected, and one in between gets a
-  /// second appointment to complete it.
-  String? submit() {
-    if (state.appointmentDay != state.day || state.applied) return null;
-    final score = readiness;
+  /// second appointment. Good answers cannot replace missing papers.
+  String _decide() {
+    final score = (readiness - interviewPenalty).clamp(0, 100);
     final result = score >= rules.approvedAt
         ? 'approved'
         : score >= rules.retryAt
@@ -505,6 +586,7 @@ class GameEngine {
     } else {
       state.applied = true;
     }
+    state.interview = null;
     state.history.add(HistoryEntry(state.day, result, score));
     return result;
   }

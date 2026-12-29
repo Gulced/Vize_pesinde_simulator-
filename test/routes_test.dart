@@ -6,6 +6,8 @@ import 'package:visa_quest/engine/game.dart';
 import 'package:visa_quest/engine/routes.dart';
 import 'package:visa_quest/engine/save_codec.dart';
 
+import 'support.dart';
+
 void main() {
   final source = File('assets/data/routes.json').readAsStringSync();
   final catalog = RouteCatalog.fromJson(source);
@@ -35,7 +37,7 @@ void main() {
       for (var i = 0; i < 14; i++) {
         game.advance();
       }
-      expect(game.submit(), 'rejected');
+      expect(attend(game), 'rejected');
       final balance = game.state.balance;
       expect(game.beginJourney(catalog.find('japan')), isTrue);
       expect(game.state.balance, balance);

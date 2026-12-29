@@ -1,6 +1,7 @@
 /// Fictional game pressure only; no level predicts a real visa outcome.
 enum Difficulty {
   relaxed(
+    questions: 2,
     startPercent: 100,
     approvedAt: 75,
     retryAt: 50,
@@ -13,6 +14,7 @@ enum Difficulty {
     eventGap: 4,
   ),
   balanced(
+    questions: 3,
     startPercent: 65,
     approvedAt: 90,
     retryAt: 65,
@@ -25,6 +27,7 @@ enum Difficulty {
     eventGap: 3,
   ),
   realistic(
+    questions: 4,
     startPercent: 45,
     approvedAt: 95,
     retryAt: 75,
@@ -38,6 +41,7 @@ enum Difficulty {
   );
 
   const Difficulty({
+    required this.questions,
     required this.startPercent,
     required this.approvedAt,
     required this.retryAt,
@@ -59,6 +63,9 @@ enum Difficulty {
 
   /// Share of the character's savings a career starts with.
   final int startPercent;
+
+  /// Length of the interview.
+  final int questions;
 
   int startingBalance(int savings) => savings * startPercent ~/ 100;
 }

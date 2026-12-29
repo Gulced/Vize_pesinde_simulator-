@@ -1,0 +1,93 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:visa_quest/engine/difficulty.dart';
+import 'package:visa_quest/engine/game.dart';
+import 'package:visa_quest/engine/interview.dart';
+import 'package:visa_quest/engine/save_codec.dart';
+
+import 'support.dart';
+
+/// At the counter on appointment day with every required paper.
+GameEngine _ready([Difficulty difficulty = Difficulty.balanced]) {
+  final g = GameEngine(
+    GameState()
+      ..difficulty = difficulty
+      ..balance = 5000
+      ..day = 20
+      ..appointmentDay = 20,
+  );
+  for (final id in g.route.papers) {
+    g.state.papers[id] = 20;
+  }
+  return g;
+}
+
+void main() {
+  test('harder levels ask more questions, starting with the purpose', () {
+    expect(
+      [
+        for (final d in Difficulty.values)
+          (_ready(d)..startInterview()).state.interview!.questions.length,
+      ],
+      [2, 3, 4],
+    );
+    final g = _ready()..startInterview();
+    expect(g.question!.id, 'purpose');
+  });
+
+  test('consistent answers keep a full file approved', () {
+    final g = _ready();
+    expect(attend(g), 'approved');
+    expect(g.state.history.last.amount, 100);
+    expect(g.state.interview, isNull);
+  });
+
+  test('a claim the file contradicts costs the approval and is logged', () {
+    final g = _ready()..startInterview();
+    final lie = g.question!.answers.firstWhere((a) => g.penaltyFor(a) == 20);
+    expect(g.answer(lie.id), isNull);
+    String? result;
+    while (g.state.interview != null) {
+      final best = g.question!.answers.firstWhere((a) => g.penaltyFor(a) == 0);
+      result = g.answer(best.id);
+    }
+    expect(result, 'moreDocuments');
+    expect(
+      g.state.history.any(
+        (e) => e.key == 'answer:purpose:${lie.id}' && e.amount == 20,
+      ),
+      isTrue,
+    );
+  });
+
+  test('good answers never make up for a missing paper', () {
+    final g = _ready()..state.papers.remove('bank');
+    expect(attend(g), 'moreDocuments');
+    expect(g.state.history.last.amount, 83);
+  });
+
+  test('questions follow past decisions', () {
+    final g = _ready(Difficulty.realistic)
+      ..state.history.addAll(const [
+        HistoryEntry(3, 'rejected', 40),
+        HistoryEntry(5, 'event:freelance_gig:take', 0),
+      ])
+      ..startInterview();
+    expect(g.state.interview!.questions, containsAll(['refused', 'freelance']));
+    final freelance = InterviewQuestion.find('freelance')!;
+    expect(g.penaltyFor(freelance.answer('yes')!), 0);
+    expect(g.penaltyFor(freelance.answer('salary')!), 20);
+  });
+
+  test('nothing else happens during the interview, and it survives a save', () {
+    final g = _ready()..startInterview();
+    expect(g.decide(ActionId.rest, 'x'), isFalse);
+    g.state.papers.remove('insurance');
+    expect(g.canPrepare('insurance'), isFalse);
+    expect(g.advance(), isFalse);
+    g.answer(g.question!.answers.first.id);
+    final loaded = SaveCodec.decode(SaveCodec.encode(g.state));
+    expect(loaded.interview!.questions, g.state.interview!.questions);
+    expect(loaded.interview!.answers.length, 1);
+    expect(g.startInterview(), isFalse);
+  });
+}

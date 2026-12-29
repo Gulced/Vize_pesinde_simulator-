@@ -3,6 +3,8 @@ import 'package:visa_quest/engine/difficulty.dart';
 import 'package:visa_quest/engine/game.dart';
 import 'package:visa_quest/engine/save_codec.dart';
 
+import 'support.dart';
+
 GameEngine _at(Difficulty d) => GameEngine(
   GameState()
     ..difficulty = d
@@ -19,7 +21,7 @@ String? _attendWithOneMissing(Difficulty d) {
   for (var i = 0; i < 14; i++) {
     g.advance();
   }
-  return g.submit();
+  return attend(g);
 }
 
 void main() {
@@ -60,7 +62,7 @@ void main() {
       Difficulty.realistic,
     );
     final old = SaveCodec.encode(state)
-        .replaceFirst('"version":6', '"version":5')
+        .replaceFirst('"version":7', '"version":5')
         .replaceFirst('"difficulty":"realistic",', '');
     expect(SaveCodec.decode(old).difficulty, Difficulty.balanced);
   });

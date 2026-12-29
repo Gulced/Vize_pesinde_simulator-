@@ -1,6 +1,7 @@
 import '../engine/documents.dart';
 import '../engine/events.dart';
 import '../engine/game.dart';
+import '../engine/interview.dart';
 import '../engine/routes.dart';
 import '../l10n/app_localizations.dart';
 import 'event_card.dart';
@@ -31,6 +32,8 @@ String historyText(
   _ => switch (e.key.split(':')) {
     ['journey', final id] =>
       '${l.journeyEvent}: ${routes.find(id).name(turkish)}',
+    ['answer', final question, final id] =>
+      '${l.interviewEvent}: “${InterviewQuestion.find(question)!.answer(id)!.text.of(turkish)}” (−${e.amount})',
     ['paper', final id] =>
       '${l.paperEvent}: ${DocumentDefinition.find(id)!.name.of(turkish)}',
     ['event' || 'followup', final id, final choiceId] => () {

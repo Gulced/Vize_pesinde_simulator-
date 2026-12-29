@@ -1,6 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:visa_quest/engine/game.dart';
 
+import 'support.dart';
+
 void main() {
   test('decision is atomic and cannot repeat', () {
     final g = GameEngine();
@@ -33,8 +35,8 @@ void main() {
       expect(g.advance(), isTrue);
     }
     expect(g.advance(), isFalse);
-    expect(g.submit(), 'approved');
-    expect(g.submit(), isNull);
+    expect(attend(g), 'approved');
+    expect(attend(g), isNull);
     expect(g.advance(), isTrue);
   });
   test('one action per day prevents unlimited earnings', () {

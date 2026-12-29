@@ -72,7 +72,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get none => 'Henüz bir karar alınmadı.';
 
   @override
-  String get submit => 'Randevuya katıl';
+  String get submit => 'Görüşmeye gir';
 
   @override
   String get approved => 'Kurgusal sonuç: onay';
@@ -572,4 +572,30 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get realisticHint =>
       'Eksiksiz dosya, az birikim, yakın randevu, kısa süreli belgeler ve sık olaylar. Yalnızca kurgusal oyun zorluğudur; gerçek vize sonucunu tahmin etmez.';
+
+  @override
+  String get officer => 'Görevli';
+
+  @override
+  String questionNumber(int current, int total) {
+    return 'Soru $current/$total';
+  }
+
+  @override
+  String get contradicts => 'Dosyanla çelişiyor';
+
+  @override
+  String get interviewNote =>
+      'Kurgusal bir görüşme. Cevapların dosyan ve geçmişinle tutarlı olsun.';
+
+  @override
+  String resultBreakdown(int file, int lost) {
+    return 'Dosya $file · görüşme −$lost';
+  }
+
+  @override
+  String get continueLabel => 'Devam';
+
+  @override
+  String get interviewEvent => 'Görüşme';
 }

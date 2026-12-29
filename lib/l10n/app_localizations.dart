@@ -215,7 +215,7 @@ abstract class AppLocalizations {
   /// No description provided for @submit.
   ///
   /// In en, this message translates to:
-  /// **'Attend appointment'**
+  /// **'Go to the interview'**
   String get submit;
 
   /// No description provided for @approved.
@@ -1135,6 +1135,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A flawless file, thin savings, a close appointment, short-lived documents and frequent events. A fictional game challenge only; it does not predict real visa outcomes.'**
   String get realisticHint;
+
+  /// No description provided for @officer.
+  ///
+  /// In en, this message translates to:
+  /// **'Officer'**
+  String get officer;
+
+  /// No description provided for @questionNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Question {current}/{total}'**
+  String questionNumber(int current, int total);
+
+  /// No description provided for @contradicts.
+  ///
+  /// In en, this message translates to:
+  /// **'Your file contradicts this'**
+  String get contradicts;
+
+  /// No description provided for @interviewNote.
+  ///
+  /// In en, this message translates to:
+  /// **'A fictional interview. Keep your answers consistent with your file and history.'**
+  String get interviewNote;
+
+  /// No description provided for @resultBreakdown.
+  ///
+  /// In en, this message translates to:
+  /// **'File {file} · interview −{lost}'**
+  String resultBreakdown(int file, int lost);
+
+  /// No description provided for @continueLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get continueLabel;
+
+  /// No description provided for @interviewEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'Interview'**
+  String get interviewEvent;
 }
 
 class _AppLocalizationsDelegate

@@ -6,6 +6,8 @@ import 'package:visa_quest/engine/game.dart';
 import 'package:visa_quest/engine/routes.dart';
 import 'package:visa_quest/engine/save_codec.dart';
 
+import 'support.dart';
+
 const _one = '''[{"id":"offer","weight":1,"cooldown":10,"max":2,
 "when":{"minDay":3},
 "title":{"tr":"Teklif","en":"Offer"},"text":{"tr":"Metin","en":"Text"},
@@ -183,7 +185,7 @@ void main() {
           }, 'd${s.day}');
           g.decide(ActionId.rest, 'r${s.day}');
           if (!g.advance()) {
-            expect(g.submit(), isNotNull, reason: 'stuck on day ${s.day}');
+            expect(attend(g), isNotNull, reason: 'stuck on day ${s.day}');
           }
           expect(s.balance, greaterThanOrEqualTo(0));
           expect(s.leave, greaterThanOrEqualTo(0));
@@ -218,7 +220,7 @@ void main() {
 
   test('version 3 saves migrate; bad event state is rejected', () {
     final old = SaveCodec.encode(GameState())
-        .replaceFirst('"version":6', '"version":3,"documents":0')
+        .replaceFirst('"version":7', '"version":3,"documents":0')
         .replaceFirst('"seed":1,', '')
         .replaceFirst('"activeEvent":null,', '');
     expect(SaveCodec.decode(old).seed, 1);

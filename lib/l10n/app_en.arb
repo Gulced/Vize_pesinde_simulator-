@@ -19,7 +19,7 @@
   "actions": "YOUR CHOICES",
   "history": "Recent history",
   "none": "No decisions yet.",
-  "submit": "Attend appointment",
+  "submit": "Go to the interview",
   "approved": "Fictional result: approved",
   "moreDocuments": "Fictional result: additional documents requested",
   "appointmentOn": "Appointment: day",
@@ -303,5 +303,32 @@
         "type": "int"
       }
     }
-  }
+  },
+  "officer": "Officer",
+  "questionNumber": "Question {current}/{total}",
+  "@questionNumber": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "contradicts": "Your file contradicts this",
+  "interviewNote": "A fictional interview. Keep your answers consistent with your file and history.",
+  "resultBreakdown": "File {file} · interview −{lost}",
+  "@resultBreakdown": {
+    "placeholders": {
+      "file": {
+        "type": "int"
+      },
+      "lost": {
+        "type": "int"
+      }
+    }
+  },
+  "continueLabel": "Continue",
+  "interviewEvent": "Interview"
 }

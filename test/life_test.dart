@@ -3,6 +3,8 @@ import 'package:visa_quest/engine/documents.dart';
 import 'package:visa_quest/engine/game.dart';
 import 'package:visa_quest/engine/save_codec.dart';
 
+import 'support.dart';
+
 GameEngine _rich() => GameEngine(GameState()..balance = 5000);
 
 void _days(GameEngine g, int count) {
@@ -37,7 +39,7 @@ void main() {
     expect(full.readiness, 100);
     full.decide(ActionId.earlyAppointment, 'x');
     _days(full, 14);
-    expect(full.submit(), 'approved');
+    expect(attend(full), 'approved');
     expect(full.approvals, 1);
 
     final partial = _rich();
@@ -47,7 +49,7 @@ void main() {
     }
     partial.decide(ActionId.earlyAppointment, 'x');
     _days(partial, 14);
-    expect(partial.submit(), 'moreDocuments');
+    expect(attend(partial), 'moreDocuments');
     expect(partial.state.applied, isFalse);
     expect(partial.state.appointmentDay, partial.state.day + 7);
   });
@@ -57,7 +59,7 @@ void main() {
     _prepareAll(g);
     g.decide(ActionId.earlyAppointment, 'x');
     _days(g, 14);
-    g.submit();
+    attend(g);
     expect(g.beginJourney(g.route), isTrue);
     expect(g.isValid('passport'), isTrue);
     expect(g.state.papers.containsKey('insurance'), isFalse);
@@ -111,7 +113,7 @@ void main() {
     expect(loaded.family, 33);
 
     final old = SaveCodec.encode(GameState())
-        .replaceFirst('"version":6', '"version":4,"documents":50')
+        .replaceFirst('"version":7', '"version":4,"documents":50')
         .replaceFirst(RegExp(r'"papers":\{\},'), '');
     final migrated = GameEngine(SaveCodec.decode(old));
     expect(migrated.readiness, 50);
@@ -141,7 +143,7 @@ void main() {
     g.state.papers['bank'] = g.state.day;
     _days(g, 14);
     expect(g.advice, Advice.attend);
-    g.submit();
+    attend(g);
     g.state.energy = 5;
     expect(g.advice, Advice.plan);
   });

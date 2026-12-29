@@ -24,3 +24,13 @@ The numbers above are the base values; each level overrides or scales them.
 | Daily event chance / minimum gap | 22% / 4 | 28% / 3 | 36% / 2 |
 
 These are fictional game pressure and predict nothing about real visas.
+
+## Interview (`lib/engine/interview.dart`)
+Relaxed asks 2 questions, balanced 3, realistic 4. The purpose comes first, then
+questions raised by history (earlier refusal, freelance job, team move, earlier
+approval), then general ones rotating by seed and day.
+
+Score = file strength minus penalties: an evasive answer 8, a claim the file or
+history contradicts 20, a true statement 0. Good answers never add points, so
+they cannot replace a missing paper. Relaxed labels contradicting answers. Time
+and other actions are frozen while the interview is open. Entirely fictional.

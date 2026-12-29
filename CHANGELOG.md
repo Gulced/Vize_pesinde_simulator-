@@ -1,5 +1,7 @@
 # Changelog
 ## Unreleased
+Interview on appointment day: questions from the file and history, contradictions cost points and are logged; save v7.
+
 Three difficulty levels (relaxed, balanced, realistic) with tighter balanced rules; expiring papers can be renewed before an appointment; save v6.
 
 Documents with validity periods and three-way results; performance, raises, leave accrual, family and friends; four-tab layout with next-step hint, calendar and skip-ahead; vector portraits and character creator; route-specific and chained events (43 total); save v5.
