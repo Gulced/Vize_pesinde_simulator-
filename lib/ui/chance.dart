@@ -1,0 +1,156 @@
+import 'dart:math';
+
+import 'package:flutter/material.dart';
+
+import '../engine/game.dart';
+import '../l10n/app_localizations.dart';
+import 'theme.dart';
+
+Color chanceColor(int percent) => percent >= 75
+    ? good
+    : percent >= 45
+    ? warn
+    : bad;
+
+/// A half-circle gauge with the figure inside it.
+class ChanceDial extends StatelessWidget {
+  const ChanceDial(this.percent, {super.key, this.width = 120});
+  final int percent;
+  final double width;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
+    return SizedBox(
+      width: width,
+      height: width * .62,
+      child: CustomPaint(
+        painter: _DialPainter(percent),
+        child: Align(
+          alignment: Alignment.bottomCenter,
+          child: Text(
+            l.chancePercent(percent),
+            style: TextStyle(
+              fontFamily: numberFont,
+              fontWeight: FontWeight.w700,
+              fontSize: width * .27,
+              height: 1,
+              color: chanceColor(percent),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _DialPainter extends CustomPainter {
+  _DialPainter(this.percent);
+  final int percent;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final thick = size.width * .09;
+    final center = Offset(size.width / 2, size.height - 2);
+    final arc = Rect.fromCircle(
+      center: center,
+      radius: min(size.width / 2, size.height) - thick / 2 - 1,
+    );
+    Paint band(Color color, double width) => Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = width
+      ..strokeCap = StrokeCap.round
+      ..color = color;
+    canvas.drawArc(arc, pi, pi, false, band(panelDark, thick));
+    if (percent > 0) {
+      canvas.drawArc(
+        arc,
+        pi,
+        pi * percent / 100,
+        false,
+        band(chanceColor(percent), thick),
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _DialPainter old) => old.percent != percent;
+}
+
+String factorName(AppLocalizations l, Factor factor) => switch (factor) {
+  Factor.file => l.fileStrength,
+  Factor.country => l.factorCountry,
+  Factor.savings => l.factorSavings,
+  Factor.surplus => l.factorSurplus,
+  Factor.work => l.factorWork,
+  Factor.record => l.factorRecord,
+};
+
+/// The chance and what it is made of.
+class ChancePanel extends StatelessWidget {
+  const ChancePanel(this.game, {super.key, this.score});
+  final GameEngine game;
+
+  /// The file to judge; the one held now when null.
+  final int? score;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
+    final at = score ?? game.interviewScore;
+    final percent = game.chanceFor(score: at);
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(14),
+      decoration: card(panel, radius: 16, by: 4),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              ChanceDial(percent),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Text(
+                  l.visaChance,
+                  style: const TextStyle(
+                    fontFamily: displayFont,
+                    fontWeight: FontWeight.w700,
+                    fontSize: 22,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          Wrap(
+            spacing: 6,
+            runSpacing: 6,
+            children: [
+              for (final (factor, points) in game.factors(score: at))
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 3,
+                  ),
+                  decoration: BoxDecoration(
+                    color: (points < 0 ? coral : mint).withValues(alpha: .35),
+                    borderRadius: BorderRadius.circular(6),
+                  ),
+                  child: Text(
+                    '${factorName(l, factor)} ${points < 0 ? '−' : '+'}${points.abs()}',
+                    style: const TextStyle(fontSize: 12.5),
+                  ),
+                ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          Text(
+            l.chanceNote,
+            style: const TextStyle(color: muted, fontSize: 12),
+          ),
+        ],
+      ),
+    );
+  }
+}

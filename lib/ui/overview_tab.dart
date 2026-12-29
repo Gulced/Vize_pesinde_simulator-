@@ -7,6 +7,7 @@ import 'game/action_grid.dart';
 import 'game/hud.dart';
 import 'game/stage.dart';
 import 'doodle_icon.dart';
+import 'chance.dart';
 import 'route_flag.dart';
 import 'theme.dart';
 import 'view_context.dart';
@@ -103,8 +104,9 @@ class OverviewContent {
           ),
         ],
       ),
-      const SizedBox(height: 10),
-      const SizedBox(height: 10),
+      const SizedBox(height: 14),
+      ChancePanel(v.game),
+      const SizedBox(height: 14),
       Container(
         padding: const EdgeInsets.all(12),
         decoration: card(coral, radius: 18, by: 4),

@@ -1,13 +1,32 @@
 import 'package:flutter/material.dart';
 
 import '../engine/characters.dart';
+import '../engine/difficulty.dart';
+import '../engine/game.dart';
+import '../engine/routes.dart';
+import 'chance.dart';
 import '../l10n/app_localizations.dart';
 import 'portrait.dart';
 import 'theme.dart';
 
 /// Five people to choose from, each on their own colour of card.
 class CharacterPicker extends StatelessWidget {
-  const CharacterPicker(this.people, {super.key, required this.turkish});
+  const CharacterPicker(
+    this.people, {
+    super.key,
+    required this.turkish,
+    required this.route,
+  });
+  final RouteDefinition route;
+
+  /// The chance with a complete file at the start, on the balanced level.
+  int startChance(CharacterDefinition person) => GameEngine(
+    GameState()
+      ..balance = Difficulty.balanced.startingBalance(person.balance)
+      ..monthlyIncome = person.income
+      ..monthlyExpenses = person.expenses,
+    route,
+  ).chanceFor(score: 100);
   final List<CharacterDefinition> people;
   final bool turkish;
 
@@ -122,6 +141,14 @@ class CharacterPicker extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                Text(
+                  '${l.visaChance}: ${l.withFullFile(startChance(person))}',
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
+                    color: chanceColor(startChance(person)),
+                  ),
+                ),
                 Text(
                   '${l.startStrain} ${'◆' * strain(person)}${'◇' * (3 - strain(person))}',
                   style: const TextStyle(

@@ -3,6 +3,8 @@ import 'dart:ui' show PointMode;
 
 import 'package:flutter/material.dart';
 
+import '../l10n/app_localizations.dart';
+import 'event_card.dart';
 import 'theme.dart';
 
 /// Faint fibres over the whole screen, so flat fills read as paper.
@@ -452,4 +454,79 @@ class _CityPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _CityPainter old) => old.id != id;
+}
+
+/// What a choice costs or gives, one tag each, green or red by which way it
+/// helps.
+class EffectTags extends StatelessWidget {
+  const EffectTags(this.effects, {super.key});
+  final Map<String, int> effects;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
+    if (effects.isEmpty) return Text(l.noImmediateEffect);
+    return Padding(
+      padding: const EdgeInsets.only(top: 4),
+      child: Wrap(
+        spacing: 6,
+        runSpacing: 4,
+        children: [
+          for (final entry in effects.entries)
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+              decoration: BoxDecoration(
+                // A later appointment is neither a gain nor a loss.
+                color:
+                    (entry.key == 'appointment'
+                            ? butter
+                            : (entry.key == 'stress') == (entry.value < 0)
+                            ? mint
+                            : coral)
+                        .withValues(alpha: .4),
+                borderRadius: BorderRadius.circular(6),
+              ),
+              child: Text(
+                EventCard.describe(l, {entry.key: entry.value}),
+                style: const TextStyle(fontSize: 12.5, color: ink),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// A sheet pinned to the board: a red drawing pin over its top edge.
+class Pinned extends StatelessWidget {
+  const Pinned({super.key, required this.child});
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => Stack(
+    clipBehavior: Clip.none,
+    alignment: Alignment.topCenter,
+    children: [
+      child,
+      const Positioned(top: -9, child: ExcludeSemantics(child: _Pin())),
+    ],
+  );
+}
+
+class _Pin extends StatelessWidget {
+  const _Pin();
+
+  @override
+  Widget build(BuildContext context) => Container(
+    width: 20,
+    height: 20,
+    decoration: BoxDecoration(
+      shape: BoxShape.circle,
+      gradient: const RadialGradient(
+        center: Alignment(-.4, -.4),
+        colors: [Color(0xffee8b7c), bad],
+      ),
+      boxShadow: lift(3),
+    ),
+  );
 }

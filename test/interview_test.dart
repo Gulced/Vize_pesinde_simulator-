@@ -21,6 +21,17 @@ GameEngine _ready([Difficulty difficulty = Difficulty.balanced]) {
   return g;
 }
 
+/// The first seed whose draw asks for more papers on a ten-point weakness.
+int get seed => List.generate(100, (i) => i + 1).firstWhere(
+  (seed) =>
+      attend(
+        _ready(Difficulty.realistic)
+          ..state.fileNote = -10
+          ..state.seed = seed,
+      ) ==
+      'moreDocuments',
+);
+
 void main() {
   test('harder levels ask more questions, starting with the purpose', () {
     expect(
@@ -41,16 +52,16 @@ void main() {
     expect(g.state.interview, isNull);
   });
 
-  test('a claim the file contradicts costs the approval and is logged', () {
+  test('a claim the file contradicts costs chance and is logged', () {
     final g = _ready()..startInterview();
     final lie = g.question!.answers.firstWhere((a) => g.penaltyFor(a) == 20);
+    final before = g.chance;
     expect(g.answer(lie.id), isNull);
-    String? result;
+    expect(g.chance, lessThan(before - 15));
     while (g.state.interview != null) {
       final best = g.question!.answers.firstWhere((a) => g.penaltyFor(a) == 0);
-      result = g.answer(best.id);
+      g.answer(best.id);
     }
-    expect(result, 'moreDocuments');
     expect(
       g.state.history.any(
         (e) => e.key == 'answer:purpose:${lie.id}' && e.amount == 20,
@@ -61,15 +72,21 @@ void main() {
 
   test('good answers never make up for a missing paper', () {
     final g = _ready()..state.papers.remove('bank');
-    expect(attend(g), 'moreDocuments');
+    final ceiling = g.chance;
+    attend(g);
     expect(g.state.history.last.amount, 83);
+    expect(ceiling, lessThan(_ready().chance - 20));
   });
 
   test('a request for more documents clears the weakness that caused it', () {
-    final g = _ready(Difficulty.realistic)..state.fileNote = -10;
+    // This seed's draw goes against a ten-point weakness.
+    final g = _ready(Difficulty.realistic)
+      ..state.fileNote = -10
+      ..state.seed = seed;
     expect(attend(g), 'moreDocuments');
+    expect(g.state.fileNote, 0);
     g.state.day = g.state.appointmentDay!;
-    expect(attend(g), 'approved');
+    expect(g.chance, greaterThanOrEqualTo(70));
   });
 
   test('questions follow past decisions', () {

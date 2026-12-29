@@ -3,32 +3,20 @@ import 'package:visa_quest/engine/difficulty.dart';
 import 'package:visa_quest/engine/game.dart';
 import 'package:visa_quest/engine/save_codec.dart';
 
-import 'support.dart';
-
 GameEngine _at(Difficulty d) => GameEngine(
   GameState()
     ..difficulty = d
     ..balance = 5000,
 );
 
-String? _attendWithOneMissing(Difficulty d) {
-  final g = _at(d);
-  for (final id in ['passport', 'photo', 'form', 'work', 'bank']) {
-    g.prepare(id, id);
-    g.advance();
-  }
-  g.decide(ActionId.earlyAppointment, 'x');
-  for (var i = 0; i < 14; i++) {
-    g.advance();
-  }
-  return attend(g);
-}
-
 void main() {
-  test('one missing paper passes only on relaxed', () {
-    expect(_attendWithOneMissing(Difficulty.relaxed), 'approved');
-    expect(_attendWithOneMissing(Difficulty.balanced), 'moreDocuments');
-    expect(_attendWithOneMissing(Difficulty.realistic), 'moreDocuments');
+  test('one missing paper costs far less chance on relaxed', () {
+    final chances = [
+      for (final d in Difficulty.values) _at(d).chanceFor(score: 83),
+    ];
+    expect(chances[0], greaterThanOrEqualTo(80));
+    expect(chances[1], lessThan(70));
+    expect(chances[2], lessThan(chances[1]));
   });
 
   test('relaxed starts with more leave and waits less', () {

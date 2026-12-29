@@ -340,7 +340,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String thresholds(int approve, int retry) {
-    return '$approve+ onay · $retry+ ek belge hakkı · altı ret';
+    return '$approve+ güçlü dosya · $retry+ ek belge hakkı · altı ret riski';
   }
 
   @override
@@ -567,7 +567,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get balancedHint =>
-      'Onay için dosyanın neredeyse tamamı gerekir. Daha az birikim, biraz daha pahalı hayat.';
+      'Yüksek şans için dosyanın neredeyse tamamı gerekir. Daha az birikim, biraz daha pahalı hayat.';
 
   @override
   String get realisticHint =>
@@ -767,7 +767,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get howBody =>
-      'Her gün bir iş yaparsın. Rotanın belgelerini süreleri dolmadan hazırla, randevu al ve görüşmede dosyanla tutarlı cevap ver. Onay alınca yolculuğunu planla. Üç yılda beş şehri görmeye çalış; her yolculuk yıllık izninden düşer. Takıldığında Genel sekmesindeki ipucuna bak.';
+      'Amaç vize almak. Her gün bir iş yaparsın; her hamle vize şansını artırır ya da azaltır. Rotanın belgelerini süreleri dolmadan hazırla, randevu al ve görüşmede dosyanla tutarlı cevap ver. Karar, ekranda gördüğün şansa göre çıkar. Onay alınca yolculuğunu planla. Üç yılda beş şehri görmeye çalış; her yolculuk yıllık izninden düşer.';
 
   @override
   String get aboutTitle => 'Hakkında';
@@ -903,4 +903,43 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get stampDue => 'DİKKAT';
+
+  @override
+  String get visaChance => 'Vize şansı';
+
+  @override
+  String get chanceNote =>
+      'Kurgusal oyun ihtimali; gerçek bir sonucu göstermez.';
+
+  @override
+  String get factorCountry => 'Ülke koşulları';
+
+  @override
+  String get factorSavings => 'Birikim';
+
+  @override
+  String get factorSurplus => 'Aylık artan para';
+
+  @override
+  String get factorWork => 'İş performansı';
+
+  @override
+  String get factorRecord => 'Başvuru geçmişi';
+
+  @override
+  String get chanceByCountry => 'Ülkelere göre şansın';
+
+  @override
+  String get chanceByCountryNote =>
+      'Eksiksiz bir dosyayla, bugünkü durumuna göre.';
+
+  @override
+  String withFullFile(int value) {
+    return 'Tam dosyayla %$value';
+  }
+
+  @override
+  String chancePercent(int value) {
+    return '%$value';
+  }
 }

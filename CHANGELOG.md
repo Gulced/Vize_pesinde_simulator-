@@ -1,5 +1,7 @@
 # Changelog
 ## Unreleased
+The visa chance is now the heart of the game: shown with its reasons, per character and per country, and the decision is drawn from it. Interview, event and trip screens restyled.
+
 A more material look: paper, soft shadows, shaded figures, new title type, covers for the secondary pages and a skyline per country.
 
 A page for each country and history charts; save v9.

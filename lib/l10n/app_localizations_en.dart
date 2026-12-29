@@ -345,7 +345,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String thresholds(int approve, int retry) {
-    return '$approve+ approval · $retry+ second chance · below that refusal';
+    return '$approve+ strong file · $retry+ can ask for more · below risks refusal';
   }
 
   @override
@@ -571,7 +571,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get balancedHint =>
-      'Approval needs an almost complete file. Less savings and slightly costlier living.';
+      'A high chance needs an almost complete file. Less savings and slightly costlier living.';
 
   @override
   String get realisticHint =>
@@ -771,7 +771,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get howBody =>
-      'You do one thing each day. Prepare the route\'s documents before they expire, book an appointment and answer the interview in line with your file. Once approved, plan the trip. Try to see five cities in three years; every trip uses annual leave. When stuck, read the hint on the Overview tab.';
+      'The aim is the visa. You do one thing a day, and each move raises or lowers your chance. Prepare the route’s papers before they lapse, book, and answer consistently with your file. The decision is drawn from the chance you see. After an approval, plan your trip. Try to see five cities in three years; each trip uses annual leave.';
 
   @override
   String get aboutTitle => 'About';
@@ -907,4 +907,41 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stampDue => 'CHECK';
+
+  @override
+  String get visaChance => 'Visa chance';
+
+  @override
+  String get chanceNote => 'A fictional game figure; it shows no real outcome.';
+
+  @override
+  String get factorCountry => 'Country conditions';
+
+  @override
+  String get factorSavings => 'Savings';
+
+  @override
+  String get factorSurplus => 'Money left each month';
+
+  @override
+  String get factorWork => 'Work performance';
+
+  @override
+  String get factorRecord => 'Application record';
+
+  @override
+  String get chanceByCountry => 'Your chance by country';
+
+  @override
+  String get chanceByCountryNote => 'With a complete file, as you stand today.';
+
+  @override
+  String withFullFile(int value) {
+    return '$value% with a full file';
+  }
+
+  @override
+  String chancePercent(int value) {
+    return '$value%';
+  }
 }

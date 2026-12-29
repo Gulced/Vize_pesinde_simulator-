@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'chance.dart';
 import 'portrait.dart';
 import 'scene.dart';
 import 'theme.dart';
@@ -71,19 +72,42 @@ class InterviewCard extends StatelessWidget {
                   ),
                   style: const TextStyle(color: teal, fontSize: 12),
                 ),
-                const SizedBox(height: 6),
-                Text(
-                  game.question!.text.of(v.turkish),
-                  style: const TextStyle(
-                    fontSize: 20,
-                    fontWeight: FontWeight.w800,
+                const SizedBox(height: 8),
+                // The officer's words, in a speech bubble.
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.all(14),
+                  decoration: const BoxDecoration(
+                    color: Color(0xffe8eef2),
+                    borderRadius: BorderRadius.only(
+                      topRight: Radius.circular(16),
+                      bottomLeft: Radius.circular(16),
+                      bottomRight: Radius.circular(16),
+                    ),
+                  ),
+                  child: Text(
+                    game.question!.text.of(v.turkish),
+                    style: const TextStyle(
+                      fontFamily: displayFont,
+                      fontSize: 21,
+                      height: 1.3,
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
                 ),
                 const SizedBox(height: 10),
-                for (final answer in game.offeredAnswers)
+                for (final (i, answer) in game.offeredAnswers.indexed)
                   Card(
                     color: panel,
                     child: ListTile(
+                      leading: ExcludeSemantics(
+                        child: CircleAvatar(
+                          radius: 15,
+                          backgroundColor: navy,
+                          foregroundColor: panel,
+                          child: Text(String.fromCharCode(65 + i)),
+                        ),
+                      ),
                       title: Text(answer.text.of(v.turkish)),
                       subtitle:
                           guided && answer.holds != null && !answer.holds!(game)
@@ -96,6 +120,9 @@ class InterviewCard extends StatelessWidget {
                       onTap: v.locked ? null : () => onAnswer(answer.id),
                     ),
                   ),
+                const SizedBox(height: 10),
+                ChancePanel(game),
+                const SizedBox(height: 10),
                 Text(
                   l.interviewNote,
                   style: const TextStyle(color: muted, fontSize: 12),

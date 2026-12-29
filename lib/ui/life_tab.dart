@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../engine/game.dart';
 import 'charts.dart';
+import 'chance.dart';
+import 'route_flag.dart';
 import 'doodle_icon.dart';
 import 'paper.dart';
 import 'difficulty_text.dart';
@@ -90,6 +92,46 @@ class LifeTab extends StatelessWidget {
             ],
           ),
         ),
+        sectionTitle(l.chanceByCountry),
+        Text(l.chanceByCountryNote, style: const TextStyle(color: muted)),
+        for (final route in v.routes.routes)
+          () {
+            final percent = v.game.toward(route).chanceFor(score: 100);
+            return Padding(
+              padding: const EdgeInsets.symmetric(vertical: 6),
+              child: Row(
+                children: [
+                  RouteFlag(route.id),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(route.name(v.turkish)),
+                        const SizedBox(height: 4),
+                        LinearProgressIndicator(
+                          value: percent / 100,
+                          minHeight: 9,
+                          borderRadius: BorderRadius.circular(6),
+                          backgroundColor: panelDark,
+                          color: chanceColor(percent),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Text(
+                    l.chancePercent(percent),
+                    style: const TextStyle(
+                      fontFamily: numberFont,
+                      fontWeight: FontWeight.w700,
+                      fontSize: 20,
+                    ),
+                  ),
+                ],
+              ),
+            );
+          }(),
         sectionTitle(l.skills),
         Wrap(
           spacing: 8,

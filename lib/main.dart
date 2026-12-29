@@ -9,6 +9,7 @@ import 'ui/splash.dart';
 import 'ui/paper.dart';
 import 'ui/about.dart';
 import 'ui/country_screen.dart';
+import 'ui/chance.dart';
 
 import 'l10n/app_localizations.dart';
 import 'engine/game.dart';
@@ -555,6 +556,7 @@ class _DashboardState extends State<Dashboard> {
         builder: (context) => CharacterPicker(
           characters!.characters,
           turkish: Localizations.localeOf(context).languageCode == 'tr',
+          route: game.route,
         ),
       );
 
@@ -598,8 +600,25 @@ class _DashboardState extends State<Dashboard> {
                         ),
                       ],
                     ),
-                    subtitle: Text(
-                      '${l.fee}: ${route.fee} · ${l.wait}: ${route.waitDays} ${l.days}',
+                    subtitle: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          '${l.fee}: ${route.fee} · ${l.wait}: ${route.waitDays} ${l.days}',
+                        ),
+                        () {
+                          final percent = game
+                              .toward(route)
+                              .chanceFor(score: 100);
+                          return Text(
+                            l.withFullFile(percent),
+                            style: TextStyle(
+                              fontWeight: FontWeight.w700,
+                              color: chanceColor(percent),
+                            ),
+                          );
+                        }(),
+                      ],
                     ),
                     onTap: () => Navigator.pop(context, route),
                   ),

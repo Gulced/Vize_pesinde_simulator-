@@ -38,7 +38,8 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(find.text('Ek proje teklifi'), findsOneWidget);
-      expect(find.text('Enerji −20 · Stres +10'), findsOneWidget);
+      expect(find.text('Enerji −20'), findsOneWidget);
+      expect(find.text('Stres +10'), findsOneWidget);
 
       await tester.tap(find.text('English'));
       await tester.pumpAndSettle();

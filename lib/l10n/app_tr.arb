@@ -138,7 +138,7 @@
   "friendTime": "Arkadaşlarla buluş",
   "friendDetail": "−40 bütçe · −10 stres · arkadaşlık güçlenir",
   "fileStrength": "Dosya gücü",
-  "thresholds": "{approve}+ onay · {retry}+ ek belge hakkı · altı ret",
+  "thresholds": "{approve}+ güçlü dosya · {retry}+ ek belge hakkı · altı ret riski",
   "@thresholds": {
     "placeholders": {
       "approve": {
@@ -295,7 +295,7 @@
   "balanced": "Dengeli",
   "realistic": "Gerçekçi",
   "relaxedHint": "Bir belge eksikse de onay çıkabilir. Birikimin tam, izin bol, randevu erken gelir, belgeler uzun süre geçerli.",
-  "balancedHint": "Onay için dosyanın neredeyse tamamı gerekir. Daha az birikim, biraz daha pahalı hayat.",
+  "balancedHint": "Yüksek şans için dosyanın neredeyse tamamı gerekir. Daha az birikim, biraz daha pahalı hayat.",
   "realisticHint": "Eksiksiz dosya, az birikim, yakın randevu, kısa süreli belgeler ve sık olaylar. Yalnızca kurgusal oyun zorluğudur; gerçek vize sonucunu tahmin etmez.",
   "@overtimeDetail": {
     "placeholders": {
@@ -483,7 +483,7 @@
   "visited": "Gidildi",
   "helpTitle": "Ayarlar, yardım ve gizlilik",
   "howTitle": "Nasıl oynanır",
-  "howBody": "Her gün bir iş yaparsın. Rotanın belgelerini süreleri dolmadan hazırla, randevu al ve görüşmede dosyanla tutarlı cevap ver. Onay alınca yolculuğunu planla. Üç yılda beş şehri görmeye çalış; her yolculuk yıllık izninden düşer. Takıldığında Genel sekmesindeki ipucuna bak.",
+  "howBody": "Amaç vize almak. Her gün bir iş yaparsın; her hamle vize şansını artırır ya da azaltır. Rotanın belgelerini süreleri dolmadan hazırla, randevu al ve görüşmede dosyanla tutarlı cevap ver. Karar, ekranda gördüğün şansa göre çıkar. Onay alınca yolculuğunu planla. Üç yılda beş şehri görmeye çalış; her yolculuk yıllık izninden düşer.",
   "aboutTitle": "Hakkında",
   "aboutBody": "Vize Peşinde kurgusal bir yaşam ve başvuru oyunudur. Ülkeler için kullanılan ücretler, süreler, sorular ve sonuçlar uydurmadır; gerçek vize kurallarını, istatistiklerini veya sonuçlarını göstermez. Gerçek bir başvuru için resmi kaynaklara bak.",
   "privacyTitle": "Gizlilik",
@@ -535,5 +535,30 @@
   "stampReady": "TAMAM",
   "stampMissing": "YOK",
   "stampExpired": "GEÇTİ",
-  "stampDue": "DİKKAT"
+  "stampDue": "DİKKAT",
+  "visaChance": "Vize şansı",
+  "chanceNote": "Kurgusal oyun ihtimali; gerçek bir sonucu göstermez.",
+  "factorCountry": "Ülke koşulları",
+  "factorSavings": "Birikim",
+  "factorSurplus": "Aylık artan para",
+  "factorWork": "İş performansı",
+  "factorRecord": "Başvuru geçmişi",
+  "chanceByCountry": "Ülkelere göre şansın",
+  "chanceByCountryNote": "Eksiksiz bir dosyayla, bugünkü durumuna göre.",
+  "withFullFile": "Tam dosyayla %{value}",
+  "chancePercent": "%{value}",
+  "@withFullFile": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "@chancePercent": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  }
 }

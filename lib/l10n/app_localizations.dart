@@ -725,7 +725,7 @@ abstract class AppLocalizations {
   /// No description provided for @thresholds.
   ///
   /// In en, this message translates to:
-  /// **'{approve}+ approval · {retry}+ second chance · below that refusal'**
+  /// **'{approve}+ strong file · {retry}+ can ask for more · below risks refusal'**
   String thresholds(int approve, int retry);
 
   /// No description provided for @fileNote.
@@ -1127,7 +1127,7 @@ abstract class AppLocalizations {
   /// No description provided for @balancedHint.
   ///
   /// In en, this message translates to:
-  /// **'Approval needs an almost complete file. Less savings and slightly costlier living.'**
+  /// **'A high chance needs an almost complete file. Less savings and slightly costlier living.'**
   String get balancedHint;
 
   /// No description provided for @realisticHint.
@@ -1451,7 +1451,7 @@ abstract class AppLocalizations {
   /// No description provided for @howBody.
   ///
   /// In en, this message translates to:
-  /// **'You do one thing each day. Prepare the route\'s documents before they expire, book an appointment and answer the interview in line with your file. Once approved, plan the trip. Try to see five cities in three years; every trip uses annual leave. When stuck, read the hint on the Overview tab.'**
+  /// **'The aim is the visa. You do one thing a day, and each move raises or lowers your chance. Prepare the route’s papers before they lapse, book, and answer consistently with your file. The decision is drawn from the chance you see. After an approval, plan your trip. Try to see five cities in three years; each trip uses annual leave.'**
   String get howBody;
 
   /// No description provided for @aboutTitle.
@@ -1705,6 +1705,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'CHECK'**
   String get stampDue;
+
+  /// No description provided for @visaChance.
+  ///
+  /// In en, this message translates to:
+  /// **'Visa chance'**
+  String get visaChance;
+
+  /// No description provided for @chanceNote.
+  ///
+  /// In en, this message translates to:
+  /// **'A fictional game figure; it shows no real outcome.'**
+  String get chanceNote;
+
+  /// No description provided for @factorCountry.
+  ///
+  /// In en, this message translates to:
+  /// **'Country conditions'**
+  String get factorCountry;
+
+  /// No description provided for @factorSavings.
+  ///
+  /// In en, this message translates to:
+  /// **'Savings'**
+  String get factorSavings;
+
+  /// No description provided for @factorSurplus.
+  ///
+  /// In en, this message translates to:
+  /// **'Money left each month'**
+  String get factorSurplus;
+
+  /// No description provided for @factorWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Work performance'**
+  String get factorWork;
+
+  /// No description provided for @factorRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Application record'**
+  String get factorRecord;
+
+  /// No description provided for @chanceByCountry.
+  ///
+  /// In en, this message translates to:
+  /// **'Your chance by country'**
+  String get chanceByCountry;
+
+  /// No description provided for @chanceByCountryNote.
+  ///
+  /// In en, this message translates to:
+  /// **'With a complete file, as you stand today.'**
+  String get chanceByCountryNote;
+
+  /// No description provided for @withFullFile.
+  ///
+  /// In en, this message translates to:
+  /// **'{value}% with a full file'**
+  String withFullFile(int value);
+
+  /// No description provided for @chancePercent.
+  ///
+  /// In en, this message translates to:
+  /// **'{value}%'**
+  String chancePercent(int value);
 }
 
 class _AppLocalizationsDelegate

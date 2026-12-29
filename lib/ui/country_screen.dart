@@ -5,6 +5,7 @@ import '../engine/game.dart';
 import '../engine/routes.dart';
 import '../l10n/app_localizations.dart';
 import 'charts.dart';
+import 'chance.dart';
 import 'doodle_icon.dart';
 import 'paper.dart';
 import 'route_flag.dart';
@@ -91,6 +92,17 @@ class CountryScreen extends StatelessWidget {
               ),
             ),
           ),
+          sectionTitle(l.visaChance),
+          // This route is judged on the file in hand; another on a full one.
+          ChancePanel(
+            game.toward(route),
+            score: route.id == game.route.id ? null : 100,
+          ),
+          if (route.id != game.route.id)
+            Text(
+              l.chanceByCountryNote,
+              style: const TextStyle(color: muted, fontSize: 12),
+            ),
           sectionTitle(l.papersNeeded),
           Container(
             width: double.infinity,

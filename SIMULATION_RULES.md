@@ -37,6 +37,22 @@ history contradicts 20, a true statement 0. Good answers never add points, so
 they cannot replace a missing paper. Relaxed labels contradicting answers. Time
 and other actions are frozen while the interview is open. Entirely fictional.
 
+## Visa chance (`GameEngine.factors`)
+The decision is drawn from a chance the player can see; it is fiction and
+predicts nothing. Never a factor: looks, name, nationality.
+
+- File: score at or above the approval mark 68 plus the surplus points; between
+  the two marks 30 to 65; below the second mark 0 to 25. A score of 0 is 0.
+- Country: (predictability + capacity − complexity − density) × score / 200.
+- Savings: +5 with four fees or more, −5 below one fee.
+- Money left monthly: +3 from 400, −3 at 150 or less.
+- Work performance: +4 from 70, −4 below 35.
+- Record: +3 per approval (max 9), −6 per refusal (max 12).
+
+Capped at 0 to 97. The draw uses the career seed and the day, so reloading does
+not change it. Missed draw: more documents if the score reaches the second mark,
+otherwise refusal.
+
 ## Trips (`lib/engine/trip.dart`)
 One optional trip per approval. Departure in 5, 15 or 30 days (flight price 130,
 100 or 80%); 3 or 5 days, each costing a day of leave; direct (300) or stopover

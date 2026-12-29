@@ -112,6 +112,13 @@ class Sample {
 
 /// One a week; this many cover the three career years and a little more.
 const maxSamples = 200;
+
+/// What a visa chance is made of. The file sets the base; the rest nudges it.
+/// Nothing about looks, names or nationality is ever a factor.
+enum Factor { file, country, savings, surplus, work, record }
+
+/// No application is a sure thing.
+const maxChance = 97;
 const yearDays = 360;
 const careerDays = 3 * yearDays;
 const carriedLeave = 3;
@@ -129,6 +136,9 @@ class GameEngine {
   RouteDefinition route;
 
   static const _firstEventDay = 3;
+
+  /// The same career looking at another destination.
+  GameEngine toward(RouteDefinition other) => GameEngine(state, other, events);
 
   Difficulty get rules => state.difficulty;
   int _scaledCost(int base) => base * rules.costPercent ~/ 100;
@@ -774,6 +784,80 @@ class GameEngine {
     return true;
   }
 
+  int _fileChance(int score) {
+    final high = rules.approvedAt, low = rules.retryAt;
+    if (score >= high) return 68 + (score - high);
+    if (score >= low) return 30 + (score - low) * 35 ~/ (high - low);
+    return score * 25 ~/ low;
+  }
+
+  /// The parts of the chance for a file of this [score]; they add up to it.
+  /// This is a fictional game figure and predicts no real decision.
+  List<(Factor, int)> factors({required int score}) {
+    if (score <= 0) return const [(Factor.file, 0)];
+    int count(String key) => state.history.where((e) => e.key == key).length;
+    int metric(String key) => route.metrics[key] ?? 50;
+    final surplus = state.monthlyIncome - state.monthlyExpenses;
+    final parts = <(Factor, int)>[
+      (Factor.file, min(maxChance, _fileChance(score))),
+      // Where the route is predictable and has room, the same file goes
+      // further; weighted by the file, so it cannot carry an empty one.
+      (
+        Factor.country,
+        (metric('predictability') +
+                metric('capacity') -
+                metric('complexity') -
+                metric('density')) *
+            score ~/
+            200,
+      ),
+      (
+        Factor.savings,
+        state.balance >= fee * 4
+            ? 5
+            : state.balance < fee
+            ? -5
+            : 0,
+      ),
+      (
+        Factor.surplus,
+        surplus >= 400
+            ? 3
+            : surplus <= 150
+            ? -3
+            : 0,
+      ),
+      (
+        Factor.work,
+        state.performance >= 70
+            ? 4
+            : state.performance < 35
+            ? -4
+            : 0,
+      ),
+      (
+        Factor.record,
+        min(9, count('approved') * 3) - min(12, count('rejected') * 6),
+      ),
+    ];
+    // Trim or lift the last parts so the list still adds up within 0..97.
+    final total = parts.fold(0, (sum, p) => sum + p.$2);
+    final excess = total - total.clamp(0, maxChance);
+    if (excess != 0) parts[0] = (Factor.file, parts[0].$2 - excess);
+    return [
+      for (final (i, part) in parts.indexed)
+        if (i == 0 || part.$2 != 0) part,
+    ];
+  }
+
+  int chanceFor({required int score}) =>
+      factors(score: score).fold(0, (sum, part) => sum + part.$2);
+
+  /// The chance if the interview were decided now.
+  int get chance => chanceFor(score: interviewScore);
+
+  int get interviewScore => (readiness - interviewPenalty).clamp(0, 100);
+
   InterviewQuestion? get question {
     final interview = state.interview;
     return interview == null
@@ -823,11 +907,12 @@ class GameEngine {
     return total;
   }
 
-  /// A strong file is approved, a thin one rejected, and one in between gets a
-  /// second appointment. Good answers cannot replace missing papers.
+  /// The officer decides by the chance, drawn from the career's seed and the
+  /// day, so reloading cannot change it. A file short of strong that is not
+  /// approved is asked for more; a weak one is refused.
   String _decide() {
-    final score = (readiness - interviewPenalty).clamp(0, 100);
-    final result = score >= rules.approvedAt
+    final score = interviewScore;
+    final result = _roll(11) % 100 < chanceFor(score: score)
         ? 'approved'
         : score >= rules.retryAt
         ? 'moreDocuments'

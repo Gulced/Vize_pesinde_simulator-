@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'doodle_icon.dart';
 import '../engine/trip.dart';
-import 'event_card.dart';
+import 'paper.dart';
 import 'scene.dart';
 import 'theme.dart';
 import 'view_context.dart';
@@ -76,11 +76,29 @@ class _TripPlannerState extends State<TripPlanner> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            l.planTrip(game.route.city(v.turkish)),
-            style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800),
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.all(14),
+            decoration: card(navy, radius: 12, by: 3),
+            child: Row(
+              children: [
+                const DoodleIcon(Doodle.plane, size: 36, fill: butter),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Text(
+                    l.planTrip(game.route.city(v.turkish)),
+                    style: const TextStyle(
+                      fontFamily: displayFont,
+                      fontSize: 21,
+                      fontWeight: FontWeight.w700,
+                      color: panel,
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 14),
           choice(
             l.departure,
             [for (final d in Departure.values) (d, l.inDays(d.inDays))],
@@ -109,7 +127,15 @@ class _TripPlannerState extends State<TripPlanner> {
             stay,
             (s) => stay = s,
           ),
-          Text(l.tripCost(game.tripPrice(plan), length)),
+          const Divider(color: Color(0x553a2a14)),
+          Text(
+            l.tripCost(game.tripPrice(plan), length),
+            style: const TextStyle(
+              fontFamily: typeFont,
+              fontSize: 17,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
           if (problem != null)
             Text(problem, style: const TextStyle(color: warn)),
           const SizedBox(height: 8),
@@ -146,13 +172,21 @@ class TripCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          SceneArt(
-            const [
-              SceneKind.arrival,
-              SceneKind.day,
-              SceneKind.departure,
-            ][game.state.trip!.moment],
-            seed: v.routes.routes.indexWhere((r) => r.id == game.route.id) + 1,
+          Pinned(
+            child: Container(
+              padding: const EdgeInsets.all(8),
+              decoration: card(Colors.white, radius: 4, by: 4),
+              child: SceneArt(
+                const [
+                  SceneKind.arrival,
+                  SceneKind.day,
+                  SceneKind.departure,
+                ][game.state.trip!.moment],
+                seed:
+                    v.routes.routes.indexWhere((r) => r.id == game.route.id) +
+                    1,
+              ),
+            ),
           ),
           const SizedBox(height: 10),
           Text(
@@ -163,7 +197,12 @@ class TripCard extends StatelessWidget {
           const SizedBox(height: 6),
           Text(
             moment.text.of(v.turkish),
-            style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800),
+            style: const TextStyle(
+              fontFamily: displayFont,
+              fontSize: 21,
+              height: 1.3,
+              fontWeight: FontWeight.w700,
+            ),
           ),
           const SizedBox(height: 10),
           for (final choice in moment.choices)
@@ -171,7 +210,7 @@ class TripCard extends StatelessWidget {
               color: panel,
               child: ListTile(
                 title: Text(choice.text.of(v.turkish)),
-                subtitle: Text(EventCard.describe(l, choice.effects)),
+                subtitle: EffectTags(choice.effects),
                 enabled: !v.locked && game.canTake(choice.id),
                 onTap: !v.locked && game.canTake(choice.id)
                     ? () => onTake(choice.id)

@@ -138,7 +138,7 @@
   "friendTime": "Meet friends",
   "friendDetail": "−40 budget · −10 stress · stronger friendship",
   "fileStrength": "File strength",
-  "thresholds": "{approve}+ approval · {retry}+ second chance · below that refusal",
+  "thresholds": "{approve}+ strong file · {retry}+ can ask for more · below risks refusal",
   "@thresholds": {
     "placeholders": {
       "approve": {
@@ -295,7 +295,7 @@
   "balanced": "Balanced",
   "realistic": "Realistic",
   "relaxedHint": "A file with one gap can still pass. Full savings, plenty of leave, earlier appointments, longer-lasting documents.",
-  "balancedHint": "Approval needs an almost complete file. Less savings and slightly costlier living.",
+  "balancedHint": "A high chance needs an almost complete file. Less savings and slightly costlier living.",
   "realisticHint": "A flawless file, thin savings, a close appointment, short-lived documents and frequent events. A fictional game challenge only; it does not predict real visa outcomes.",
   "@overtimeDetail": {
     "placeholders": {
@@ -483,7 +483,7 @@
   "visited": "Visited",
   "helpTitle": "Settings, help and privacy",
   "howTitle": "How to play",
-  "howBody": "You do one thing each day. Prepare the route's documents before they expire, book an appointment and answer the interview in line with your file. Once approved, plan the trip. Try to see five cities in three years; every trip uses annual leave. When stuck, read the hint on the Overview tab.",
+  "howBody": "The aim is the visa. You do one thing a day, and each move raises or lowers your chance. Prepare the route’s papers before they lapse, book, and answer consistently with your file. The decision is drawn from the chance you see. After an approval, plan your trip. Try to see five cities in three years; each trip uses annual leave.",
   "aboutTitle": "About",
   "aboutBody": "Visa Quest is a fictional life and application game. The fees, waiting times, questions and results used for each country are invented; they do not describe real visa rules, statistics or outcomes. For a real application, check official sources.",
   "privacyTitle": "Privacy",
@@ -535,5 +535,30 @@
   "stampReady": "FILED",
   "stampMissing": "NONE",
   "stampExpired": "LAPSED",
-  "stampDue": "CHECK"
+  "stampDue": "CHECK",
+  "visaChance": "Visa chance",
+  "chanceNote": "A fictional game figure; it shows no real outcome.",
+  "factorCountry": "Country conditions",
+  "factorSavings": "Savings",
+  "factorSurplus": "Money left each month",
+  "factorWork": "Work performance",
+  "factorRecord": "Application record",
+  "chanceByCountry": "Your chance by country",
+  "chanceByCountryNote": "With a complete file, as you stand today.",
+  "withFullFile": "{value}% with a full file",
+  "chancePercent": "{value}%",
+  "@withFullFile": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "@chancePercent": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  }
 }
