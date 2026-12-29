@@ -781,7 +781,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get privacyBody =>
-      'Hesap, reklam, takip veya uygulama içi satın alma yok. Oyun, girdiğin bilgileri hiçbir yere göndermez. Karakter adın ve kayıtların yalnızca bu cihazda saklanır; uygulamayı ya da site verilerini silersen kayıtlar da silinir.';
+      'Hesap yok. Oyuna girdiğin bilgiler, karakter adın ve kayıtların yalnızca bu cihazda saklanır; uygulamayı ya da site verilerini silersen kayıtlar da silinir. iPhone ve iPad\'de, istersen izleyebileceğin ödüllü videolar için Google\'ın reklam hizmeti kullanılır; bu hizmet cihaz ve kullanım bilgisi toplayabilir. Kişiselleştirilmiş reklam istenmez.';
 
   @override
   String get licences => 'Açık kaynak lisansları';

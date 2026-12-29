@@ -1,13 +1,19 @@
 # Gizlilik / Privacy
 
-Vize Peşinde hiçbir veri toplamaz, paylaşmaz ve seni izlemez. Hesap, reklam ve
-uygulama içi satın alma yoktur. Oyun kayıtların yalnızca cihazında durur;
-uygulamayı silersen silinir.
+Hesap ve uygulama içi satın alma yoktur. Oyuna girdiğin bilgiler ve kayıtların
+yalnızca cihazında durur; uygulamayı silersen silinir. İstersen kurulan
+hatırlatmalar da yalnızca cihazında zamanlanır.
 
-Visa Quest collects and shares no data and does not track you. There are no
-accounts, ads or in-app purchases. Saves stay on your device and are deleted
-with the app.
+İsteğe bağlı ödüllü videolar Google AdMob ile sunulur. Google'ın hizmeti, video
+izlemesen de, IP adresi (yaklaşık konum), cihaz bilgisi, reklam etkileşimi ve
+tanılama verisi toplayabilir. Kişiselleştirilmiş reklam istenmez. Ayrıntı:
+https://policies.google.com/privacy
 
-Reminders, if you ask for one, are scheduled on your device only; nothing is sent
-to us. / İstersen kurulan hatırlatmalar yalnızca cihazında zamanlanır; bize
-hiçbir şey gönderilmez.
+There are no accounts or in-app purchases. What you type and your saves stay on
+your device and are deleted with the app. Reminders you ask for are scheduled on
+your device only.
+
+Optional rewarded videos come from Google AdMob. Google's service may collect IP
+address (approximate location), device information, ad interactions and
+diagnostics, even if you never watch a video. Personalised ads are not
+requested. Details: https://policies.google.com/privacy

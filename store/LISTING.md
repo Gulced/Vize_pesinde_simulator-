@@ -16,9 +16,10 @@ Nothing here has been submitted. Fields marked **you** need the account owner.
 
 ## Settings
 - Primary category: Games / Simulation
-- Price: free; no ads, tracking or in-app purchases
-- Age rating questionnaire: no violence, gambling, user content or web access
-- App Privacy: "Data Not Collected" (saves stay on the device)
+- Price: free, with optional rewarded video ads; no in-app purchases yet
+- Age rating questionnaire: no violence, gambling or user content; declare that it shows advertising
+- App Privacy: declare what the Google Mobile Ads SDK collects (see Google's
+  "data disclosure" page for iOS); "Data Not Collected" no longer applies
 - Export compliance: no non-exempt encryption (declared in Info.plist)
 
 ## Still needed

@@ -75,60 +75,66 @@ class _SplashState extends State<Splash> with SingleTickerProviderStateMixin {
                 builder: (context, box) => SingleChildScrollView(
                   child: ConstrainedBox(
                     constraints: BoxConstraints(minHeight: box.maxHeight),
-                    child: IntrinsicHeight(
-                      child: FadeTransition(
-                        opacity: CurvedAnimation(
-                          parent: controller,
-                          curve: const Interval(0, .5),
-                        ),
-                        child: Padding(
-                          padding: const EdgeInsets.fromLTRB(24, 36, 24, 18),
-                          child: Column(
-                            children: [
-                              Semantics(
-                                label: l.title,
-                                header: true,
-                                child: ExcludeSemantics(
-                                  child: FittedBox(
-                                    fit: BoxFit.scaleDown,
-                                    child: Column(
-                                      children: [
-                                        for (final (i, word) in title.indexed)
-                                          Text(
-                                            word,
-                                            style: TextStyle(
-                                              fontFamily: displayFont,
-                                              fontWeight: FontWeight.w800,
-                                              fontSize: 62 * scale,
-                                              height: .98,
-                                              letterSpacing: 4,
-                                              color: i == 0 ? chalk : gold,
-                                              shadows: const [
-                                                Shadow(
-                                                  color: Color(0x99000000),
-                                                  blurRadius: 18,
-                                                ),
-                                              ],
+                    // No IntrinsicHeight: it measures the narrow notice at
+                    // the full width and comes up short on a wide screen.
+                    child: FadeTransition(
+                      opacity: CurvedAnimation(
+                        parent: controller,
+                        curve: const Interval(0, .5),
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(24, 36, 24, 18),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Column(
+                              children: [
+                                Semantics(
+                                  label: l.title,
+                                  header: true,
+                                  child: ExcludeSemantics(
+                                    child: FittedBox(
+                                      fit: BoxFit.scaleDown,
+                                      child: Column(
+                                        children: [
+                                          for (final (i, word) in title.indexed)
+                                            Text(
+                                              word,
+                                              style: TextStyle(
+                                                fontFamily: displayFont,
+                                                fontWeight: FontWeight.w800,
+                                                fontSize: 62 * scale,
+                                                height: .98,
+                                                letterSpacing: 4,
+                                                color: i == 0 ? chalk : gold,
+                                                shadows: const [
+                                                  Shadow(
+                                                    color: Color(0x99000000),
+                                                    blurRadius: 18,
+                                                  ),
+                                                ],
+                                              ),
                                             ),
-                                          ),
-                                      ],
+                                        ],
+                                      ),
                                     ),
                                   ),
                                 ),
-                              ),
-                              const SizedBox(height: 12),
-                              Text(
-                                l.splashTagline,
-                                textAlign: TextAlign.center,
-                                style: TextStyle(
-                                  color: chalk,
-                                  fontSize: 15 * scale,
-                                  letterSpacing: 1,
+                                const SizedBox(height: 12),
+                                Text(
+                                  l.splashTagline,
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(
+                                    color: chalk,
+                                    fontSize: 15 * scale,
+                                    letterSpacing: 1,
+                                  ),
                                 ),
-                              ),
-                              const Spacer(),
-                              const SizedBox(height: 24),
-                              ConstrainedBox(
+                              ],
+                            ),
+                            Padding(
+                              padding: const EdgeInsets.only(top: 24),
+                              child: ConstrainedBox(
                                 constraints: const BoxConstraints(
                                   maxWidth: 420,
                                 ),
@@ -169,8 +175,8 @@ class _SplashState extends State<Splash> with SingleTickerProviderStateMixin {
                                   ],
                                 ),
                               ),
-                            ],
-                          ),
+                            ),
+                          ],
                         ),
                       ),
                     ),

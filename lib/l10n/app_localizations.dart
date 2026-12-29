@@ -1475,7 +1475,7 @@ abstract class AppLocalizations {
   /// No description provided for @privacyBody.
   ///
   /// In en, this message translates to:
-  /// **'There are no accounts, ads, tracking or in-app purchases. The game sends nothing you enter anywhere. Your character\'s name and saves stay on this device; deleting the app or site data deletes them.'**
+  /// **'There is no account. What you type, your character’s name and your saves stay on this device; deleting the app or site data deletes them. On iPhone and iPad, Google’s ad service provides the optional rewarded videos; it may collect device and usage information. Personalised ads are not requested.'**
   String get privacyBody;
 
   /// No description provided for @licences.

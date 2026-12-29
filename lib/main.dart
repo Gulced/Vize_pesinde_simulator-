@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'audio/music.dart';
 import 'audio/sound.dart';
 import 'ads.dart';
+import 'admob_ads.dart';
 import 'engine/waits.dart';
 import 'reminders.dart';
 import 'ui/waiting_card.dart';
@@ -45,7 +46,10 @@ import 'ui/verdict.dart';
 import 'ui/view_context.dart';
 import 'ui/money.dart';
 
-void main() => runApp(const VisaQuest(intro: true));
+void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+  runApp(VisaQuest(intro: true, ads: platformAds()));
+}
 
 class VisaQuest extends StatefulWidget {
   const VisaQuest({

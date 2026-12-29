@@ -95,7 +95,8 @@ class CalendarTab extends StatelessWidget {
                     final day = first + week * 7 + i;
                     final marks = entries.where((e) => e.day == day);
                     return Container(
-                      height: 52,
+                      // Grows with the player's text size.
+                      height: MediaQuery.textScalerOf(context).scale(56),
                       margin: const EdgeInsets.all(2),
                       decoration: BoxDecoration(
                         color: day < today ? panelDark : panel,
