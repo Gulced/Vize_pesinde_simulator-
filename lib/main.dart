@@ -3,6 +3,9 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'audio/sound.dart';
+import 'ui/about.dart';
+
 import 'l10n/app_localizations.dart';
 import 'engine/game.dart';
 import 'engine/characters.dart';
@@ -35,7 +38,9 @@ class VisaQuest extends StatefulWidget {
     this.catalog,
     this.characters,
     this.events,
+    this.sound,
   });
+  final SoundPlayer? sound;
   final EventCatalog? events;
   final KeyValueStore? store;
   final RouteCatalog? catalog;
@@ -66,6 +71,7 @@ class _VisaQuestState extends State<VisaQuest> {
       catalog: widget.catalog,
       characters: widget.characters,
       events: widget.events,
+      sound: widget.sound,
       onLanguage: () => setState(
         () => locale = Locale(locale.languageCode == 'tr' ? 'en' : 'tr'),
       ),
@@ -81,7 +87,9 @@ class Dashboard extends StatefulWidget {
     this.catalog,
     this.characters,
     this.events,
+    this.sound,
   });
+  final SoundPlayer? sound;
   final EventCatalog? events;
   final VoidCallback onLanguage;
   final KeyValueStore? store;
@@ -115,7 +123,39 @@ class _DashboardState extends State<Dashboard> {
     catalog = widget.catalog;
     characters = widget.characters;
     load(1);
+    loadSettings();
   }
+
+  static const settingsKey = 'visa_quest.settings';
+  late final SoundPlayer player = widget.sound ?? createPlatformSound();
+  late final KeyValueStore settings = widget.store ?? createPlatformStore();
+  bool soundOn = true;
+
+  Future<void> loadSettings() async {
+    try {
+      final off = await settings.read(settingsKey) == 'sound:off';
+      if (mounted) setState(() => soundOn = !off);
+    } catch (_) {
+      // Without stored settings the defaults apply.
+    }
+  }
+
+  void setSound(bool on) {
+    setState(() => soundOn = on);
+    settings
+        .write(settingsKey, on ? 'sound:on' : 'sound:off')
+        .catchError((Object _) {});
+  }
+
+  void cue(Cue kind) {
+    if (soundOn) player.play(kind);
+  }
+
+  void openHelp() => Navigator.of(context).push(
+    MaterialPageRoute<void>(
+      builder: (_) => AboutScreen(soundOn: soundOn, onSound: setSound),
+    ),
+  );
 
   static int newSeed() => Random().nextInt(2147483645) + 1;
 
@@ -206,6 +246,7 @@ class _DashboardState extends State<Dashboard> {
     if (busy || dirty) return;
     final changed = game.decide(action, 'day-${game.state.day}');
     if (changed) {
+      cue(Cue.tap);
       setState(() {});
       persist();
     }
@@ -241,6 +282,7 @@ class _DashboardState extends State<Dashboard> {
   void prepare(String paperId) {
     if (busy || dirty) return;
     if (!game.prepare(paperId, 'day-${game.state.day}')) return;
+    cue(Cue.tap);
     setState(() {});
     persist();
   }
@@ -261,7 +303,9 @@ class _DashboardState extends State<Dashboard> {
     final result = game.answer(answerId);
     setState(() {});
     persist();
-    if (result != null) await showResult(result, file, lost);
+    if (result == null) return cue(Cue.tap);
+    cue(result == 'approved' ? Cue.good : Cue.bad);
+    await showResult(result, file, lost);
   }
 
   Future<void> showResult(String result, int file, int lost) async {
@@ -289,6 +333,7 @@ class _DashboardState extends State<Dashboard> {
 
   void resolveEvent(String choiceId) {
     if (busy || dirty || !game.resolve(choiceId)) return;
+    cue(Cue.tap);
     setState(() {});
     persist();
   }
@@ -458,6 +503,7 @@ class _DashboardState extends State<Dashboard> {
 
   void bookTrip(TripPlan plan) {
     if (busy || dirty || !game.bookTrip(plan)) return;
+    cue(Cue.tap);
     setState(() {});
     persist();
   }
@@ -465,6 +511,7 @@ class _DashboardState extends State<Dashboard> {
   void takeMoment(String choiceId) {
     if (busy || dirty || !game.take(choiceId)) return;
     final home = game.state.trip == null;
+    cue(home ? Cue.good : Cue.tap);
     setState(() => eventViews++);
     persist();
     if (home) {
@@ -476,6 +523,7 @@ class _DashboardState extends State<Dashboard> {
 
   void reply(Person person, String replyId) {
     if (busy || dirty || !game.talk(person, replyId)) return;
+    cue(Cue.tap);
     setState(() {});
     persist();
   }
@@ -649,6 +697,7 @@ class _DashboardState extends State<Dashboard> {
     locked: busy || dirty,
     decide: choose,
     prepare: prepare,
+    help: openHelp,
   );
 
   Widget saveStatus(AppLocalizations l) => Padding(

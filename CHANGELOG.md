@@ -1,5 +1,7 @@
 # Changelog
 ## Unreleased
+Scene backdrops, sound effects and a sound setting.
+
 Help, about and privacy screen, reached from the Character tab.
 
 Three-year career: yearly city targets, annual leave instead of monthly accrual, end-of-career card, visited marks on routes. The manager's extra day is once a year.

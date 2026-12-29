@@ -4,8 +4,17 @@ import '../l10n/app_localizations.dart';
 import 'theme.dart';
 
 /// How to play, what the game is, and what it does with data.
-class AboutScreen extends StatelessWidget {
-  const AboutScreen({super.key});
+class AboutScreen extends StatefulWidget {
+  const AboutScreen({super.key, this.soundOn = true, this.onSound});
+  final bool soundOn;
+  final void Function(bool on)? onSound;
+
+  @override
+  State<AboutScreen> createState() => _AboutScreenState();
+}
+
+class _AboutScreenState extends State<AboutScreen> {
+  late var soundOn = widget.soundOn;
 
   @override
   Widget build(BuildContext context) {
@@ -24,6 +33,17 @@ class AboutScreen extends StatelessWidget {
             child: ListView(
               padding: const EdgeInsets.all(16),
               children: [
+                if (widget.onSound != null) ...[
+                  sectionTitle(l.settingsTitle),
+                  SwitchListTile(
+                    title: Text(l.soundEffects),
+                    value: soundOn,
+                    onChanged: (on) {
+                      setState(() => soundOn = on);
+                      widget.onSound!(on);
+                    },
+                  ),
+                ],
                 for (final (title, body) in sections) ...[
                   sectionTitle(title),
                   Text(body, style: const TextStyle(height: 1.5)),

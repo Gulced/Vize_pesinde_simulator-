@@ -760,7 +760,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get visited => 'Gidildi';
 
   @override
-  String get helpTitle => 'Yardım ve gizlilik';
+  String get helpTitle => 'Ayarlar, yardım ve gizlilik';
 
   @override
   String get howTitle => 'Nasıl oynanır';
@@ -785,4 +785,10 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get licences => 'Açık kaynak lisansları';
+
+  @override
+  String get soundEffects => 'Ses efektleri';
+
+  @override
+  String get settingsTitle => 'Ayarlar';
 }

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../engine/trip.dart';
 import 'event_card.dart';
+import 'scene.dart';
 import 'theme.dart';
 import 'view_context.dart';
 
@@ -152,6 +153,15 @@ class TripCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          SceneArt(
+            const [
+              SceneKind.arrival,
+              SceneKind.day,
+              SceneKind.departure,
+            ][game.state.trip!.moment],
+            seed: v.routes.routes.indexWhere((r) => r.id == game.route.id) + 1,
+          ),
+          const SizedBox(height: 10),
           Text(
             '${game.route.city(v.turkish)} · '
             '${l.momentNumber(game.state.trip!.moment + 1, 3)}',

@@ -764,7 +764,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get visited => 'Visited';
 
   @override
-  String get helpTitle => 'Help and privacy';
+  String get helpTitle => 'Settings, help and privacy';
 
   @override
   String get howTitle => 'How to play';
@@ -789,4 +789,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get licences => 'Open source licences';
+
+  @override
+  String get soundEffects => 'Sound effects';
+
+  @override
+  String get settingsTitle => 'Settings';
 }

@@ -20,6 +20,7 @@ class ViewContext {
     required this.locked,
     required this.decide,
     required this.prepare,
+    required this.help,
   });
   final AppLocalizations l;
   final bool turkish, locked;
@@ -29,6 +30,7 @@ class ViewContext {
   final CharacterCatalog characters;
   final void Function(ActionId action) decide;
   final void Function(String paperId) prepare;
+  final VoidCallback help;
 
   String history(HistoryEntry e) =>
       historyText(l, e, events: events, routes: routes, turkish: turkish);

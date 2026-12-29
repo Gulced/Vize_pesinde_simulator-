@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import 'difficulty_text.dart';
 import 'portrait.dart';
-import 'about.dart';
 import 'theme.dart';
 import 'view_context.dart';
 
@@ -82,9 +81,7 @@ class LifeTab extends StatelessWidget {
             leading: const Icon(Icons.help_outline, color: teal),
             title: Text(l.helpTitle),
             trailing: const Icon(Icons.chevron_right),
-            onTap: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(builder: (_) => const AboutScreen()),
-            ),
+            onTap: v.help,
           ),
         ),
         sectionTitle(l.milestones),

@@ -1439,7 +1439,7 @@ abstract class AppLocalizations {
   /// No description provided for @helpTitle.
   ///
   /// In en, this message translates to:
-  /// **'Help and privacy'**
+  /// **'Settings, help and privacy'**
   String get helpTitle;
 
   /// No description provided for @howTitle.
@@ -1483,6 +1483,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open source licences'**
   String get licences;
+
+  /// No description provided for @soundEffects.
+  ///
+  /// In en, this message translates to:
+  /// **'Sound effects'**
+  String get soundEffects;
+
+  /// No description provided for @settingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settingsTitle;
 }
 
 class _AppLocalizationsDelegate

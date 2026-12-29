@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'portrait.dart';
+import 'scene.dart';
 import 'theme.dart';
 import 'view_context.dart';
 
@@ -37,29 +38,27 @@ class InterviewCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Container(
-            padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
-            decoration: const BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [Color(0xff274b57), Color(0xff172632)],
-              ),
-              border: Border(bottom: BorderSide(color: gold, width: 8)),
-            ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: [
-                Portrait(_officer, size: 96, label: l.officer),
-                Portrait(
-                  game.state.look,
-                  mood: v.mood,
-                  size: 80,
-                  label: game.state.characterName,
+          Stack(
+            alignment: Alignment.bottomCenter,
+            children: [
+              const SceneArt(SceneKind.counter, height: 120),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    Portrait(_officer, size: 96, label: l.officer),
+                    Portrait(
+                      game.state.look,
+                      mood: v.mood,
+                      size: 80,
+                      label: game.state.characterName,
+                    ),
+                  ],
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
           Padding(
             padding: const EdgeInsets.all(16),
