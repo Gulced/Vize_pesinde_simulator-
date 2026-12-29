@@ -591,6 +591,52 @@
   },
   "conditionRested": "At least 6 days of annual leave unused.",
   "conditionTravelled": "At least one application approved before.",
-  "fictionNotice": "This game is entirely fiction. It tells you nothing about real visa applications: the rules, fees and percentages are invented and predict no real outcome.",
-  "fictionAccept": "Got it, start"
+  "fictionNotice": "This game is entirely fiction. It tells you nothing about real visa applications: the rules, fees and percentages are fictional and predict no real outcome.",
+  "fictionAccept": "Got it, start",
+  "careerLine": "{place} · day {day}",
+  "@careerLine": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "openEnvelope": "Open the envelope",
+  "envelopeArrived": "Your passport is back.",
+  "verdictApproved": "Visa approved!",
+  "verdictMore": "More documents needed",
+  "verdictRejected": "Not this time",
+  "letterGreeting": "Dear {name},",
+  "letterApproved": "Your application is approved. The visa is in your passport. Safe travels.",
+  "letterMore": "Your file was not enough to decide on. Complete what is missing and book again.",
+  "letterRejected": "Your application was not approved this time. You may apply again with a stronger file.",
+  "chanceAtDecision": "Your chance at the decision: {value}%",
+  "toImprove": "To strengthen your file",
+  "noWeakness": "Your file had no clear weakness; luck was not with you this time.",
+  "weakPapers": "Prepare the missing or expired papers.",
+  "weakContradiction": "Answer clearly, and as your file supports.",
+  "weakSavings": "Save more: at least four appointment fees.",
+  "weakWork": "Get your work performance back up.",
+  "stepPapers": "File",
+  "stepBooked": "Booking",
+  "stepInterview": "Interview",
+  "stepDecision": "Decision",
+  "stepTrip": "Trip",
+  "@letterGreeting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@chanceAtDecision": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  }
 }

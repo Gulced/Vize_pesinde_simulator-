@@ -1,5 +1,7 @@
 # Changelog
 ## Unreleased
+Management-sim look: dark slate and gold, factor tables, lit portraits and scenes, a logo. Careers are listed by name. The verdict arrives in an envelope with a letter, the chance it was drawn from and what to fix. Privacy manifest, export-compliance key and a store listing draft.
+
 Two new routes, London and New York, with their own conditions, flags, skylines and events. The opening page now states in Turkish and English that the game is fiction and stays until accepted.
 
 The chance also weighs how you earn, time in the job and one condition per route. Characters now have their own work histories. Fixed: the new-career pickers judged the previous career's money and country. Save format 10.

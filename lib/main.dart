@@ -6,7 +6,6 @@ import 'package:flutter/services.dart';
 import 'audio/music.dart';
 import 'audio/sound.dart';
 import 'ui/splash.dart';
-import 'ui/paper.dart';
 import 'ui/about.dart';
 import 'ui/country_screen.dart';
 import 'ui/chance.dart';
@@ -27,16 +26,17 @@ import 'ui/interview_card.dart';
 import 'ui/character_cards.dart';
 import 'ui/tutorial.dart';
 import 'ui/doodle_icon.dart';
-import 'ui/game/stamp.dart';
 import 'ui/game/world_map.dart';
 import 'ui/people_tab.dart';
 import 'engine/people.dart';
 import 'ui/trip_card.dart';
 import 'engine/trip.dart';
 import 'ui/life_tab.dart';
+import 'ui/logo.dart';
 import 'ui/overview_tab.dart';
 import 'ui/route_flag.dart';
 import 'ui/theme.dart';
+import 'ui/verdict.dart';
 import 'ui/view_context.dart';
 
 void main() => runApp(const VisaQuest(intro: true));
@@ -77,7 +77,7 @@ class _VisaQuestState extends State<VisaQuest> {
     theme: printTheme(),
     builder: (context, child) => Stack(
       children: [
-        PaperGrain(child: child!),
+        child!,
         if (intro)
           Positioned.fill(
             child: Splash(
@@ -413,46 +413,38 @@ class _DashboardState extends State<Dashboard> {
     final penalty = game.interviewPenalty;
     final chosen = game.question!.answer(answerId)!;
     final lost = penalty + game.penaltyFor(chosen);
+    // What the decision will be drawn from, read before it changes anything.
+    final chance = game.chanceFor(score: file - lost);
+    final weak = game.weaknesses(penalty: lost);
     final result = game.answer(answerId);
     setState(() {});
     persist();
     if (result == null) return cue(Cue.tap);
-    cue(result == 'approved' ? Cue.good : Cue.bad);
-    await showResult(result, file, lost);
+    await showResult(result, file, lost, chance, weak);
   }
 
-  Future<void> showResult(String result, int file, int lost) async {
+  Future<void> showResult(
+    String result,
+    int file,
+    int lost,
+    int chance,
+    List<Weakness> weak,
+  ) async {
     final l = AppLocalizations.of(context)!;
     await showDialog<void>(
       context: context,
-      builder: (context) => AlertDialog(
-        title: Text(switch (result) {
-          'approved' => l.approved,
-          'moreDocuments' => l.moreDocuments,
-          _ => l.rejected,
-        }),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            ResultStamp(
-              result,
-              word: switch (result) {
-                'approved' => l.stampApproved,
-                'moreDocuments' => l.stampMore,
-                _ => l.stampRejected,
-              },
-            ),
-            Text(
-              '${l.resultBreakdown(file, lost)}\n${l.thresholds(game.rules.approvedAt, game.rules.retryAt)}',
-            ),
-          ],
-        ),
-        actions: [
-          FilledButton(
-            onPressed: () => Navigator.pop(context),
-            child: Text(l.continueLabel),
-          ),
-        ],
+      barrierDismissible: false,
+      builder: (context) => VerdictScreen(
+        result: result,
+        name: careerName(game.state),
+        chance: chance,
+        weaknesses: weak,
+        condition: game.route.condition == null
+            ? ''
+            : conditionText(l, game.route.condition!),
+        breakdown:
+            '${l.resultBreakdown(file, lost)}\n${l.thresholds(game.rules.approvedAt, game.rules.retryAt)}',
+        onOpen: () => cue(result == 'approved' ? Cue.good : Cue.bad),
       ),
     );
   }
@@ -464,22 +456,64 @@ class _DashboardState extends State<Dashboard> {
     persist();
   }
 
+  String careerName(GameState state) => state.characterName.isNotEmpty
+      ? state.characterName
+      : characters?.find(state.characterId).name ?? '';
+
   Future<void> slotsDialog() async {
     final l = AppLocalizations.of(context)!;
+    final turkish = Localizations.localeOf(context).languageCode == 'tr';
+    final careers = <int, GameState?>{};
+    for (var i = 1; i <= 3; i++) {
+      try {
+        careers[i] = i == slot && ready
+            ? game.state
+            : (await repository.load(i)).state;
+      } catch (_) {
+        careers[i] = null;
+      }
+    }
+    if (!mounted) return;
     final selected = await showDialog<int>(
       context: context,
       builder: (context) => AlertDialog(
         title: Text(l.slots),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            for (var i = 1; i <= 3; i++)
-              ListTile(
-                title: Text('${l.slot} $i'),
-                trailing: i == slot ? const Icon(Icons.check) : null,
-                onTap: () => Navigator.pop(context, i),
-              ),
-          ],
+        content: SizedBox(
+          width: 420,
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                for (final MapEntry(key: i, value: state) in careers.entries)
+                  Container(
+                    margin: const EdgeInsets.only(bottom: 10),
+                    decoration: card(i == slot ? butter : panel),
+                    child: Material(
+                      type: MaterialType.transparency,
+                      child: ListTile(
+                        leading: state == null
+                            ? const Icon(Icons.add, color: muted)
+                            : RouteFlag(state.routeId),
+                        title: Text(
+                          state == null ? l.emptySlot : careerName(state),
+                        ),
+                        subtitle: state == null || catalog == null
+                            ? null
+                            : Text(() {
+                                final route = catalog!.find(state.routeId);
+                                return l.careerLine(
+                                  '${route.name(turkish)} · ${route.city(turkish)}',
+                                  state.day,
+                                );
+                              }()),
+                        trailing: i == slot ? const Icon(Icons.check) : null,
+                        onTap: () => Navigator.pop(context, i),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ),
         ),
         actions: [
           TextButton(
@@ -706,14 +740,8 @@ class _DashboardState extends State<Dashboard> {
     return Scaffold(
       appBar: AppBar(
         backgroundColor: paper,
-        title: Text(
-          l.title,
-          style: const TextStyle(
-            fontFamily: displayFont,
-            fontWeight: FontWeight.w700,
-            fontSize: 21,
-          ),
-        ),
+        titleSpacing: 12,
+        title: const BrandLogo(),
         actions: [
           TextButton(onPressed: widget.onLanguage, child: Text(l.language)),
           IconButton(
@@ -816,14 +844,14 @@ class _DashboardState extends State<Dashboard> {
     child: Column(
       children: [
         Text(
-          '${l.slot} $slot · ${busy
+          '${careerName(game.state)} · ${busy
               ? l.saving
               : dirty
               ? l.storageError
               : hasSaved
               ? l.saved
               : l.emptySlot}',
-          style: const TextStyle(color: muted, fontSize: 11),
+          style: const TextStyle(color: muted, fontSize: 12),
         ),
         if (dirty)
           TextButton(onPressed: busy ? null : persist, child: Text(l.retry)),

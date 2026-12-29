@@ -21,7 +21,7 @@ void main() {
   });
 }
 
-/// A passport on a coral page, a plane leaving it. No words.
+/// A passport on a sunset page, a plane leaving it. No words.
 void _draw(Canvas canvas) {
   canvas.scale(10.24);
   final pen = Paint()
@@ -38,12 +38,39 @@ void _draw(Canvas canvas) {
   Path box(double l, double t, double r, double b, double corner) =>
       Path()..addRRect(RRect.fromLTRBR(l, t, r, b, Radius.circular(corner)));
 
-  canvas.drawRect(const Rect.fromLTWH(0, 0, 100, 100), Paint()..color = coral);
+  // A sunset sky with rays, so the mark reads at any size.
+  const page = Rect.fromLTWH(0, 0, 100, 100);
+  canvas.drawRect(
+    page,
+    Paint()
+      ..shader = const LinearGradient(
+        begin: Alignment.topCenter,
+        end: Alignment.bottomCenter,
+        colors: [Color(0xffff5d73), Color(0xffffa63d)],
+      ).createShader(page),
+  );
+  for (var i = 0; i < 16; i += 2) {
+    canvas.drawArc(
+      Rect.fromCircle(center: const Offset(50, 56), radius: 90),
+      i * pi / 8,
+      pi / 8,
+      true,
+      Paint()..color = const Color(0x22ffffff),
+    );
+  }
+  // The flight's dashed trail.
+  for (var i = 0; i < 5; i++) {
+    canvas.drawCircle(
+      Offset(12 + i * 9.0, 22 - sin(i / 4 * pi) * 9),
+      1.8,
+      Paint()..color = panel,
+    );
+  }
   canvas.save();
   canvas.translate(46, 56);
   canvas.rotate(-8 * pi / 180);
   canvas.drawPath(box(-22, -30, 30, 36, 6), Paint()..color = ink);
-  shape(box(-26, -34, 26, 32, 6), teal);
+  shape(box(-26, -34, 26, 32, 6), navy);
   canvas.drawLine(const Offset(-18, -33), const Offset(-18, 31), pen);
   shape(Path()..addOval(const Rect.fromLTRB(-10, -20, 18, 8)), butter);
   canvas

@@ -75,9 +75,9 @@ class WorldMap extends StatelessWidget {
                           child: Container(
                             padding: const EdgeInsets.all(3),
                             decoration: BoxDecoration(
-                              color: visited.contains(id) ? butter : panel,
+                              color: visited.contains(id) ? artButter : chalk,
                               borderRadius: BorderRadius.circular(6),
-                              border: Border.all(color: ink, width: 1.4),
+                              border: Border.all(color: line, width: 1.4),
                               boxShadow: lift(2),
                             ),
                             child: ExcludeSemantics(child: RouteFlag(id)),
@@ -104,7 +104,7 @@ class _MapPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final w = size.width, h = size.height;
-    canvas.drawRect(Offset.zero & size, Paint()..color = sky);
+    canvas.drawRect(Offset.zero & size, Paint()..color = artSky);
     // Wave marks.
     final wave = Paint()
       ..color = const Color(0x55201e1a)
@@ -136,13 +136,13 @@ class _MapPainter extends CustomPainter {
             : land.lineTo(point.dx, point.dy);
       }
       land.close();
-      canvas.drawPath(land.shift(const Offset(0, 4)), Paint()..color = ink);
+      canvas.drawPath(land.shift(const Offset(0, 4)), Paint()..color = line);
       canvas
-        ..drawPath(land, Paint()..color = lime)
+        ..drawPath(land, Paint()..color = artLime)
         ..drawPath(
           land,
           Paint()
-            ..color = ink
+            ..color = line
             ..style = PaintingStyle.stroke
             ..strokeWidth = 1.5,
         );
@@ -162,7 +162,7 @@ class _MapPainter extends CustomPainter {
         canvas.drawPath(
           metric.extractPath(d, d + 4),
           Paint()
-            ..color = ink
+            ..color = line
             ..style = PaintingStyle.stroke
             ..strokeWidth = 1.2,
         );
@@ -170,9 +170,9 @@ class _MapPainter extends CustomPainter {
       final along = metric.getTangentForOffset(
         metric.length * ((phase + i / pins.length) % 1),
       )!;
-      canvas.drawCircle(along.position, 3.2, Paint()..color = coral);
+      canvas.drawCircle(along.position, 3.2, Paint()..color = artCoral);
     }
-    canvas.drawCircle(home, 6, Paint()..color = ink);
+    canvas.drawCircle(home, 6, Paint()..color = line);
     canvas.drawCircle(home, 3, Paint()..color = bad);
   }
 

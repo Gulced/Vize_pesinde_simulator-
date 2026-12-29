@@ -46,15 +46,24 @@ class Portrait extends StatelessWidget {
             decoration: const BoxDecoration(shape: BoxShape.circle),
             foregroundDecoration: BoxDecoration(
               shape: BoxShape.circle,
-              border: Border.all(color: ink, width: 1.6),
+              border: Border.all(color: gold, width: 2),
             ),
             child: ClipOval(child: _drawing),
           ),
   );
 
-  Widget get _drawing => CustomPaint(
-    size: Size.square(size),
-    painter: _PortraitPainter(Map.of(look), mood, bare, blink),
+  Widget get _drawing => ShaderMask(
+    blendMode: BlendMode.srcATop,
+    shaderCallback: (bounds) => const LinearGradient(
+      begin: Alignment(-1, -.8),
+      end: Alignment(1, .6),
+      colors: [Color(0x38ffc98a), Color(0x00000000), Color(0x80101c44)],
+      stops: [0, .45, 1],
+    ).createShader(bounds),
+    child: CustomPaint(
+      size: Size.square(size),
+      painter: _PortraitPainter(Map.of(look), mood, bare, blink),
+    ),
   );
 }
 
@@ -99,15 +108,15 @@ class _PortraitPainter extends CustomPainter {
     Color(0xff8a5a83),
   ];
   static const backdrops = [
-    butter,
-    mint,
-    peach,
-    sky,
-    lilac,
-    sky,
-    butter,
-    peach,
-    mint,
+    artButter,
+    artMint,
+    artPeach,
+    artSky,
+    artLilac,
+    artSky,
+    artButter,
+    artPeach,
+    artMint,
   ];
   static const shoulders = [.78, 1.0, 1.24];
 
@@ -152,7 +161,7 @@ class _PortraitPainter extends CustomPainter {
       if (outline) canvas.drawPath(path, pen);
     }
 
-    void stroke(Path path, {double width = 1.05, Color color = ink}) =>
+    void stroke(Path path, {double width = 1.05, Color color = line}) =>
         canvas.drawPath(
           path,
           Paint()
@@ -288,7 +297,7 @@ class _PortraitPainter extends CustomPainter {
           );
         }
         for (final y in [89.0, 96.0]) {
-          canvas.drawCircle(Offset(50, y), 1.2, Paint()..color = ink);
+          canvas.drawCircle(Offset(50, y), 1.2, Paint()..color = line);
         }
       case 2 || 4: // Jacket lapels over a shirt.
         shape(
@@ -379,7 +388,7 @@ class _PortraitPainter extends CustomPainter {
               ..close(),
             cloth,
           );
-          canvas.drawCircle(Offset(x, 88), 1.8, Paint()..color = butter);
+          canvas.drawCircle(Offset(x, 88), 1.8, Paint()..color = artButter);
         }
         shape(Path()..addRect(const Rect.fromLTRB(34, 89, 66, 101)), cloth);
       case 8: // Shirt, tie and open jacket.
@@ -400,7 +409,7 @@ class _PortraitPainter extends CustomPainter {
             ..lineTo(50, 99)
             ..lineTo(46, 94)
             ..close(),
-          coral,
+          artCoral,
         );
         stroke(
           Path()
@@ -510,7 +519,7 @@ class _PortraitPainter extends CustomPainter {
             40.5 - lift,
           )
           ..close(),
-        Color.lerp(hair, ink, .35)!,
+        Color.lerp(hair, line, .35)!,
       );
       if (mood == Mood.happy && !blink) {
         // Smiling eyes.
@@ -541,7 +550,7 @@ class _PortraitPainter extends CustomPainter {
           2.5,
           Paint()..color = eyeColors[_pick('eyes')],
         );
-        canvas.drawCircle(Offset(x, 46) + gaze, 1.1, Paint()..color = ink);
+        canvas.drawCircle(Offset(x, 46) + gaze, 1.1, Paint()..color = line);
         canvas.drawCircle(
           Offset(x - .9, 45) + gaze,
           .6,
@@ -607,7 +616,7 @@ class _PortraitPainter extends CustomPainter {
           ..quadraticBezierTo(72.5, 40, 68, 41)
           ..quadraticBezierTo(63.5, 40, 68, 33)
           ..close(),
-        sky,
+        artSky,
       );
     }
     stroke(
@@ -731,7 +740,7 @@ class _PortraitPainter extends CustomPainter {
           height: glasses == 1 ? 13 : 10.5,
         );
         final rim = Paint()
-          ..color = ink
+          ..color = line
           ..style = PaintingStyle.stroke
           ..strokeWidth = 1.4;
         glasses == 1
@@ -755,7 +764,7 @@ class _PortraitPainter extends CustomPainter {
   /// Arms come up into the picture to carry the feeling.
   void _hands(Canvas canvas, Color skin, Color cloth, double width, Paint pen) {
     void arm(Offset elbow, Offset wrist) {
-      for (final (thick, color) in [(12.4, ink), (10.2, cloth)]) {
+      for (final (thick, color) in [(12.4, line), (10.2, cloth)]) {
         canvas.drawLine(
           elbow,
           wrist,

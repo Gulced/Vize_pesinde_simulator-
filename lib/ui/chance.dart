@@ -128,27 +128,51 @@ class ChancePanel extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 10),
-          Wrap(
-            spacing: 6,
-            runSpacing: 6,
-            children: [
-              for (final (factor, points) in game.factors(score: at))
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 8,
-                    vertical: 3,
+          // Each factor's weight at a glance, the way a scout report reads.
+          for (final (factor, points) in game.factors(score: at))
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 3),
+              child: Row(
+                children: [
+                  Expanded(
+                    flex: 5,
+                    child: Text(
+                      factorName(l, factor),
+                      style: const TextStyle(fontSize: 13, color: muted),
+                    ),
                   ),
-                  decoration: BoxDecoration(
-                    color: (points < 0 ? coral : mint).withValues(alpha: .35),
-                    borderRadius: BorderRadius.circular(6),
+                  Expanded(
+                    flex: 4,
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(3),
+                      child: LinearProgressIndicator(
+                        value:
+                            (points.abs() / (factor == Factor.file ? 90 : 12))
+                                .clamp(0, 1)
+                                .toDouble(),
+                        minHeight: 6,
+                        backgroundColor: panelDark,
+                        color: points < 0 ? bad : good,
+                        semanticsLabel: factorName(l, factor),
+                      ),
+                    ),
                   ),
-                  child: Text(
-                    '${factorName(l, factor)} ${points < 0 ? '−' : '+'}${points.abs()}',
-                    style: const TextStyle(fontSize: 12.5),
+                  SizedBox(
+                    width: 44,
+                    child: Text(
+                      '${points < 0 ? '−' : '+'}${points.abs()}',
+                      textAlign: TextAlign.right,
+                      style: TextStyle(
+                        fontFamily: numberFont,
+                        fontWeight: FontWeight.w700,
+                        fontSize: 16,
+                        color: points < 0 ? bad : good,
+                      ),
+                    ),
                   ),
-                ),
-            ],
-          ),
+                ],
+              ),
+            ),
           if (score == null && game.route.condition != null) ...[
             const SizedBox(height: 8),
             // The route's own demand, ticked or crossed.

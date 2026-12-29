@@ -65,8 +65,16 @@ void main() {
         await tester.tap(button);
         await tester.pumpAndSettle();
       }
-      expect(find.text('Kurgusal sonuç: onay'), findsOneWidget);
+      expect(find.text('Pasaportun geri geldi.'), findsOneWidget);
+      await tester.ensureVisible(find.text('Zarfı aç'));
+      await tester.tap(find.text('Zarfı aç'));
+      await tester.pumpAndSettle();
+      expect(find.text('Vizen onaylandı!'), findsOneWidget);
       expect(find.textContaining('Dosya 83 · görüşme −0'), findsOneWidget);
+      // The verdict shows the odds it was drawn from and a letter.
+      expect(find.textContaining('Karar anındaki şansın'), findsOneWidget);
+      expect(find.textContaining('Sayın Deniz'), findsOneWidget);
+      await tester.ensureVisible(find.text('Devam'));
       await tester.tap(find.text('Devam'));
       await tester.pumpAndSettle();
       final saved = SaveCodec.decode(store.values['visa_quest.slot.1']!);

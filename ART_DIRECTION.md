@@ -5,3 +5,10 @@ Still required: accessibility contrast check, reduced motion (animations stop), 
 
 ## Desk materials (current; replaces the flat print rules above where they differ)
 The same palette in earthier dyes, on rag paper with a faint grain. Card stock has soft shadows and hairline edges, no black outlines. Figures and scenery are lit from the upper left with a fine warm contour. Georgia for titles, DIN Alternate for figures, American Typewriter for stamps and typed fields, Avenir Next for text (all ship with iOS). Secondary pages open on an illustrated cover; documents carry rubber stamps, news reads as a clipping, the character page as an invented passport, each country page has its own skyline. All art is drawn in code (`lib/ui/paper.dart`); Blender is not used.
+
+## Current direction (replaces the paper-and-card look above)
+A premium management sim: dark slate surfaces, one gold accent, dense factor
+tables in the manner of a scout report, condensed headings. Drawings keep their
+own bright pigments and dark outlines and are graded with a warm lamp and cool
+shadow (`lib/ui/cinema.dart`, the portrait shader). No grain, no hand-drawn
+interface icons.

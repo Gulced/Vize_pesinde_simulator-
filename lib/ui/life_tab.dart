@@ -42,7 +42,7 @@ class LifeTab extends StatelessWidget {
         ),
         Container(
           padding: const EdgeInsets.all(14),
-          decoration: card(const Color(0xfff6efdc), radius: 14, by: 4),
+          decoration: card(panel, radius: 14, by: 4),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [

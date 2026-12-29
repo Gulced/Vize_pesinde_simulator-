@@ -485,7 +485,7 @@
   "howTitle": "Nasıl oynanır",
   "howBody": "Amaç vize almak. Her gün bir iş yaparsın; her hamle vize şansını artırır ya da azaltır. Rotanın belgelerini süreleri dolmadan hazırla, randevu al ve görüşmede dosyanla tutarlı cevap ver. Karar, ekranda gördüğün şansa göre çıkar. Onay alınca yolculuğunu planla. Üç yılda beş şehri görmeye çalış; her yolculuk yıllık izninden düşer.",
   "aboutTitle": "Hakkında",
-  "aboutBody": "Vize Peşinde kurgusal bir yaşam ve başvuru oyunudur. Ülkeler için kullanılan ücretler, süreler, sorular ve sonuçlar uydurmadır; gerçek vize kurallarını, istatistiklerini veya sonuçlarını göstermez. Gerçek bir başvuru için resmi kaynaklara bak.",
+  "aboutBody": "Vize Peşinde kurgusal bir yaşam ve başvuru oyunudur. Ülkeler için kullanılan ücretler, süreler, sorular ve sonuçlar kurgudur; gerçek vize kurallarını, istatistiklerini veya sonuçlarını göstermez. Gerçek bir başvuru için resmi kaynaklara bak.",
   "privacyTitle": "Gizlilik",
   "privacyBody": "Hesap, reklam, takip veya uygulama içi satın alma yok. Oyun, girdiğin bilgileri hiçbir yere göndermez. Karakter adın ve kayıtların yalnızca bu cihazda saklanır; uygulamayı ya da site verilerini silersen kayıtlar da silinir.",
   "licences": "Açık kaynak lisansları",
@@ -591,6 +591,52 @@
   },
   "conditionRested": "En az 6 gün kullanılmamış yıllık izin.",
   "conditionTravelled": "Daha önce en az bir onaylanmış başvuru.",
-  "fictionNotice": "Bu tamamen kurgu bir oyundur. Gerçek vize başvuruları hakkında hiçbir bilgi vermez: kurallar, ücretler ve yüzdeler uydurmadır ve gerçek bir sonucu tahmin etmez.",
-  "fictionAccept": "Anladım, başla"
+  "fictionNotice": "Bu tamamen kurgu bir oyundur. Gerçek vize başvuruları hakkında hiçbir bilgi vermez: ülkelerin kuralları, ücretleri ve yüzdeleri kurgudur, gerçek bir sonucu tahmin etmez.",
+  "fictionAccept": "Anladım, başla",
+  "careerLine": "{place} · {day}. gün",
+  "@careerLine": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "openEnvelope": "Zarfı aç",
+  "envelopeArrived": "Pasaportun geri geldi.",
+  "verdictApproved": "Vizen onaylandı!",
+  "verdictMore": "Ek belge istendi",
+  "verdictRejected": "Bu sefer olmadı",
+  "letterGreeting": "Sayın {name},",
+  "letterApproved": "Başvurun onaylandı. Vize sayfan pasaportuna işlendi. İyi yolculuklar.",
+  "letterMore": "Dosyan şu haliyle karar vermeye yetmedi. Eksikleri tamamlayıp yeni bir randevu alabilirsin.",
+  "letterRejected": "Başvurun bu kez onaylanmadı. Dosyanı güçlendirdikten sonra yeniden başvurabilirsin.",
+  "chanceAtDecision": "Karar anındaki şansın %{value}",
+  "toImprove": "Dosyanı güçlendirmek için",
+  "noWeakness": "Dosyanda açık bir zayıflık yoktu; bu sefer şans yaver gitmedi.",
+  "weakPapers": "Eksik ya da süresi dolmuş belgeleri hazırla.",
+  "weakContradiction": "Görüşmede dosyanla tutarlı ve net cevap ver.",
+  "weakSavings": "Birikimini artır: en az dört randevu ücreti kadar olsun.",
+  "weakWork": "İş performansını toparla.",
+  "stepPapers": "Dosya",
+  "stepBooked": "Randevu",
+  "stepInterview": "Görüşme",
+  "stepDecision": "Karar",
+  "stepTrip": "Yolculuk",
+  "@letterGreeting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@chanceAtDecision": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  }
 }

@@ -1015,8 +1015,84 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fictionNotice =>
-      'This game is entirely fiction. It tells you nothing about real visa applications: the rules, fees and percentages are invented and predict no real outcome.';
+      'This game is entirely fiction. It tells you nothing about real visa applications: the rules, fees and percentages are fictional and predict no real outcome.';
 
   @override
   String get fictionAccept => 'Got it, start';
+
+  @override
+  String careerLine(String place, int day) {
+    return '$place · day $day';
+  }
+
+  @override
+  String get openEnvelope => 'Open the envelope';
+
+  @override
+  String get envelopeArrived => 'Your passport is back.';
+
+  @override
+  String get verdictApproved => 'Visa approved!';
+
+  @override
+  String get verdictMore => 'More documents needed';
+
+  @override
+  String get verdictRejected => 'Not this time';
+
+  @override
+  String letterGreeting(String name) {
+    return 'Dear $name,';
+  }
+
+  @override
+  String get letterApproved =>
+      'Your application is approved. The visa is in your passport. Safe travels.';
+
+  @override
+  String get letterMore =>
+      'Your file was not enough to decide on. Complete what is missing and book again.';
+
+  @override
+  String get letterRejected =>
+      'Your application was not approved this time. You may apply again with a stronger file.';
+
+  @override
+  String chanceAtDecision(int value) {
+    return 'Your chance at the decision: $value%';
+  }
+
+  @override
+  String get toImprove => 'To strengthen your file';
+
+  @override
+  String get noWeakness =>
+      'Your file had no clear weakness; luck was not with you this time.';
+
+  @override
+  String get weakPapers => 'Prepare the missing or expired papers.';
+
+  @override
+  String get weakContradiction => 'Answer clearly, and as your file supports.';
+
+  @override
+  String get weakSavings => 'Save more: at least four appointment fees.';
+
+  @override
+  String get weakWork => 'Get your work performance back up.';
+
+  @override
+  String get stepPapers => 'File';
+
+  @override
+  String get stepBooked => 'Booking';
+
+  @override
+  String get stepInterview => 'Interview';
+
+  @override
+  String get stepDecision => 'Decision';
+
+  @override
+  String get stepTrip => 'Trip';
 }

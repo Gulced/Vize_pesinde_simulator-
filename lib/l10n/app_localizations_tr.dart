@@ -774,7 +774,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get aboutBody =>
-      'Vize Peşinde kurgusal bir yaşam ve başvuru oyunudur. Ülkeler için kullanılan ücretler, süreler, sorular ve sonuçlar uydurmadır; gerçek vize kurallarını, istatistiklerini veya sonuçlarını göstermez. Gerçek bir başvuru için resmi kaynaklara bak.';
+      'Vize Peşinde kurgusal bir yaşam ve başvuru oyunudur. Ülkeler için kullanılan ücretler, süreler, sorular ve sonuçlar kurgudur; gerçek vize kurallarını, istatistiklerini veya sonuçlarını göstermez. Gerçek bir başvuru için resmi kaynaklara bak.';
 
   @override
   String get privacyTitle => 'Gizlilik';
@@ -1009,8 +1009,86 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get fictionNotice =>
-      'Bu tamamen kurgu bir oyundur. Gerçek vize başvuruları hakkında hiçbir bilgi vermez: kurallar, ücretler ve yüzdeler uydurmadır ve gerçek bir sonucu tahmin etmez.';
+      'Bu tamamen kurgu bir oyundur. Gerçek vize başvuruları hakkında hiçbir bilgi vermez: ülkelerin kuralları, ücretleri ve yüzdeleri kurgudur, gerçek bir sonucu tahmin etmez.';
 
   @override
   String get fictionAccept => 'Anladım, başla';
+
+  @override
+  String careerLine(String place, int day) {
+    return '$place · $day. gün';
+  }
+
+  @override
+  String get openEnvelope => 'Zarfı aç';
+
+  @override
+  String get envelopeArrived => 'Pasaportun geri geldi.';
+
+  @override
+  String get verdictApproved => 'Vizen onaylandı!';
+
+  @override
+  String get verdictMore => 'Ek belge istendi';
+
+  @override
+  String get verdictRejected => 'Bu sefer olmadı';
+
+  @override
+  String letterGreeting(String name) {
+    return 'Sayın $name,';
+  }
+
+  @override
+  String get letterApproved =>
+      'Başvurun onaylandı. Vize sayfan pasaportuna işlendi. İyi yolculuklar.';
+
+  @override
+  String get letterMore =>
+      'Dosyan şu haliyle karar vermeye yetmedi. Eksikleri tamamlayıp yeni bir randevu alabilirsin.';
+
+  @override
+  String get letterRejected =>
+      'Başvurun bu kez onaylanmadı. Dosyanı güçlendirdikten sonra yeniden başvurabilirsin.';
+
+  @override
+  String chanceAtDecision(int value) {
+    return 'Karar anındaki şansın %$value';
+  }
+
+  @override
+  String get toImprove => 'Dosyanı güçlendirmek için';
+
+  @override
+  String get noWeakness =>
+      'Dosyanda açık bir zayıflık yoktu; bu sefer şans yaver gitmedi.';
+
+  @override
+  String get weakPapers => 'Eksik ya da süresi dolmuş belgeleri hazırla.';
+
+  @override
+  String get weakContradiction =>
+      'Görüşmede dosyanla tutarlı ve net cevap ver.';
+
+  @override
+  String get weakSavings =>
+      'Birikimini artır: en az dört randevu ücreti kadar olsun.';
+
+  @override
+  String get weakWork => 'İş performansını toparla.';
+
+  @override
+  String get stepPapers => 'Dosya';
+
+  @override
+  String get stepBooked => 'Randevu';
+
+  @override
+  String get stepInterview => 'Görüşme';
+
+  @override
+  String get stepDecision => 'Karar';
+
+  @override
+  String get stepTrip => 'Yolculuk';
 }

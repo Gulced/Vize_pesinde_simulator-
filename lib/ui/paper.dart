@@ -1,58 +1,10 @@
 import 'dart:math';
-import 'dart:ui' show PointMode;
 
 import 'package:flutter/material.dart';
 
 import '../l10n/app_localizations.dart';
 import 'event_card.dart';
 import 'theme.dart';
-
-/// Faint fibres over the whole screen, so flat fills read as paper.
-class PaperGrain extends StatelessWidget {
-  const PaperGrain({super.key, required this.child});
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) => Stack(
-    children: [
-      child,
-      const Positioned.fill(
-        child: IgnorePointer(
-          child: ExcludeSemantics(
-            child: RepaintBoundary(child: CustomPaint(painter: _Grain())),
-          ),
-        ),
-      ),
-    ],
-  );
-}
-
-class _Grain extends CustomPainter {
-  const _Grain();
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final random = Random(7);
-    for (final color in const [Color(0x14402a10), Color(0x22ffffff)]) {
-      canvas.drawPoints(
-        PointMode.points,
-        [
-          for (var i = 0; i < 5000; i++)
-            Offset(
-              random.nextDouble() * size.width,
-              random.nextDouble() * size.height,
-            ),
-        ],
-        Paint()
-          ..color = color
-          ..strokeWidth = 1.2,
-      );
-    }
-  }
-
-  @override
-  bool shouldRepaint(covariant _Grain oldDelegate) => false;
-}
 
 /// An office rubber stamp, slightly askew. It repeats what the text beside it
 /// already says, so screen readers skip it.
@@ -137,7 +89,7 @@ class PageBanner extends StatelessWidget {
                     fontWeight: FontWeight.w700,
                     fontSize: 26,
                     height: 1.15,
-                    color: panel,
+                    color: ink,
                     shadows: [Shadow(color: Color(0x80000000), blurRadius: 4)],
                   ),
                 ),
@@ -210,7 +162,7 @@ class _ArtPainter extends CustomPainter {
           manila,
           turn: -.08,
         );
-        _object(canvas, const Rect.fromLTWH(38, 12, 60, 72), panel, turn: .06);
+        _object(canvas, const Rect.fromLTWH(38, 12, 60, 72), chalk, turn: .06);
         lines(48, 30, 40, 5);
         _object(
           canvas,
@@ -227,7 +179,7 @@ class _ArtPainter extends CustomPainter {
             ..strokeWidth = 3,
         );
       case BannerArt.calendar:
-        _object(canvas, const Rect.fromLTWH(26, 16, 84, 74), panel, turn: .05);
+        _object(canvas, const Rect.fromLTWH(26, 16, 84, 74), chalk, turn: .05);
         _object(canvas, const Rect.fromLTWH(26, 16, 84, 18), bad, turn: .05);
         for (var row = 0; row < 3; row++) {
           for (var col = 0; col < 5; col++) {
@@ -240,7 +192,12 @@ class _ArtPainter extends CustomPainter {
           }
         }
         for (var x = 42.0; x < 105; x += 18) {
-          _object(canvas, Rect.fromLTWH(x, 8, 5, 16), ink, radius: 3);
+          _object(
+            canvas,
+            Rect.fromLTWH(x, 8, 5, 16),
+            const Color(0xff1a1410),
+            radius: 3,
+          );
         }
       case BannerArt.passport:
         _object(
@@ -423,7 +380,7 @@ class _CityPainter extends CustomPainter {
           ..lineTo(w * .68, h * .45)
           ..lineTo(w * .655, h * .40)
           ..close();
-        canvas.drawPath(snow, Paint()..color = panel);
+        canvas.drawPath(snow, Paint()..color = chalk);
         final red = Paint()..color = const Color(0xffb0392e);
         for (final rect in [
           Rect.fromLTWH(cx - 52, ground - 74, 104, 9),
@@ -445,7 +402,7 @@ class _CityPainter extends CustomPainter {
           ..lineTo(cx + 24, h * .26)
           ..close();
         canvas.drawPath(roof, dark);
-        canvas.drawCircle(Offset(cx + 9, h * .36), 9, Paint()..color = panel);
+        canvas.drawCircle(Offset(cx + 9, h * .36), 9, Paint()..color = chalk);
         canvas.drawLine(Offset(cx + 9, h * .36), Offset(cx + 9, h * .31), edge);
       case 'usa': // Stepped towers and a lady with a torch.
         for (final (dx, top) in const [

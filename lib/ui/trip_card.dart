@@ -91,7 +91,7 @@ class _TripPlannerState extends State<TripPlanner> {
                       fontFamily: displayFont,
                       fontSize: 21,
                       fontWeight: FontWeight.w700,
-                      color: panel,
+                      color: ink,
                     ),
                   ),
                 ),
@@ -143,7 +143,7 @@ class _TripPlannerState extends State<TripPlanner> {
             onPressed: v.locked || !game.canBook(plan)
                 ? null
                 : () => widget.onBook(plan),
-            icon: const DoodleIcon(Doodle.plane, color: paper),
+            icon: const DoodleIcon(Doodle.plane, color: Colors.white),
             label: Text(l.book),
           ),
           const SizedBox(height: 8),

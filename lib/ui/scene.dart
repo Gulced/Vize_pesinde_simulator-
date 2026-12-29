@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 
+import 'cinema.dart';
 import 'theme.dart';
 
 /// Original drawn backdrops. Cities share one vocabulary of shapes and differ
@@ -23,7 +24,9 @@ class SceneArt extends StatelessWidget {
       child: SizedBox(
         width: double.infinity,
         height: height,
-        child: CustomPaint(painter: _ScenePainter(kind, seed)),
+        child: CinemaLight(
+          child: CustomPaint(painter: _ScenePainter(kind, seed)),
+        ),
       ),
     ),
   );
@@ -50,7 +53,7 @@ class _ScenePainter extends CustomPainter {
 
   /// A waiting hall: tall windows, a queue board and the counter ledge.
   void _counter(Canvas canvas, Size size) {
-    _sky(canvas, size, peach);
+    _sky(canvas, size, artPeach);
     final w = size.width, h = size.height;
     for (var i = 0; i < 4; i++) {
       final window = Rect.fromLTWH(
@@ -59,24 +62,24 @@ class _ScenePainter extends CustomPainter {
         w * .16,
         h * .55,
       );
-      _fill(canvas, window, sky, 6);
+      _fill(canvas, window, artSky, 6);
       _fill(
         canvas,
         Rect.fromLTWH(window.center.dx - 1, window.top, 2, window.height),
-        ink,
+        line,
       );
     }
     _fill(
       canvas,
       Rect.fromCenter(center: Offset(w / 2, h * .2), width: 54, height: 24),
-      panel,
+      chalk,
       5,
     );
     for (var i = 0; i < 3; i++) {
       canvas.drawCircle(
         Offset(w / 2 - 14 + i * 14, h * .2),
         3.5,
-        Paint()..color = i == 0 ? good : ink,
+        Paint()..color = i == 0 ? good : line,
       );
     }
     _fill(canvas, Rect.fromLTWH(0, h - 9, w, 9), gold);
@@ -85,14 +88,14 @@ class _ScenePainter extends CustomPainter {
   void _city(Canvas canvas, Size size) {
     final w = size.width, h = size.height;
     _sky(canvas, size, switch (kind) {
-      SceneKind.arrival => coral,
-      SceneKind.day => sky,
-      _ => lilac,
+      SceneKind.arrival => artCoral,
+      SceneKind.day => artSky,
+      _ => artLilac,
     });
     canvas.drawCircle(
       Offset(w * (.15 + (seed % 7) / 10), h * .28),
       h * .11,
-      Paint()..color = kind == SceneKind.departure ? panel : butter,
+      Paint()..color = kind == SceneKind.departure ? chalk : artButter,
     );
     paintSkyline(canvas, Offset.zero & size, seed);
     if (kind != SceneKind.day) {
@@ -112,10 +115,10 @@ class _ScenePainter extends CustomPainter {
 void paintSkyline(Canvas canvas, Rect view, int seed, {bool lit = true}) {
   final h = view.height;
   final pen = Paint()
-    ..color = ink
+    ..color = line
     ..style = PaintingStyle.stroke
     ..strokeWidth = 1.3;
-  for (final (layer, color) in [(0, const Color(0xfff2ecdd)), (1, teal)]) {
+  for (final (layer, color) in [(0, const Color(0xfff2ecdd)), (1, artTeal)]) {
     final random = Random(seed * 31 + layer);
     var x = view.left;
     while (x < view.right) {
@@ -138,7 +141,7 @@ void paintSkyline(Canvas canvas, Rect view, int seed, {bool lit = true}) {
           if (random.nextBool()) {
             canvas.drawRect(
               Rect.fromLTWH(x + width * .3, y, 4, 5),
-              Paint()..color = lit ? butter : const Color(0x99f2ecdd),
+              Paint()..color = lit ? artButter : const Color(0x99f2ecdd),
             );
           }
         }
@@ -176,12 +179,12 @@ void paintPlane(
     ..lineTo(-17, -8)
     ..close();
   final pen = Paint()
-    ..color = ink
+    ..color = line
     ..style = PaintingStyle.stroke
     ..strokeWidth = 1.2;
   for (final part in [wings, body]) {
     canvas
-      ..drawPath(part, Paint()..color = panel)
+      ..drawPath(part, Paint()..color = chalk)
       ..drawPath(part, pen);
   }
   canvas.restore();

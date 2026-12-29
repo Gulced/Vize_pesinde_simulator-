@@ -137,6 +137,10 @@ enum Factor {
 
 /// No application is a sure thing.
 const maxChance = 97;
+
+/// What visibly held an application back.
+enum Weakness { papers, contradiction, savings, condition, work }
+
 const yearDays = 360;
 const careerDays = 3 * yearDays;
 const carriedLeave = 3;
@@ -917,6 +921,14 @@ class GameEngine {
       : tenureMonths < 12
       ? -5
       : 0;
+
+  List<Weakness> weaknesses({required int penalty}) => [
+    if (route.papers.any((id) => !isValid(id))) Weakness.papers,
+    if (penalty > 0) Weakness.contradiction,
+    if (state.balance < fee * 4) Weakness.savings,
+    if (route.condition != null && !conditionMet) Weakness.condition,
+    if (state.performance < 40) Weakness.work,
+  ];
 
   int chanceFor({required int score}) =>
       factors(score: score).fold(0, (sum, part) => sum + part.$2);

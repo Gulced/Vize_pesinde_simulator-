@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../portrait.dart';
 import '../scene.dart';
+import '../cinema.dart';
 import '../theme.dart';
 import 'ambient.dart';
 
@@ -38,51 +39,53 @@ class GameStage extends StatelessWidget {
       final person = height * .68;
       return ClipRRect(
         borderRadius: BorderRadius.circular(20),
-        child: SizedBox(
-          width: width,
-          height: height,
-          child: Ambient(
-            builder: (phase) {
-              // A slow breath, and a blink twice per loop.
-              final breath = sin(phase * 2 * pi * 8) * 1.5;
-              final blink = (phase * 2) % 1 > .97;
-              return Stack(
-                children: [
-                  Positioned.fill(
-                    child: ExcludeSemantics(
-                      child: CustomPaint(
-                        painter: _RoomPainter(citySeed, evening, phase),
-                      ),
-                    ),
-                  ),
-                  Positioned(
-                    left: width * .06,
-                    bottom: height * .17 + breath,
-                    child: Portrait(
-                      look,
-                      mood: mood,
-                      size: person,
-                      bare: true,
-                      blink: blink,
-                      label: label,
-                    ),
-                  ),
-                  Positioned.fill(
-                    child: ExcludeSemantics(
-                      child: CustomPaint(
-                        painter: _DeskPainter(
-                          papers: papers,
-                          passport: passport,
-                          appointmentIn: appointmentIn,
-                          evening: evening,
-                          phase: phase,
+        child: CinemaLight(
+          child: SizedBox(
+            width: width,
+            height: height,
+            child: Ambient(
+              builder: (phase) {
+                // A slow breath, and a blink twice per loop.
+                final breath = sin(phase * 2 * pi * 8) * 1.5;
+                final blink = (phase * 2) % 1 > .97;
+                return Stack(
+                  children: [
+                    Positioned.fill(
+                      child: ExcludeSemantics(
+                        child: CustomPaint(
+                          painter: _RoomPainter(citySeed, evening, phase),
                         ),
                       ),
                     ),
-                  ),
-                ],
-              );
-            },
+                    Positioned(
+                      left: width * .06,
+                      bottom: height * .17 + breath,
+                      child: Portrait(
+                        look,
+                        mood: mood,
+                        size: person,
+                        bare: true,
+                        blink: blink,
+                        label: label,
+                      ),
+                    ),
+                    Positioned.fill(
+                      child: ExcludeSemantics(
+                        child: CustomPaint(
+                          painter: _DeskPainter(
+                            papers: papers,
+                            passport: passport,
+                            appointmentIn: appointmentIn,
+                            evening: evening,
+                            phase: phase,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                );
+              },
+            ),
           ),
         ),
       );
@@ -119,7 +122,7 @@ class _RoomPainter extends CustomPainter {
     final wall = Offset.zero & size;
     canvas.drawRect(
       wall,
-      Paint()..color = evening ? lilac : const Color(0xffbfe0d2),
+      Paint()..color = evening ? artLilac : const Color(0xffbfe0d2),
     );
     // Faint wallpaper stripes.
     for (var x = 8.0; x < w; x += 26) {
@@ -133,7 +136,7 @@ class _RoomPainter extends CustomPainter {
       const Color(0xffb98a5e),
       2,
     );
-    const spines = [coral, butter, sky, lime, peach];
+    const spines = [artCoral, artButter, artSky, artLime, artPeach];
     for (var i = 0; i < 6; i++) {
       final tall = 18.0 + (i * 7) % 13;
       _rrect(
@@ -146,14 +149,14 @@ class _RoomPainter extends CustomPainter {
   }
 
   void _window(Canvas canvas, Rect view) {
-    _rrect(canvas, view.inflate(7), panel, 14);
+    _rrect(canvas, view.inflate(7), chalk, 14);
     canvas.save();
     canvas.clipRRect(RRect.fromRectAndRadius(view, const Radius.circular(9)));
-    canvas.drawRect(view, Paint()..color = evening ? coral : sky);
+    canvas.drawRect(view, Paint()..color = evening ? artCoral : artSky);
     canvas.drawCircle(
       Offset(view.left + view.width * .2, view.top + view.height * .25),
       view.height * .09,
-      Paint()..color = evening ? panel : butter,
+      Paint()..color = evening ? chalk : artButter,
     );
     // Clouds drift and wrap around.
     for (var i = 0; i < 3; i++) {
@@ -181,7 +184,7 @@ class _RoomPainter extends CustomPainter {
       RRect.fromRectAndRadius(view, const Radius.circular(9)),
       _pen,
     );
-    final frame = Paint()..color = ink;
+    final frame = Paint()..color = line;
     canvas.drawRect(
       Rect.fromLTWH(view.center.dx - 1.5, view.top, 3, view.height),
       frame,
@@ -266,14 +269,14 @@ class _DeskPainter extends CustomPainter {
     }
     // Mug with rising steam.
     final mug = Rect.fromLTWH(w * .77, top - 18, 22, 24);
-    _rrect(canvas, mug, teal, 5);
+    _rrect(canvas, mug, artTeal, 5);
     canvas.drawArc(
       Rect.fromLTWH(mug.right - 5, mug.top + 5, 13, 12),
       -pi / 2,
       pi,
       false,
       Paint()
-        ..color = teal
+        ..color = artTeal
         ..style = PaintingStyle.stroke
         ..strokeWidth = 3,
     );
@@ -289,7 +292,7 @@ class _DeskPainter extends CustomPainter {
       );
     }
     // Plant.
-    _rrect(canvas, Rect.fromLTWH(w * .9 - 2, top - 14, 22, 20), coral, 4);
+    _rrect(canvas, Rect.fromLTWH(w * .9 - 2, top - 14, 22, 20), artCoral, 4);
     for (var i = -2; i <= 2; i++) {
       final sway = sin(phase * 2 * pi * 3 + i) * 1.5;
       final leaf = Path()
@@ -302,7 +305,7 @@ class _DeskPainter extends CustomPainter {
         )
         ..quadraticBezierTo(w * .9 + 9 + i * 3, top - 30, w * .9 + 9, top - 13);
       canvas
-        ..drawPath(leaf, Paint()..color = i.isEven ? mint : teal)
+        ..drawPath(leaf, Paint()..color = i.isEven ? artMint : artTeal)
         ..drawPath(leaf, _pen);
     }
     final days = appointmentIn;
@@ -318,7 +321,7 @@ class _DeskPainter extends CustomPainter {
       canvas.drawCircle(
         Offset(at.dx + 4 + (i % 7) * 4.7, at.dy + 13 + (i ~/ 7) * 6),
         1.7,
-        Paint()..color = ink,
+        Paint()..color = line,
       );
     }
   }

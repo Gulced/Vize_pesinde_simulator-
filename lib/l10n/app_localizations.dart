@@ -1895,7 +1895,7 @@ abstract class AppLocalizations {
   /// No description provided for @fictionNotice.
   ///
   /// In en, this message translates to:
-  /// **'This game is entirely fiction. It tells you nothing about real visa applications: the rules, fees and percentages are invented and predict no real outcome.'**
+  /// **'This game is entirely fiction. It tells you nothing about real visa applications: the rules, fees and percentages are fictional and predict no real outcome.'**
   String get fictionNotice;
 
   /// No description provided for @fictionAccept.
@@ -1903,6 +1903,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Got it, start'**
   String get fictionAccept;
+
+  /// No description provided for @careerLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{place} · day {day}'**
+  String careerLine(String place, int day);
+
+  /// No description provided for @openEnvelope.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the envelope'**
+  String get openEnvelope;
+
+  /// No description provided for @envelopeArrived.
+  ///
+  /// In en, this message translates to:
+  /// **'Your passport is back.'**
+  String get envelopeArrived;
+
+  /// No description provided for @verdictApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Visa approved!'**
+  String get verdictApproved;
+
+  /// No description provided for @verdictMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More documents needed'**
+  String get verdictMore;
+
+  /// No description provided for @verdictRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Not this time'**
+  String get verdictRejected;
+
+  /// No description provided for @letterGreeting.
+  ///
+  /// In en, this message translates to:
+  /// **'Dear {name},'**
+  String letterGreeting(String name);
+
+  /// No description provided for @letterApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Your application is approved. The visa is in your passport. Safe travels.'**
+  String get letterApproved;
+
+  /// No description provided for @letterMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Your file was not enough to decide on. Complete what is missing and book again.'**
+  String get letterMore;
+
+  /// No description provided for @letterRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Your application was not approved this time. You may apply again with a stronger file.'**
+  String get letterRejected;
+
+  /// No description provided for @chanceAtDecision.
+  ///
+  /// In en, this message translates to:
+  /// **'Your chance at the decision: {value}%'**
+  String chanceAtDecision(int value);
+
+  /// No description provided for @toImprove.
+  ///
+  /// In en, this message translates to:
+  /// **'To strengthen your file'**
+  String get toImprove;
+
+  /// No description provided for @noWeakness.
+  ///
+  /// In en, this message translates to:
+  /// **'Your file had no clear weakness; luck was not with you this time.'**
+  String get noWeakness;
+
+  /// No description provided for @weakPapers.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepare the missing or expired papers.'**
+  String get weakPapers;
+
+  /// No description provided for @weakContradiction.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer clearly, and as your file supports.'**
+  String get weakContradiction;
+
+  /// No description provided for @weakSavings.
+  ///
+  /// In en, this message translates to:
+  /// **'Save more: at least four appointment fees.'**
+  String get weakSavings;
+
+  /// No description provided for @weakWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Get your work performance back up.'**
+  String get weakWork;
+
+  /// No description provided for @stepPapers.
+  ///
+  /// In en, this message translates to:
+  /// **'File'**
+  String get stepPapers;
+
+  /// No description provided for @stepBooked.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking'**
+  String get stepBooked;
+
+  /// No description provided for @stepInterview.
+  ///
+  /// In en, this message translates to:
+  /// **'Interview'**
+  String get stepInterview;
+
+  /// No description provided for @stepDecision.
+  ///
+  /// In en, this message translates to:
+  /// **'Decision'**
+  String get stepDecision;
+
+  /// No description provided for @stepTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip'**
+  String get stepTrip;
 }
 
 class _AppLocalizationsDelegate

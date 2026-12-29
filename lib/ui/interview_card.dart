@@ -78,7 +78,7 @@ class InterviewCard extends StatelessWidget {
                   width: double.infinity,
                   padding: const EdgeInsets.all(14),
                   decoration: const BoxDecoration(
-                    color: Color(0xffe8eef2),
+                    color: panelDark,
                     borderRadius: BorderRadius.only(
                       topRight: Radius.circular(16),
                       bottomLeft: Radius.circular(16),
@@ -104,7 +104,7 @@ class InterviewCard extends StatelessWidget {
                         child: CircleAvatar(
                           radius: 15,
                           backgroundColor: navy,
-                          foregroundColor: panel,
+                          foregroundColor: Colors.white,
                           child: Text(String.fromCharCode(65 + i)),
                         ),
                       ),

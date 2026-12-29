@@ -19,7 +19,7 @@ class _SplashState extends State<Splash> {
     final l = AppLocalizations.of(context)!;
     final still = MediaQuery.disableAnimationsOf(context);
     return Material(
-      color: coral,
+      color: paper,
       child: SafeArea(
         child: Center(
           child: SingleChildScrollView(
@@ -38,7 +38,7 @@ class _SplashState extends State<Splash> {
                   Container(
                     width: 128,
                     height: 128,
-                    decoration: card(coral, radius: 36, by: 6),
+                    decoration: card(panel, radius: 36, by: 6),
                     clipBehavior: Clip.antiAlias,
                     child: Image.asset(
                       'assets/icon/app_icon.png',

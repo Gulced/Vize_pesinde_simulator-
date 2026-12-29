@@ -10,6 +10,7 @@ import 'doodle_icon.dart';
 import 'chance.dart';
 import 'route_flag.dart';
 import 'theme.dart';
+import 'verdict.dart';
 import 'view_context.dart';
 
 class OverviewContent {
@@ -105,6 +106,8 @@ class OverviewContent {
         ],
       ),
       const SizedBox(height: 14),
+      ProcessSteps(v.game),
+      const SizedBox(height: 12),
       ChancePanel(v.game),
       const SizedBox(height: 14),
       Container(
@@ -122,8 +125,8 @@ class OverviewContent {
                     '${route.name(v.turkish)} · ${route.city(v.turkish)}',
                     style: const TextStyle(
                       fontFamily: displayFont,
-                      fontSize: 26,
                       fontWeight: FontWeight.w700,
+                      fontSize: 26,
                     ),
                   ),
                 ),
@@ -242,13 +245,69 @@ class OverviewContent {
       if (s.history.isNotEmpty) ...[
         sectionTitle(l.history),
         for (final e in s.history.reversed.take(5))
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 4),
-            child: Text('${l.day} ${e.day}  ·  ${v.history(e)}'),
-          ),
+          _Development(e.key, '${l.day} ${e.day}', v.history(e)),
       ],
       const SizedBox(height: 20),
       Text(l.fiction, style: const TextStyle(color: muted, fontSize: 12)),
     ];
+  }
+}
+
+/// One line of the story so far, marked by what kind of thing happened.
+class _Development extends StatelessWidget {
+  const _Development(this.kind, this.day, this.text);
+  final String kind, day, text;
+
+  @override
+  Widget build(BuildContext context) {
+    final (doodle, color) = switch (kind.split(':').first) {
+      'approved' => (Doodle.trophy, mint),
+      'rejected' => (Doodle.target, coral),
+      'moreDocuments' || 'paper' || 'prepare' => (Doodle.folder, sky),
+      'earlyAppointment' || 'booking' || 'newYear' => (Doodle.calendar, butter),
+      'overtime' ||
+      'manager' ||
+      'raise' ||
+      'warning' => (Doodle.briefcase, peach),
+      'rest' || 'focus' => (Doodle.cup, lilac),
+      'family' || 'support' => (Doodle.house, coral),
+      'friends' || 'talk' || 'answer' => (Doodle.chat, lime),
+      _ => (Doodle.sun, butter),
+    };
+    return Container(
+      margin: const EdgeInsets.only(bottom: 10),
+      padding: const EdgeInsets.all(12),
+      decoration: card(panel),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            width: 40,
+            height: 40,
+            alignment: Alignment.center,
+            decoration: card(color, radius: 20, by: 1),
+            child: DoodleIcon(doodle, size: 24, fill: panel),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  day,
+                  style: const TextStyle(
+                    fontFamily: displayFont,
+                    fontWeight: FontWeight.w700,
+                    fontSize: 12,
+                    color: burgundy,
+                  ),
+                ),
+                Text(text, style: const TextStyle(fontWeight: FontWeight.w600)),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
   }
 }
