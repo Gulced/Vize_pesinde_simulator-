@@ -54,5 +54,34 @@
   "replace": "Değiştir",
   "saving": "Kaydediliyor…",
   "saved": "Otomatik kaydedildi",
-  "loadSlot": "Kaydı aç"
+  "loadSlot": "Kaydı aç",
+  "routeSelect": "Hedef seç",
+  "routeDetails": "Rota ayrıntıları",
+  "routeInfo": "Kurgusal rota koşulları (0–100)",
+  "fee": "Randevu ücreti",
+  "wait": "Randevu bekleme",
+  "days": "gün",
+  "density": "Randevu yoğunluğu",
+  "complexity": "Belge karmaşıklığı",
+  "costPressure": "Masraf baskısı",
+  "access": "Ulaşım erişimi",
+  "predictability": "Öngörülebilirlik",
+  "variability": "İşlem değişkenliği",
+  "capacity": "Merkez kapasitesi",
+  "options": "Seyahat seçenekleri",
+  "seasonality": "Mevsimsel yoğunluk",
+  "stability": "İdari istikrar",
+  "routeNotice": "Bu sayılar kurgusal oyun dünyasına aittir; gerçek vize istatistiği değildir.",
+  "chooseRoute": "Bu hedefi seç",
+  "appointmentDynamic": "−{fee} bütçe · −1 izin · {days} gün sonra randevu",
+  "@appointmentDynamic": {
+    "placeholders": {
+      "fee": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  }
 }

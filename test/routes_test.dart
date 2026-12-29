@@ -1,0 +1,36 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:visa_quest/engine/game.dart';
+import 'package:visa_quest/engine/routes.dart';
+import 'package:visa_quest/engine/save_codec.dart';
+
+void main() {
+  final source = File('assets/data/routes.json').readAsStringSync();
+  final catalog = RouteCatalog.fromJson(source);
+  test('five valid distinct bilingual fictional routes', () {
+    expect(catalog.routes.length, 5);
+    expect(catalog.routes.every((r) => r.metrics.length == 10), isTrue);
+    expect(() => catalog.find('unknown'), throwsFormatException);
+    expect(() => RouteCatalog.fromJson('[]'), throwsFormatException);
+  });
+  test('route changes appointment cost and wait, survives serialization', () {
+    final route = catalog.find('japan');
+    final state = GameState()..routeId = route.id;
+    final game = GameEngine(state, route);
+    expect(game.decide(ActionId.earlyAppointment, 'book'), isTrue);
+    expect(state.balance, 1470);
+    expect(state.appointmentDay, 22);
+    final loaded = SaveCodec.decode(SaveCodec.encode(state));
+    expect(loaded.routeId, 'japan');
+    expect(catalog.find(loaded.routeId).waitDays, 21);
+  });
+  test('version 1 save migrates to Italy', () {
+    final data =
+        jsonDecode(SaveCodec.encode(GameState())) as Map<String, dynamic>;
+    data['version'] = 1;
+    data.remove('routeId');
+    expect(SaveCodec.decode(jsonEncode(data)).routeId, 'italy');
+  });
+}

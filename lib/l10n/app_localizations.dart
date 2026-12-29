@@ -427,6 +427,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open slot'**
   String get loadSlot;
+
+  /// No description provided for @routeSelect.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a destination'**
+  String get routeSelect;
+
+  /// No description provided for @routeDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Route details'**
+  String get routeDetails;
+
+  /// No description provided for @routeInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Fictional route conditions (0–100)'**
+  String get routeInfo;
+
+  /// No description provided for @fee.
+  ///
+  /// In en, this message translates to:
+  /// **'Appointment fee'**
+  String get fee;
+
+  /// No description provided for @wait.
+  ///
+  /// In en, this message translates to:
+  /// **'Appointment wait'**
+  String get wait;
+
+  /// No description provided for @days.
+  ///
+  /// In en, this message translates to:
+  /// **'days'**
+  String get days;
+
+  /// No description provided for @density.
+  ///
+  /// In en, this message translates to:
+  /// **'Appointment demand'**
+  String get density;
+
+  /// No description provided for @complexity.
+  ///
+  /// In en, this message translates to:
+  /// **'Document complexity'**
+  String get complexity;
+
+  /// No description provided for @costPressure.
+  ///
+  /// In en, this message translates to:
+  /// **'Cost pressure'**
+  String get costPressure;
+
+  /// No description provided for @access.
+  ///
+  /// In en, this message translates to:
+  /// **'Transport access'**
+  String get access;
+
+  /// No description provided for @predictability.
+  ///
+  /// In en, this message translates to:
+  /// **'Predictability'**
+  String get predictability;
+
+  /// No description provided for @variability.
+  ///
+  /// In en, this message translates to:
+  /// **'Processing variability'**
+  String get variability;
+
+  /// No description provided for @capacity.
+  ///
+  /// In en, this message translates to:
+  /// **'Centre capacity'**
+  String get capacity;
+
+  /// No description provided for @options.
+  ///
+  /// In en, this message translates to:
+  /// **'Travel options'**
+  String get options;
+
+  /// No description provided for @seasonality.
+  ///
+  /// In en, this message translates to:
+  /// **'Seasonal demand'**
+  String get seasonality;
+
+  /// No description provided for @stability.
+  ///
+  /// In en, this message translates to:
+  /// **'Administrative stability'**
+  String get stability;
+
+  /// No description provided for @routeNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'These figures describe a fictional game world; they are not real visa statistics.'**
+  String get routeNotice;
+
+  /// No description provided for @chooseRoute.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose this destination'**
+  String get chooseRoute;
+
+  /// No description provided for @appointmentDynamic.
+  ///
+  /// In en, this message translates to:
+  /// **'−{fee} budget · −1 leave · appointment in {days} days'**
+  String appointmentDynamic(int fee, int days);
 }
 
 class _AppLocalizationsDelegate

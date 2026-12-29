@@ -54,5 +54,34 @@
   "replace": "Replace",
   "saving": "Saving…",
   "saved": "Autosaved",
-  "loadSlot": "Open slot"
+  "loadSlot": "Open slot",
+  "routeSelect": "Choose a destination",
+  "routeDetails": "Route details",
+  "routeInfo": "Fictional route conditions (0–100)",
+  "fee": "Appointment fee",
+  "wait": "Appointment wait",
+  "days": "days",
+  "density": "Appointment demand",
+  "complexity": "Document complexity",
+  "costPressure": "Cost pressure",
+  "access": "Transport access",
+  "predictability": "Predictability",
+  "variability": "Processing variability",
+  "capacity": "Centre capacity",
+  "options": "Travel options",
+  "seasonality": "Seasonal demand",
+  "stability": "Administrative stability",
+  "routeNotice": "These figures describe a fictional game world; they are not real visa statistics.",
+  "chooseRoute": "Choose this destination",
+  "appointmentDynamic": "−{fee} budget · −1 leave · appointment in {days} days",
+  "@appointmentDynamic": {
+    "placeholders": {
+      "fee": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  }
 }

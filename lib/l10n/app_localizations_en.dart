@@ -181,4 +181,64 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get loadSlot => 'Open slot';
+
+  @override
+  String get routeSelect => 'Choose a destination';
+
+  @override
+  String get routeDetails => 'Route details';
+
+  @override
+  String get routeInfo => 'Fictional route conditions (0–100)';
+
+  @override
+  String get fee => 'Appointment fee';
+
+  @override
+  String get wait => 'Appointment wait';
+
+  @override
+  String get days => 'days';
+
+  @override
+  String get density => 'Appointment demand';
+
+  @override
+  String get complexity => 'Document complexity';
+
+  @override
+  String get costPressure => 'Cost pressure';
+
+  @override
+  String get access => 'Transport access';
+
+  @override
+  String get predictability => 'Predictability';
+
+  @override
+  String get variability => 'Processing variability';
+
+  @override
+  String get capacity => 'Centre capacity';
+
+  @override
+  String get options => 'Travel options';
+
+  @override
+  String get seasonality => 'Seasonal demand';
+
+  @override
+  String get stability => 'Administrative stability';
+
+  @override
+  String get routeNotice =>
+      'These figures describe a fictional game world; they are not real visa statistics.';
+
+  @override
+  String get chooseRoute => 'Choose this destination';
+
+  @override
+  String appointmentDynamic(int fee, int days) {
+    return '−$fee budget · −1 leave · appointment in $days days';
+  }
 }

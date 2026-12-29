@@ -2,10 +2,11 @@ import 'dart:convert';
 
 import 'game.dart';
 
-/// Versioned serialization only. Durable storage and backup are not implemented.
+/// Versioned simulation state encoding; storage is managed by SaveRepository.
 class SaveCodec {
   static String encode(GameState s) => jsonEncode({
-    'version': 1,
+    'version': 2,
+    'routeId': s.routeId,
     'day': s.day,
     'balance': s.balance,
     'stress': s.stress,
@@ -28,7 +29,8 @@ class SaveCodec {
 
   static GameState decode(String json) {
     final data = jsonDecode(json);
-    if (data is! Map<String, dynamic> || data['version'] != 1) {
+    if (data is! Map<String, dynamic> ||
+        (data['version'] != 1 && data['version'] != 2)) {
       throw const FormatException('Unsupported save version');
     }
     int number(String key, {int? min, int? max}) {
@@ -57,6 +59,13 @@ class SaveCodec {
       ..leave = number('leave', min: 0)
       ..applied = flag('applied')
       ..actedToday = flag('actedToday');
+    if (data['version'] == 2) {
+      final routeId = data['routeId'];
+      if (routeId is! String || routeId.isEmpty) {
+        throw const FormatException('Invalid route');
+      }
+      s.routeId = routeId;
+    }
     if (data['appointmentDay'] != null) {
       s.appointmentDay = number('appointmentDay', min: 1);
     }

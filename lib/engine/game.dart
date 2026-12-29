@@ -1,3 +1,5 @@
+import 'routes.dart';
+
 /// Pure simulation. All amounts and routes are fictional.
 enum ActionId { prepare, overtime, rest, earlyAppointment }
 
@@ -15,6 +17,7 @@ class PendingEffect {
 }
 
 class GameState {
+  String routeId = 'italy';
   int day = 1;
   int balance = 1800;
   int stress = 20;
@@ -31,8 +34,11 @@ class GameState {
 }
 
 class GameEngine {
-  GameEngine([GameState? state]) : state = state ?? GameState();
+  GameEngine([GameState? state, RouteDefinition? route])
+    : state = state ?? GameState(),
+      route = route ?? RouteDefinition.defaultItaly;
   final GameState state;
+  final RouteDefinition route;
 
   bool canDo(ActionId action) =>
       !state.actedToday &&
@@ -43,7 +49,7 @@ class GameEngine {
         ActionId.rest => state.energy < 100 || state.stress > 0,
         ActionId.earlyAppointment =>
           state.appointmentDay == null &&
-              state.balance >= 250 &&
+              state.balance >= route.fee &&
               state.leave > 0,
       };
 
@@ -67,9 +73,9 @@ class GameEngine {
         state.energy = (state.energy + 20).clamp(0, 100);
         state.stress = (state.stress - 10).clamp(0, 100);
       case ActionId.earlyAppointment:
-        state.balance -= 250;
+        state.balance -= route.fee;
         state.leave--;
-        state.appointmentDay = state.day + 14;
+        state.appointmentDay = state.day + route.waitDays;
         state.stress = (state.stress + 10).clamp(0, 100);
         state.pending.add(PendingEffect(state.day + 7, state.day));
     }

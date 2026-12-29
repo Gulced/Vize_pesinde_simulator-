@@ -22,7 +22,7 @@ void main() {
   });
   test('rejects corrupt and unsupported saves', () {
     expect(() => SaveCodec.decode('{'), throwsFormatException);
-    expect(() => SaveCodec.decode('{"version":2}'), throwsFormatException);
+    expect(() => SaveCodec.decode('{"version":3}'), throwsFormatException);
     expect(
       () => SaveCodec.decode('{"version":1,"day":0}'),
       throwsFormatException,

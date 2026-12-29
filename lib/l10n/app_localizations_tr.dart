@@ -176,4 +176,64 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get loadSlot => 'Kaydı aç';
+
+  @override
+  String get routeSelect => 'Hedef seç';
+
+  @override
+  String get routeDetails => 'Rota ayrıntıları';
+
+  @override
+  String get routeInfo => 'Kurgusal rota koşulları (0–100)';
+
+  @override
+  String get fee => 'Randevu ücreti';
+
+  @override
+  String get wait => 'Randevu bekleme';
+
+  @override
+  String get days => 'gün';
+
+  @override
+  String get density => 'Randevu yoğunluğu';
+
+  @override
+  String get complexity => 'Belge karmaşıklığı';
+
+  @override
+  String get costPressure => 'Masraf baskısı';
+
+  @override
+  String get access => 'Ulaşım erişimi';
+
+  @override
+  String get predictability => 'Öngörülebilirlik';
+
+  @override
+  String get variability => 'İşlem değişkenliği';
+
+  @override
+  String get capacity => 'Merkez kapasitesi';
+
+  @override
+  String get options => 'Seyahat seçenekleri';
+
+  @override
+  String get seasonality => 'Mevsimsel yoğunluk';
+
+  @override
+  String get stability => 'İdari istikrar';
+
+  @override
+  String get routeNotice =>
+      'Bu sayılar kurgusal oyun dünyasına aittir; gerçek vize istatistiği değildir.';
+
+  @override
+  String get chooseRoute => 'Bu hedefi seç';
+
+  @override
+  String appointmentDynamic(int fee, int days) {
+    return '−$fee bütçe · −1 izin · $days gün sonra randevu';
+  }
 }

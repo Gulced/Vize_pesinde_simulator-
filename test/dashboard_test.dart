@@ -1,6 +1,9 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:visa_quest/main.dart';
+import 'package:visa_quest/engine/routes.dart';
 import 'package:visa_quest/storage/key_value_store.dart';
 
 class FailingStore extends MemoryStore {
@@ -13,9 +16,32 @@ class FailingStore extends MemoryStore {
 }
 
 void main() {
+  final routes = RouteCatalog.fromJson(
+    File('assets/data/routes.json').readAsStringSync(),
+  );
+  testWidgets('new career selects a route and persists it', (tester) async {
+    final store = MemoryStore();
+    await tester.pumpWidget(VisaQuest(store: store, catalog: routes));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Yeni kariyer başlat'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Değiştir'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.textContaining('Japonya · Tokyo'));
+    await tester.tap(find.textContaining('Japonya · Tokyo'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Japonya · Tokyo'), findsOneWidget);
+    expect(store.values['visa_quest.slot.1'], contains('"routeId":"japan"'));
+    await tester.scrollUntilVisible(find.text('Erken randevu al'), 300);
+    await tester.pumpAndSettle();
+    expect(
+      find.text('−330 bütçe · −1 izin · 21 gün sonra randevu'),
+      findsOneWidget,
+    );
+  });
   testWidgets('failed save preserves state and retry succeeds', (tester) async {
     final store = FailingStore();
-    await tester.pumpWidget(VisaQuest(store: store));
+    await tester.pumpWidget(VisaQuest(store: store, catalog: routes));
     await tester.pumpAndSettle();
     await tester.ensureVisible(find.text('Belgeleri hazırla'));
     await tester.tap(find.text('Belgeleri hazırla'));
@@ -32,7 +58,7 @@ void main() {
   testWidgets('autosave reloads after a new app instance', (tester) async {
     final store = MemoryStore();
     await tester.pumpWidget(
-      VisaQuest(key: const ValueKey('first'), store: store),
+      VisaQuest(key: const ValueKey('first'), store: store, catalog: routes),
     );
     await tester.pumpAndSettle();
     await tester.ensureVisible(find.text('Belgeleri hazırla'));
@@ -40,7 +66,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(store.values['visa_quest.slot.1'], contains('"documents":25'));
     await tester.pumpWidget(
-      VisaQuest(key: const ValueKey('second'), store: store),
+      VisaQuest(key: const ValueKey('second'), store: store, catalog: routes),
     );
     await tester.pumpAndSettle();
     expect(find.text('Belgeler · 25%'), findsOneWidget);
@@ -53,7 +79,7 @@ void main() {
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
-      await tester.pumpWidget(VisaQuest(store: MemoryStore()));
+      await tester.pumpWidget(VisaQuest(store: MemoryStore(), catalog: routes));
       await tester.pumpAndSettle();
       expect(find.text('Vize Peşinde'), findsOneWidget);
       await tester.tap(find.text('English'));
