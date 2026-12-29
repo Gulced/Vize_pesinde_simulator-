@@ -1,5 +1,7 @@
 # Changelog
 ## Unreleased
+No more full-screen adverts before a decision or after a trip. A small banner on the Calendar, Character and Circle tabs; the rewarded boost stays optional. Premium is back: one purchase, no adverts, playable offline. Real AdMob ids come from local files outside git. Consent is asked where required; SKAdNetwork list added.
+Renamed to Vize Peşinde Simülatör. Fixed: the three-way choice after a refusal never appeared after a real decision.
 New look, a travel journal: cream pages, petrol and terracotta, stitched cards, Futura headings with Avenir Next for text and figures. Larger counters with a short note each, on two rows on a phone. A suitcase mascot passes on the hint. New icon and launch colour.
 Recent events on the character page are a timeline with an icon per kind, eight at first.
 An advert also plays when a trip ends.

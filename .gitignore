@@ -46,3 +46,7 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Real ad identifiers stay on this machine.
+config/admob.local.json
+ios/Flutter/AdMob.local.xcconfig

@@ -7,19 +7,22 @@ screenshots, device test. Not submitted.
 # iOS release
 The scaffold has iOS files and a placeholder `com.example` organization; choose and verify a unique bundle identifier. Full Xcode is absent; only command-line tools are selected, and no simulator is available. Installation/configuration and first launch may need admin approval. Do not alter the user's developer setup without proper authorization. No signing, Apple Developer membership, App Store Connect upload, screenshots, app privacy submission, icon, release or review has been performed. Verify current Apple requirements when shipping: https://developer.apple.com/app-store/submitting/ . April 2027 requirements listed there include iOS 27 SDK or later and minimum target iOS 15 or later; requirements may change. Offline claim must be tested on devices, including dependencies and assets.
 
-## Ads
-`lib/admob_ads.dart` shows AdMob rewarded videos on iOS. Debug builds use
-Google's test unit. A release build shows **no ads** unless built with
-both `--dart-define=ADMOB_REWARDED_IOS=<rewarded unit>` and
-`--dart-define=ADMOB_INTERSTITIAL_IOS=<interstitial unit>`.
+## Ads and premium
+No advert takes over the screen unless the player asks. A small banner sits on the Calendar, Character and Circle tabs; a rewarded video can halve a wait, at most twice. Premium (one purchase) removes both and gives the boost without a video, and lets the game be played offline; free players need a connection.
 
-Before release:
-- **you:** AdMob account, app id and rewarded unit id
-- replace the test `GADApplicationIdentifier` in `ios/Runner/Info.plist`
-- add the consent message (Google UMP) for the EEA, UK and Switzerland
-- add Google's `SKAdNetworkItems` to Info.plist
-- host `store/PRIVACY.md`; answer App Privacy and age rating for advertising
+Real AdMob ids live only on the build machine, in two files git ignores:
+- `ios/Flutter/AdMob.local.xcconfig` (app id; copy the `.example`), read by release builds only
+- `config/admob.local.json` (banner and rewarded units; copy `config/admob.example.json`)
 
-Interstitials play before a decision and after a trip; AdMob policy
-forbids forcing rewarded ones. There is no premium. The game is online only
-(`lib/network.dart`): say so in the store description and review notes.
+Release build:
+
+    flutter build ipa --dart-define-from-file=config/admob.local.json
+
+Debug, profile and simulator builds use Google's test ids. A release built without the file shows no ads. Never tap your own live ads.
+
+Still to do, with the owner's accounts:
+- replace the bundle id `com.example.visaQuest` with your own, and register the AdMob app against it
+- App Store Connect: a non-consumable in-app purchase with product id `<bundle id>.premium`, price, TR and EN names, review screenshot; sign the Paid Apps agreement, banking and tax forms
+- AdMob: payments profile; a consent (GDPR) message under Privacy & messaging, which the app already asks for; an app-ads.txt on the developer website named in the listing
+- host `store/PRIVACY.md`; answer App Privacy and the age rating for advertising and purchases
+- on a real device: one sandbox purchase, restore, and check banner and rewarded ads with the device registered as a test device

@@ -1475,7 +1475,7 @@ abstract class AppLocalizations {
   /// No description provided for @privacyBody.
   ///
   /// In en, this message translates to:
-  /// **'There is no account. What you type, your character’s name and your saves stay on this device; deleting the app or site data deletes them. On iPhone and iPad, Google’s ad service provides the optional rewarded videos; it may collect device and usage information. Personalised ads are not requested.'**
+  /// **'There is no account. What you enter, your character\'s name and your saves stay on this device; deleting the app or the site\'s data deletes them. On iPhone and iPad, Google\'s ad service is used for small banners and for rewarded videos you may choose to watch; it can collect device and usage information. Personalised ads are not requested. If you buy premium, Apple handles the payment and no adverts are shown.'**
   String get privacyBody;
 
   /// No description provided for @licences.
@@ -2336,12 +2336,6 @@ abstract class AppLocalizations {
   /// **'Visa Quest Simulator is free thanks to adverts; connect to play. Your progress is saved.'**
   String get offlineBody;
 
-  /// No description provided for @breakNote.
-  ///
-  /// In en, this message translates to:
-  /// **'An advert plays before the envelope opens.'**
-  String get breakNote;
-
   /// No description provided for @adviceReview.
   ///
   /// In en, this message translates to:
@@ -2473,6 +2467,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Uh-oh, something’s up!'**
   String get bagSurprised;
+
+  /// No description provided for @premiumTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium'**
+  String get premiumTitle;
+
+  /// No description provided for @premiumBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Bought once. No adverts at all, and you shorten a wait without watching a video. Results do not change.'**
+  String get premiumBody;
+
+  /// No description provided for @premiumBuy.
+  ///
+  /// In en, this message translates to:
+  /// **'Get premium · {price}'**
+  String premiumBuy(String price);
+
+  /// No description provided for @premiumRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore purchase'**
+  String get premiumRestore;
+
+  /// No description provided for @premiumOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium is on. No adverts.'**
+  String get premiumOn;
+
+  /// No description provided for @premiumFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The purchase did not go through.'**
+  String get premiumFailed;
+
+  /// No description provided for @premiumNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no purchase to restore.'**
+  String get premiumNothing;
+
+  /// No description provided for @premiumLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Play without adverts'**
+  String get premiumLink;
+
+  /// No description provided for @boostPremium.
+  ///
+  /// In en, this message translates to:
+  /// **'Speed up: −{time}'**
+  String boostPremium(String time);
+
+  /// No description provided for @adPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Ad privacy choices'**
+  String get adPrivacy;
 }
 
 class _AppLocalizationsDelegate

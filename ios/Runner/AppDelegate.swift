@@ -2,6 +2,7 @@ import AudioToolbox
 import AVFoundation
 import Flutter
 import Network
+import StoreKit
 import UIKit
 import UserNotifications
 
@@ -9,6 +10,15 @@ import UserNotifications
 @objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate {
   private var music: AVAudioPlayer?
   private let path = NWPathMonitor()
+  private var updates: Task<Void, Never>?
+
+  private static func owns(_ id: String) async -> Bool {
+    for await entitlement in Transaction.currentEntitlements {
+      if case .verified(let transaction) = entitlement,
+        transaction.productID == id, transaction.revocationDate == nil { return true }
+    }
+    return false
+  }
 
   override func application(
     _ application: UIApplication,
@@ -81,6 +91,37 @@ import UserNotifications
         center.removePendingNotificationRequests(withIdentifiers: [id])
         result(nil)
       default: result(FlutterMethodNotImplemented)
+      }
+    }
+    // The one purchase: no adverts, bought once. StoreKit keeps the record.
+    let premium = FlutterMethodChannel(name: "visa_quest/premium", binaryMessenger: registrar.messenger())
+    premium.setMethodCallHandler { call, result in
+      let id = (Bundle.main.bundleIdentifier ?? "") + ".premium"
+      Task { @MainActor in
+        switch call.method {
+        case "offer":
+          var reply: [String: Any] = ["owned": await Self.owns(id)]
+          if let product = try? await Product.products(for: [id]).first {
+            reply["price"] = product.displayPrice
+          }
+          result(reply)
+        case "buy":
+          guard let product = try? await Product.products(for: [id]).first,
+            case .success(let outcome)? = try? await product.purchase(),
+            case .verified(let transaction) = outcome else { result(false); return }
+          await transaction.finish()
+          result(true)
+        case "restore":
+          try? await AppStore.sync()
+          result(await Self.owns(id))
+        default: result(FlutterMethodNotImplemented)
+        }
+      }
+    }
+    // Purchases approved later, such as by a parent, are settled here.
+    updates = Task {
+      for await update in Transaction.updates {
+        if case .verified(let transaction) = update { await transaction.finish() }
       }
     }
     path.start(queue: DispatchQueue(label: "visa_quest.network"))

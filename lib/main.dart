@@ -7,6 +7,7 @@ import 'audio/music.dart';
 import 'audio/sound.dart';
 import 'ads.dart';
 import 'network.dart';
+import 'purchases.dart';
 import 'ui/online_gate.dart';
 import 'admob_ads.dart';
 import 'engine/waits.dart';
@@ -50,7 +51,13 @@ import 'ui/money.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  runApp(VisaQuest(intro: true, ads: platformAds()));
+  runApp(
+    VisaQuest(
+      intro: true,
+      ads: platformAds(),
+      purchases: const SystemPurchases(),
+    ),
+  );
 }
 
 class VisaQuest extends StatefulWidget {
@@ -68,8 +75,10 @@ class VisaQuest extends StatefulWidget {
     this.ads = const NoAds(),
     this.reminders = const SystemReminders(),
     this.network = const SystemNetwork(),
+    this.purchases = const NoPurchases(),
   });
   final Network network;
+  final Purchases purchases;
   final Waits waits;
   final DateTime Function() clock;
   final Ads ads;
@@ -90,6 +99,31 @@ class VisaQuest extends StatefulWidget {
 class _VisaQuestState extends State<VisaQuest> {
   Locale locale = const Locale('tr');
   late bool intro = widget.intro;
+
+  /// Null until the store answers, or where nothing is sold.
+  PremiumOffer? premium;
+
+  @override
+  void initState() {
+    super.initState();
+    askStore();
+  }
+
+  Future<void> askStore() async {
+    final offer = await widget.purchases.offer();
+    if (mounted && offer != null) setState(() => premium = offer);
+  }
+
+  Future<PremiumOffer?> buy() async {
+    if (await widget.purchases.buy()) await askStore();
+    return premium;
+  }
+
+  Future<PremiumOffer?> restore() async {
+    if (await widget.purchases.restore()) await askStore();
+    return premium;
+  }
+
   @override
   Widget build(BuildContext context) => MaterialApp(
     debugShowCheckedModeBanner: false,
@@ -99,6 +133,8 @@ class _VisaQuestState extends State<VisaQuest> {
     theme: printTheme(),
     builder: (context, child) => OnlineGate(
       network: widget.network,
+      // Only the adverts need a connection.
+      required: !(premium?.owned ?? false),
       child: Stack(
         children: [
           child!,
@@ -123,6 +159,9 @@ class _VisaQuestState extends State<VisaQuest> {
       clock: widget.clock,
       ads: widget.ads,
       reminders: widget.reminders,
+      premium: premium,
+      onBuy: buy,
+      onRestore: restore,
       onLanguage: () => setState(
         () => locale = Locale(locale.languageCode == 'tr' ? 'en' : 'tr'),
       ),
@@ -144,7 +183,12 @@ class Dashboard extends StatefulWidget {
     this.clock = DateTime.now,
     this.ads = const NoAds(),
     this.reminders = const SystemReminders(),
+    this.premium,
+    this.onBuy,
+    this.onRestore,
   });
+  final PremiumOffer? premium;
+  final Future<PremiumOffer?> Function()? onBuy, onRestore;
   final Waits waits;
   final DateTime Function() clock;
   final Ads ads;
@@ -168,6 +212,9 @@ class _DashboardState extends State<Dashboard> {
   EventCatalog events = EventCatalog.empty;
   int eventViews = 0;
   int tab = 0;
+
+  bool get premium => widget.premium?.owned ?? false;
+  Ads get ads => premium ? const PremiumAds() : widget.ads;
 
   /// Null when no tutorial is running.
   TutorialStep? coach;
@@ -250,6 +297,10 @@ class _DashboardState extends State<Dashboard> {
         musicOn: musicOn,
         onMusic: setMusic,
         onTutorial: replayTutorial,
+        premium: widget.premium,
+        onBuy: widget.onBuy,
+        onRestore: widget.onRestore,
+        ads: ads,
       ),
     ),
   );
@@ -487,7 +538,7 @@ class _DashboardState extends State<Dashboard> {
   Future<void> boostWait() async {
     if (busy || dirty || game.state.review == null) return;
     final running = game;
-    if (!await widget.ads.show()) return;
+    if (!await ads.show()) return;
     if (!mounted || running != game || !game.boost(widget.clock())) return;
     final review = game.state.review!;
     if (review.remind) await remind(review.remaining(widget.clock()));
@@ -520,16 +571,8 @@ class _DashboardState extends State<Dashboard> {
     persist();
   }
 
-  bool opening = false;
-
   Future<void> openReview() async {
-    if (busy || dirty || opening) return;
-    final running = game;
-    if (!(game.state.review?.ready(widget.clock()) ?? false)) return;
-    opening = true;
-    await widget.ads.showBreak();
-    opening = false;
-    if (!mounted || running != game) return;
+    if (busy || dirty) return;
     final review = game.collect(widget.clock());
     if (review == null) return;
     widget.reminders.cancel(reminderId);
@@ -849,7 +892,7 @@ class _DashboardState extends State<Dashboard> {
     persist();
   }
 
-  Future<void> takeMoment(String choiceId) async {
+  void takeMoment(String choiceId) {
     if (busy || dirty || !game.take(choiceId)) return;
     final home = game.state.trip == null;
     cue(home ? Cue.good : Cue.tap);
@@ -859,8 +902,6 @@ class _DashboardState extends State<Dashboard> {
       final l = AppLocalizations.of(context)!;
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(l.tripDone)));
-      // The journey is over and saved: a natural pause for an advert.
-      await widget.ads.showBreak();
     }
   }
 
@@ -958,6 +999,13 @@ class _DashboardState extends State<Dashboard> {
                     child: Column(
                       children: [
                         saveStatus(l),
+                        // Only where there is little to press by mistake.
+                        if (tab >= 2)
+                          if (ads.banner() case final banner?)
+                            Padding(
+                              padding: const EdgeInsets.symmetric(vertical: 6),
+                              child: SizedBox(height: 50, child: banner),
+                            ),
                         Expanded(child: page(viewContext(l, turkish))),
                         if (coachStep case final step?)
                           CoachCard(
@@ -1059,7 +1107,10 @@ class _DashboardState extends State<Dashboard> {
             WaitingCard(
               s.review!,
               clock: widget.clock,
-              ads: widget.ads,
+              ads: ads,
+              onPremium: !premium && widget.premium?.price != null
+                  ? openHelp
+                  : null,
               onBoost: v.locked ? null : boostWait,
               onRemind: v.locked ? null : askReminder,
               onOpen: v.locked ? null : openReview,

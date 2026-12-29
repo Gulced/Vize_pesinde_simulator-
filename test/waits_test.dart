@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:visa_quest/ads.dart';
 import 'package:visa_quest/engine/characters.dart';
@@ -9,6 +9,7 @@ import 'package:visa_quest/engine/routes.dart';
 import 'package:visa_quest/engine/save_codec.dart';
 import 'package:visa_quest/main.dart';
 import 'package:visa_quest/network.dart';
+import 'package:visa_quest/purchases.dart';
 
 import 'support.dart';
 
@@ -42,12 +43,28 @@ class _Network implements Network {
   Future<bool> online() async => up;
 }
 
+class _Purchases implements Purchases {
+  _Purchases({this.owned = false});
+  bool owned;
+  @override
+  Future<PremiumOffer> offer() async =>
+      PremiumOffer(owned: owned, price: '49,99 TL');
+  @override
+  Future<bool> buy() async => owned = true;
+  @override
+  Future<bool> restore() async => owned;
+}
+
 class _Ads implements Ads {
-  int shown = 0, breaks = 0;
+  int shown = 0;
   @override
   bool get available => true;
   @override
-  Future<void> showBreak() async => breaks++;
+  Widget? banner() => const Text('BANNER');
+  @override
+  Future<bool> hasPrivacyChoices() async => false;
+  @override
+  Future<void> showPrivacyChoices() async {}
   @override
   Future<bool> show() async {
     shown++;
@@ -141,13 +158,93 @@ void main() {
     // The card may have scrolled just above the screen.
     await tester.ensureVisible(find.text('Zarfı aç', skipOffstage: false));
     await tester.pumpAndSettle();
-    expect(ads.breaks, 0);
     await tester.tap(find.text('Zarfı aç'));
     await tester.pumpAndSettle();
-    // One advert stands between the player and the envelope.
-    expect(ads.breaks, 1);
-    expect(find.text('Devam'), findsNothing); // Still sealed in the dialog.
-    expect(find.text('Zarfı aç'), findsOneWidget);
+    // No advert stands between the player and the answer.
+    expect(ads.shown, 1);
+    expect(find.text('BANNER'), findsNothing);
+    expect(find.textContaining('reklam gösterilir'), findsNothing);
+  });
+
+  testWidgets('a small banner sits only on the browsing tabs', (tester) async {
+    await tester.pumpWidget(
+      VisaQuest(
+        store: playedStore(),
+        catalog: _routes,
+        characters: CharacterCatalog.fromJson(_read('characters')),
+        ads: _Ads(),
+      ),
+    );
+    await tester.pumpAndSettle();
+    for (final (tab, banners) in [
+      ('Genel', 0),
+      ('Belgeler', 0),
+      ('Takvim', 1),
+      ('Karakter', 1),
+      ('Çevre', 1),
+    ]) {
+      await tester.tap(find.text(tab).last);
+      await tester.pumpAndSettle();
+      expect(find.text('BANNER'), findsNWidgets(banners), reason: tab);
+    }
+  });
+
+  testWidgets('a premium player sees no advert and still gets the boost', (
+    tester,
+  ) async {
+    final ads = _Ads();
+    await tester.pumpWidget(
+      VisaQuest(
+        store: playedStore()
+          ..values['visa_quest.slot.1'] = SaveCodec.encode(
+            _underReview().state,
+          ),
+        catalog: _routes,
+        characters: CharacterCatalog.fromJson(_read('characters')),
+        clock: () => _start,
+        ads: ads,
+        purchases: _Purchases(owned: true),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.textContaining('Hızlandır'));
+    await tester.tap(find.textContaining('Hızlandır'));
+    await tester.pumpAndSettle();
+    expect(find.text('05:00'), findsOneWidget);
+    expect(ads.shown, 0);
+    await tester.tap(find.text('Takvim'));
+    await tester.pumpAndSettle();
+    expect(find.text('BANNER'), findsNothing);
+  });
+
+  testWidgets('premium is bought from the help screen', (tester) async {
+    final purchases = _Purchases();
+    await tester.pumpWidget(
+      VisaQuest(
+        store: playedStore()
+          ..values['visa_quest.slot.1'] = SaveCodec.encode(
+            _underReview().state,
+          ),
+        catalog: _routes,
+        characters: CharacterCatalog.fromJson(_read('characters')),
+        clock: () => _start,
+        ads: _Ads(),
+        purchases: purchases,
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Reklamsız oyna'));
+    await tester.tap(find.text('Reklamsız oyna'));
+    await tester.pumpAndSettle();
+    expect(find.text('Satın alımı geri yükle'), findsOneWidget);
+    await tester.tap(find.text('Premium al · 49,99 TL'));
+    await tester.pumpAndSettle();
+    expect(find.text('Premium açık. Reklam yok.'), findsOneWidget);
+    await tester.tap(find.byType(BackButton));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Takvim'));
+    await tester.pumpAndSettle();
+    expect(find.text('BANNER'), findsNothing);
   });
 
   testWidgets('without a connection the game stops until it returns', (

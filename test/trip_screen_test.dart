@@ -2,7 +2,6 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:visa_quest/ads.dart';
 import 'package:visa_quest/engine/characters.dart';
 import 'package:visa_quest/engine/events.dart';
 import 'package:visa_quest/engine/game.dart';
@@ -13,12 +12,6 @@ import 'package:visa_quest/main.dart';
 import 'support.dart';
 
 String _read(String name) => File('assets/data/$name.json').readAsStringSync();
-
-class _Ads extends NoAds {
-  int breaks = 0;
-  @override
-  Future<void> showBreak() async => breaks++;
-}
 
 void main() {
   for (final size in [const Size(320, 568), const Size(1024, 768)]) {
@@ -81,10 +74,8 @@ void main() {
         await tester.pumpAndSettle();
       }
       await tester.pumpWidget(const SizedBox());
-      final ads = _Ads();
       await tester.pumpWidget(
         VisaQuest(
-          ads: ads,
           store: store,
           catalog: RouteCatalog.fromJson(_read('routes')),
           characters: CharacterCatalog.fromJson(_read('characters')),
@@ -95,12 +86,8 @@ void main() {
       for (var i = 0; i < 3; i++) {
         final engine = GameEngine(saved());
         final choice = engine.moment!.choices.last;
-        // No advert in the middle of the trip.
-        expect(ads.breaks, 0);
         await tap(choice.text.tr);
       }
-      // One on the way home.
-      expect(ads.breaks, 1);
       expect(saved().trip, isNull);
       expect(find.text('Yolculuk tamamlandı'), findsOneWidget);
       expect(tester.takeException(), isNull);

@@ -1,0 +1,2 @@
+// Copy to AdMob.local.xcconfig and fill in. Release builds only.
+ADMOB_APP_ID=

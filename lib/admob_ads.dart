@@ -1,80 +1,81 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 import 'ads.dart';
 
-/// Google's published test units. Real ids come from the build, never from the
-/// source: `--dart-define=ADMOB_REWARDED_IOS=...`.
-const _testUnit = 'ca-app-pub-3940256099942544/1712485313';
-const _testBreakUnit = 'ca-app-pub-3940256099942544/4411468910';
-const _releaseUnit = String.fromEnvironment('ADMOB_REWARDED_IOS');
-const _releaseBreakUnit = String.fromEnvironment('ADMOB_INTERSTITIAL_IOS');
+/// Google's published test units, used by every debug and profile build.
+const _testRewarded = 'ca-app-pub-3940256099942544/1712485313';
+const _testBanner = 'ca-app-pub-3940256099942544/2934735716';
+
+/// Real ids come from the build, never from the source:
+/// `--dart-define-from-file=config/admob.local.json`.
+const _releaseRewarded = String.fromEnvironment('ADMOB_REWARDED_IOS');
+const _releaseBanner = String.fromEnvironment('ADMOB_BANNER_IOS');
 
 /// A release build without real ids shows nothing rather than test ads.
 Ads platformAds() {
-  const unit = kReleaseMode ? _releaseUnit : _testUnit;
-  const breakUnit = kReleaseMode ? _releaseBreakUnit : _testBreakUnit;
+  const rewarded = kReleaseMode ? _releaseRewarded : _testRewarded;
+  const banner = kReleaseMode ? _releaseBanner : _testBanner;
   if (kIsWeb ||
       defaultTargetPlatform != TargetPlatform.iOS ||
-      unit == '' ||
-      breakUnit == '') {
+      (rewarded == '' && banner == '')) {
     return const NoAds();
   }
-  return AdMobAds(unit, breakUnit);
+  return AdMobAds(rewarded: rewarded, bannerUnit: banner);
 }
 
-/// Adverts asked for without personalisation.
+const _request = AdRequest(nonPersonalizedAds: true);
+
+/// Adverts asked for without personalisation. Nothing is started until an
+/// advert is first wanted, so a premium player never reaches the ad service.
 class AdMobAds implements Ads {
-  AdMobAds(this.unit, this.breakUnit) {
-    MobileAds.instance.initialize().then((_) {
-      _load();
-      _loadBreak();
-    }, onError: (_) {});
-  }
+  AdMobAds({required this.rewarded, required this.bannerUnit});
 
-  final String unit, breakUnit;
+  final String rewarded, bannerUnit;
   RewardedAd? _loaded;
-  InterstitialAd? _break;
-  bool _loading = false, _loadingBreak = false;
+  bool _loading = false;
 
-  void _loadBreak() {
-    if (_loadingBreak || _break != null) return;
-    _loadingBreak = true;
-    InterstitialAd.load(
-      adUnitId: breakUnit,
-      request: const AdRequest(nonPersonalizedAds: true),
-      adLoadCallback: InterstitialAdLoadCallback(
-        onAdLoaded: (ad) {
-          _break = ad;
-          _loadingBreak = false;
-        },
-        onAdFailedToLoad: (_) => _loadingBreak = false,
-      ),
+  late final Future<bool> _ready = _start();
+
+  /// Asks for consent where the law wants it, then starts the service.
+  Future<bool> _start() async {
+    final asked = Completer<void>();
+    ConsentInformation.instance.requestConsentInfoUpdate(
+      ConsentRequestParameters(),
+      () async {
+        await ConsentForm.loadAndShowConsentFormIfRequired((_) {});
+        asked.complete();
+      },
+      (_) => asked.complete(),
     );
+    try {
+      await asked.future;
+      if (!await ConsentInformation.instance.canRequestAds()) return false;
+      await MobileAds.instance.initialize();
+      return true;
+    } catch (_) {
+      return false;
+    }
   }
 
   @override
-  Future<void> showBreak() async {
-    final ad = _break;
-    // Nothing to show must never keep a player from their decision.
-    if (ad == null) return _loadBreak();
-    _break = null;
-    final closed = Completer<void>();
-    void finish(InterstitialAd ad) {
-      ad.dispose();
-      if (!closed.isCompleted) closed.complete();
-      _loadBreak();
-    }
+  Widget? banner() =>
+      bannerUnit == '' ? null : _Banner(unit: bannerUnit, ready: _ready);
 
-    ad.fullScreenContentCallback = FullScreenContentCallback(
-      onAdDismissedFullScreenContent: finish,
-      onAdFailedToShowFullScreenContent: (ad, _) => finish(ad),
-    );
-    await ad.show();
-    return closed.future;
+  @override
+  Future<bool> hasPrivacyChoices() async {
+    await _ready;
+    return await ConsentInformation.instance
+            .getPrivacyOptionsRequirementStatus() ==
+        PrivacyOptionsRequirementStatus.required;
   }
+
+  @override
+  Future<void> showPrivacyChoices() =>
+      ConsentForm.showPrivacyOptionsForm((_) {});
 
   /// True only while a video is ready, so the button never leads nowhere.
   @override
@@ -83,20 +84,21 @@ class AdMobAds implements Ads {
     return _loaded != null;
   }
 
-  void _load() {
-    if (_loading || _loaded != null) return;
+  Future<void> _load() async {
+    if (rewarded == '' || _loading || _loaded != null) return;
     _loading = true;
-    RewardedAd.load(
-      adUnitId: unit,
-      request: const AdRequest(nonPersonalizedAds: true),
+    // Try again later, not on every tick of the countdown.
+    void later() => Timer(const Duration(seconds: 30), () => _loading = false);
+    if (!await _ready) return later();
+    await RewardedAd.load(
+      adUnitId: rewarded,
+      request: _request,
       rewardedAdLoadCallback: RewardedAdLoadCallback(
         onAdLoaded: (ad) {
           _loaded = ad;
           _loading = false;
         },
-        // Try again later, not on every tick of the countdown.
-        onAdFailedToLoad: (_) =>
-            Timer(const Duration(seconds: 30), () => _loading = false),
+        onAdFailedToLoad: (_) => later(),
       ),
     );
   }
@@ -121,4 +123,50 @@ class AdMobAds implements Ads {
     await ad.show(onUserEarnedReward: (_, _) => earned = true);
     return closed.future;
   }
+}
+
+class _Banner extends StatefulWidget {
+  const _Banner({required this.unit, required this.ready});
+  final String unit;
+  final Future<bool> ready;
+
+  @override
+  State<_Banner> createState() => _BannerState();
+}
+
+class _BannerState extends State<_Banner> {
+  BannerAd? ad;
+  bool loaded = false;
+
+  @override
+  void initState() {
+    super.initState();
+    load();
+  }
+
+  Future<void> load() async {
+    if (!await widget.ready || !mounted) return;
+    ad = BannerAd(
+      adUnitId: widget.unit,
+      size: AdSize.banner,
+      request: _request,
+      listener: BannerAdListener(
+        onAdLoaded: (_) {
+          if (mounted) setState(() => loaded = true);
+        },
+        onAdFailedToLoad: (ad, _) => ad.dispose(),
+      ),
+    )..load();
+  }
+
+  @override
+  void dispose() {
+    if (loaded) ad?.dispose();
+    super.dispose();
+  }
+
+  // The room is kept even while empty, so nothing jumps under a finger.
+  @override
+  Widget build(BuildContext context) =>
+      loaded ? AdWidget(ad: ad!) : const SizedBox();
 }

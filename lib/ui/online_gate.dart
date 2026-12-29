@@ -8,8 +8,14 @@ import 'theme.dart';
 
 /// Covers the whole game, dialogs included, while there is no connection.
 class OnlineGate extends StatefulWidget {
-  const OnlineGate({super.key, required this.network, required this.child});
+  const OnlineGate({
+    super.key,
+    required this.network,
+    required this.child,
+    this.required = true,
+  });
   final Network network;
+  final bool required;
   final Widget child;
 
   @override
@@ -41,10 +47,11 @@ class _OnlineGateState extends State<OnlineGate> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
+    final shut = widget.required && !online;
     return Stack(
       children: [
-        ExcludeSemantics(excluding: !online, child: widget.child),
-        if (!online)
+        ExcludeSemantics(excluding: shut, child: widget.child),
+        if (shut)
           Positioned.fill(
             child: Material(
               color: paper,

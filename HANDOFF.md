@@ -34,7 +34,7 @@ Visa types, the refusal fork with appeals, passport stamps and the career path
 slot dialog and rejection letter checked on the iPhone simulator. Not checked: iPad,
 a physical device, a human playtest.
 Real-time waits, local notifications (delivery not yet seen), What's new, save 12.
-AdMob rewarded video runs with test ids (see IOS_RELEASE.md); there is no premium (owner's choice, 2026-12-29), an interstitial precedes each decision and the game is online only; the no-ads note in the original brief was
+2026-12-29: ads are banners on three browsing tabs plus an optional rewarded boost; no interstitials; premium (StoreKit 2, `lib/purchases.dart`) is back at the owner's request and removes ads and the connection requirement. Real ids are only in git-ignored local files (IOS_RELEASE.md). A purchase has never been run against StoreKit: there is no product yet. The original brief's no-ads note was
 changed by the owner on 2026-12-29. iPad overview and character page checked.
 
 2026-12-29: travel-journal theme (see ART_DIRECTION, current look). Checked in the simulator: title page, overview, documents, calendar, character, people, event card, interview, trip planner, approval, overview during an appeal. Not looked at since the recolour: refusal letter, offline cover, country page, pickers for a new career. The interview screen shows the chance panel twice (older than this change).

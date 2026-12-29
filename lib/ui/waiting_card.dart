@@ -22,13 +22,14 @@ class WaitingCard extends StatefulWidget {
     required this.clock,
     required this.ads,
     required this.onBoost,
+    this.onPremium,
     required this.onRemind,
     required this.onOpen,
   });
   final Review review;
   final DateTime Function() clock;
   final Ads ads;
-  final VoidCallback? onBoost, onRemind, onOpen;
+  final VoidCallback? onPremium, onBoost, onRemind, onOpen;
 
   @override
   State<WaitingCard> createState() => _WaitingCardState();
@@ -91,13 +92,6 @@ class _WaitingCardState extends State<WaitingCard> {
           if (ready) ...[
             const SizedBox(height: 8),
             Text(l.reviewReady),
-            if (widget.ads is! NoAds) ...[
-              const SizedBox(height: 4),
-              Text(
-                l.breakNote,
-                style: const TextStyle(color: muted, fontSize: 12),
-              ),
-            ],
             const SizedBox(height: 10),
             FilledButton(onPressed: widget.onOpen, child: Text(l.openEnvelope)),
           ] else ...[
@@ -118,7 +112,11 @@ class _WaitingCardState extends State<WaitingCard> {
               OutlinedButton.icon(
                 onPressed: widget.onBoost,
                 icon: const Icon(Icons.play_circle_outline),
-                label: Text(l.boostAd(clockText(review.saving(now)))),
+                label: Text(
+                  widget.ads is PremiumAds
+                      ? l.boostPremium(clockText(review.saving(now)))
+                      : l.boostAd(clockText(review.saving(now))),
+                ),
               ),
               Text(
                 l.boostNote(Waits.maxBoosts - review.boosts),
@@ -131,6 +129,11 @@ class _WaitingCardState extends State<WaitingCard> {
               icon: const Icon(Icons.notifications_none),
               label: Text(review.remind ? l.reminderSet : l.remindMe),
             ),
+            if (widget.onPremium != null)
+              TextButton(
+                onPressed: widget.onPremium,
+                child: Text(l.premiumLink),
+              ),
           ],
         ],
       ),

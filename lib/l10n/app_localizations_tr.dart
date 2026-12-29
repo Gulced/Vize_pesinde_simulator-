@@ -781,7 +781,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get privacyBody =>
-      'Hesap yok. Oyuna girdiğin bilgiler, karakter adın ve kayıtların yalnızca bu cihazda saklanır; uygulamayı ya da site verilerini silersen kayıtlar da silinir. iPhone ve iPad\'de, istersen izleyebileceğin ödüllü videolar için Google\'ın reklam hizmeti kullanılır; bu hizmet cihaz ve kullanım bilgisi toplayabilir. Kişiselleştirilmiş reklam istenmez.';
+      'Hesap yok. Oyuna girdiğin bilgiler, karakter adın ve kayıtların yalnızca bu cihazda saklanır; uygulamayı ya da site verilerini silersen kayıtlar da silinir. iPhone ve iPad\'de küçük banner reklamlar ve istersen izleyebileceğin ödüllü videolar için Google\'ın reklam hizmeti kullanılır; bu hizmet cihaz ve kullanım bilgisi toplayabilir. Kişiselleştirilmiş reklam istenmez. Premium satın alırsan ödeme Apple üzerinden yapılır ve reklam gösterilmez.';
 
   @override
   String get licences => 'Açık kaynak lisansları';
@@ -1266,9 +1266,6 @@ class AppLocalizationsTr extends AppLocalizations {
       'Vize Peşinde Simülatör reklamlarla ücretsiz; oynamak için internete bağlan. İlerlemen kayıtlı.';
 
   @override
-  String get breakNote => 'Zarf açılmadan önce bir reklam gösterilir.';
-
-  @override
   String get adviceReview =>
       'Kararın yolda. Beklerken başka işlerine bakabilirsin.';
 
@@ -1336,4 +1333,39 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get bagSurprised => 'Eyvah, bir şeyler oluyor!';
+
+  @override
+  String get premiumTitle => 'Premium';
+
+  @override
+  String get premiumBody =>
+      'Tek seferlik satın alma. Hiç reklam çıkmaz, bekleme süresini video izlemeden kısaltırsın. Sonuçlar değişmez.';
+
+  @override
+  String premiumBuy(String price) {
+    return 'Premium al · $price';
+  }
+
+  @override
+  String get premiumRestore => 'Satın alımı geri yükle';
+
+  @override
+  String get premiumOn => 'Premium açık. Reklam yok.';
+
+  @override
+  String get premiumFailed => 'Satın alma tamamlanmadı.';
+
+  @override
+  String get premiumNothing => 'Geri yüklenecek bir satın alma bulunamadı.';
+
+  @override
+  String get premiumLink => 'Reklamsız oyna';
+
+  @override
+  String boostPremium(String time) {
+    return 'Hızlandır: −$time';
+  }
+
+  @override
+  String get adPrivacy => 'Reklam gizlilik seçenekleri';
 }

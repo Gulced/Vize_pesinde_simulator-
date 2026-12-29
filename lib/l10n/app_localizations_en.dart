@@ -784,7 +784,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyBody =>
-      'There is no account. What you type, your character’s name and your saves stay on this device; deleting the app or site data deletes them. On iPhone and iPad, Google’s ad service provides the optional rewarded videos; it may collect device and usage information. Personalised ads are not requested.';
+      'There is no account. What you enter, your character\'s name and your saves stay on this device; deleting the app or the site\'s data deletes them. On iPhone and iPad, Google\'s ad service is used for small banners and for rewarded videos you may choose to watch; it can collect device and usage information. Personalised ads are not requested. If you buy premium, Apple handles the payment and no adverts are shown.';
 
   @override
   String get licences => 'Open source licences';
@@ -1270,9 +1270,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Visa Quest Simulator is free thanks to adverts; connect to play. Your progress is saved.';
 
   @override
-  String get breakNote => 'An advert plays before the envelope opens.';
-
-  @override
   String get adviceReview =>
       'Your decision is on its way. Meanwhile, get on with your life.';
 
@@ -1340,4 +1337,39 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bagSurprised => 'Uh-oh, something’s up!';
+
+  @override
+  String get premiumTitle => 'Premium';
+
+  @override
+  String get premiumBody =>
+      'Bought once. No adverts at all, and you shorten a wait without watching a video. Results do not change.';
+
+  @override
+  String premiumBuy(String price) {
+    return 'Get premium · $price';
+  }
+
+  @override
+  String get premiumRestore => 'Restore purchase';
+
+  @override
+  String get premiumOn => 'Premium is on. No adverts.';
+
+  @override
+  String get premiumFailed => 'The purchase did not go through.';
+
+  @override
+  String get premiumNothing => 'There is no purchase to restore.';
+
+  @override
+  String get premiumLink => 'Play without adverts';
+
+  @override
+  String boostPremium(String time) {
+    return 'Speed up: −$time';
+  }
+
+  @override
+  String get adPrivacy => 'Ad privacy choices';
 }
