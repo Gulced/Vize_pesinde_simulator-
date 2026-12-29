@@ -3,6 +3,9 @@ import 'package:flutter/material.dart';
 import '../engine/documents.dart';
 import '../engine/game.dart';
 import '../engine/news.dart';
+import 'game/action_grid.dart';
+import 'game/hud.dart';
+import 'game/stage.dart';
 import 'route_flag.dart';
 import 'theme.dart';
 import 'view_context.dart';
@@ -36,51 +39,127 @@ class OverviewContent {
     final route = v.game.route;
     final next = v.game.nextPaper;
     final paper = next == null ? null : DocumentDefinition.find(next)!;
-    Widget action(String title, String detail, IconData icon, ActionId id) {
-      final open = !v.locked && v.game.canDo(id);
-      return Card(
-        color: panel,
-        child: ListTile(
-          leading: Icon(icon, color: teal),
-          title: Text(title),
-          subtitle: Text(detail),
-          trailing: const Icon(Icons.chevron_right),
-          enabled: open,
-          onTap: open ? () => v.decide(id) : null,
-        ),
-      );
-    }
-
-    Widget metric(String label, String value) => Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-      decoration: BoxDecoration(
-        color: panel,
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(label, style: const TextStyle(fontSize: 11, color: muted)),
-          Text(
-            value,
-            style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w700),
-          ),
-        ],
-      ),
+    GameAction action(
+      String title,
+      String detail,
+      IconData icon,
+      Color color,
+      ActionId id,
+    ) => GameAction(
+      title: title,
+      detail: detail,
+      icon: icon,
+      color: color,
+      onTap: !v.locked && v.game.canDo(id) ? () => v.decide(id) : null,
     );
 
     return [
-      Wrap(
-        spacing: 8,
-        runSpacing: 8,
+      Row(
+        spacing: 6,
         children: [
-          metric(l.day, '${s.day}'),
-          metric(l.balance, '${s.balance}'),
-          metric(l.energy, '${s.energy}'),
-          metric(l.stress, '${s.stress}'),
-          metric(l.leave, '${s.leave}'),
+          Expanded(
+            child: StatChip(
+              label: l.day,
+              value: s.day,
+              icon: Icons.wb_sunny,
+              color: const Color(0xff8fb4ff),
+            ),
+          ),
+          Expanded(
+            child: StatChip(
+              label: l.balance,
+              value: s.balance,
+              icon: Icons.paid,
+              color: gold,
+            ),
+          ),
+          Expanded(
+            child: StatChip(
+              label: l.energy,
+              value: s.energy,
+              icon: Icons.bolt,
+              color: good,
+              gauge: true,
+            ),
+          ),
+          Expanded(
+            child: StatChip(
+              label: l.stress,
+              value: s.stress,
+              icon: Icons.favorite,
+              color: bad,
+              gauge: true,
+              risingIsBad: true,
+            ),
+          ),
+          Expanded(
+            child: StatChip(
+              label: l.leave,
+              value: s.leave,
+              icon: Icons.beach_access,
+              color: teal,
+            ),
+          ),
         ],
+      ),
+      const SizedBox(height: 10),
+      const SizedBox(height: 10),
+      Container(
+        padding: const EdgeInsets.all(12),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(20),
+          gradient: const LinearGradient(
+            colors: [Color(0xff254b55), panel, Color(0xff473d36)],
+          ),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                RouteFlag(route.id),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    '${route.name(v.turkish)} · ${route.city(v.turkish)}',
+                    style: const TextStyle(
+                      fontSize: 24,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                ),
+                IconButton(
+                  tooltip: l.routeDetails,
+                  onPressed: routeInfo,
+                  icon: const Icon(Icons.info_outline),
+                ),
+              ],
+            ),
+            const SizedBox(height: 4),
+            GameStage(
+              look: s.look,
+              mood: v.mood,
+              label: s.characterName,
+              citySeed: v.routes.routes.indexWhere((r) => r.id == route.id) + 1,
+              evening: s.actedToday,
+              papers: route.papers.where(v.game.isValid).length,
+              passport: v.game.isValid('passport'),
+              appointmentIn: s.appointmentDay == null || s.applied
+                  ? null
+                  : s.appointmentDay! - s.day,
+            ),
+            const SizedBox(height: 6),
+            meter(l.documents, v.game.readiness),
+            if (s.appointmentDay != null && !s.applied)
+              Text(
+                '${l.appointmentOn} ${s.appointmentDay}',
+                style: const TextStyle(
+                  color: gold,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+          ],
+        ),
       ),
       const SizedBox(height: 10),
       Container(
@@ -119,101 +198,54 @@ class OverviewContent {
           padding: const EdgeInsets.only(top: 10),
           child: Text(l.howToPlay, style: const TextStyle(color: muted)),
         ),
-      const SizedBox(height: 10),
-      Container(
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(20),
-          gradient: const LinearGradient(
-            colors: [Color(0xff254b55), panel, Color(0xff473d36)],
-          ),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            ClipRRect(
-              borderRadius: BorderRadius.circular(12),
-              child: Image.asset(
-                'assets/art/travel_desk.png',
-                height: 90,
-                width: double.infinity,
-                fit: BoxFit.cover,
-                excludeFromSemantics: true,
-              ),
-            ),
-            const SizedBox(height: 10),
-            Row(
-              children: [
-                RouteFlag(route.id),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: Text(
-                    '${route.name(v.turkish)} · ${route.city(v.turkish)}',
-                    style: const TextStyle(
-                      fontSize: 24,
-                      fontWeight: FontWeight.w800,
-                    ),
-                  ),
-                ),
-                IconButton(
-                  tooltip: l.routeDetails,
-                  onPressed: routeInfo,
-                  icon: const Icon(Icons.info_outline),
-                ),
-              ],
-            ),
-            meter(l.documents, v.game.readiness),
-            if (s.appointmentDay != null && !s.applied)
-              Text(
-                '${l.appointmentOn} ${s.appointmentDay}',
-                style: const TextStyle(
-                  color: gold,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-          ],
-        ),
-      ),
       sectionTitle(l.actions),
-      action(
-        l.prepare,
-        paper == null
-            ? l.nothingToPrepare
-            : '${paper.name.of(v.turkish)} · ${l.costLine(v.game.paperCost(paper), v.game.paperEnergy(paper))}',
-        Icons.folder_copy_outlined,
-        ActionId.prepare,
-      ),
-      action(
-        l.appointment,
-        l.appointmentDynamic(v.game.fee, v.game.waitDays),
-        Icons.event_available_outlined,
-        ActionId.earlyAppointment,
-      ),
-      action(
-        l.overtime,
-        l.overtimeDetail(v.game.overtimePay),
-        Icons.work_outline,
-        ActionId.overtime,
-      ),
-      action(l.focus, l.focusDetail, Icons.trending_up, ActionId.focus),
-      action(
-        l.rest,
-        l.restDetail(v.game.restGain),
-        Icons.coffee_outlined,
-        ActionId.rest,
-      ),
-      action(
-        l.familyTime,
-        l.familyDetail,
-        Icons.home_outlined,
-        ActionId.family,
-      ),
-      action(
-        l.friendTime,
-        l.friendDetail,
-        Icons.people_outline,
-        ActionId.friends,
-      ),
+      ActionGrid([
+        action(
+          l.prepare,
+          paper == null
+              ? l.nothingToPrepare
+              : '${paper.name.of(v.turkish)} · ${l.costLine(v.game.paperCost(paper), v.game.paperEnergy(paper))}',
+          Icons.folder_copy,
+          teal,
+          ActionId.prepare,
+        ),
+        action(
+          l.appointment,
+          l.appointmentDynamic(v.game.fee, v.game.waitDays),
+          Icons.event_available,
+          gold,
+          ActionId.earlyAppointment,
+        ),
+        action(
+          l.overtime,
+          l.overtimeDetail(v.game.overtimePay),
+          Icons.work,
+          const Color(0xff8fb4ff),
+          ActionId.overtime,
+        ),
+        action(
+          l.focus,
+          l.focusDetail,
+          Icons.trending_up,
+          const Color(0xffb79cff),
+          ActionId.focus,
+        ),
+        action(
+          l.rest,
+          l.restDetail(v.game.restGain),
+          Icons.coffee,
+          good,
+          ActionId.rest,
+        ),
+        action(l.familyTime, l.familyDetail, Icons.home, warn, ActionId.family),
+        action(
+          l.friendTime,
+          l.friendDetail,
+          Icons.people,
+          bad,
+          ActionId.friends,
+        ),
+      ]),
       if (s.history.isNotEmpty) ...[
         sectionTitle(l.history),
         for (final e in s.history.reversed.take(5))

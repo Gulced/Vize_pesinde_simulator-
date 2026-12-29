@@ -490,5 +490,8 @@
   "privacyBody": "Hesap, reklam, takip veya uygulama içi satın alma yok. Oyun, girdiğin bilgileri hiçbir yere göndermez. Karakter adın ve kayıtların yalnızca bu cihazda saklanır; uygulamayı ya da site verilerini silersen kayıtlar da silinir.",
   "licences": "Açık kaynak lisansları",
   "soundEffects": "Ses efektleri",
-  "settingsTitle": "Ayarlar"
+  "settingsTitle": "Ayarlar",
+  "stampApproved": "ONAY",
+  "stampMore": "EKSİK",
+  "stampRejected": "RET"
 }

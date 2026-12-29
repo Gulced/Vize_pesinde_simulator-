@@ -1495,6 +1495,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Settings'**
   String get settingsTitle;
+
+  /// No description provided for @stampApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'APPROVED'**
+  String get stampApproved;
+
+  /// No description provided for @stampMore.
+  ///
+  /// In en, this message translates to:
+  /// **'MORE'**
+  String get stampMore;
+
+  /// No description provided for @stampRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'REFUSED'**
+  String get stampRejected;
 }
 
 class _AppLocalizationsDelegate

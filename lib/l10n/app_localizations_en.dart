@@ -795,4 +795,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsTitle => 'Settings';
+
+  @override
+  String get stampApproved => 'APPROVED';
+
+  @override
+  String get stampMore => 'MORE';
+
+  @override
+  String get stampRejected => 'REFUSED';
 }

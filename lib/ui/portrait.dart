@@ -21,7 +21,12 @@ class Portrait extends StatelessWidget {
     this.mood = Mood.calm,
     this.size = 120,
     this.label,
+    this.bare = false,
+    this.blink = false,
   });
+
+  /// Without the round backdrop, for standing inside a scene.
+  final bool bare, blink;
   final Map<String, int> look;
   final Mood mood;
   final double size;
@@ -31,19 +36,20 @@ class Portrait extends StatelessWidget {
   Widget build(BuildContext context) => Semantics(
     label: label,
     image: true,
-    child: ClipOval(
-      child: CustomPaint(
-        size: Size.square(size),
-        painter: _PortraitPainter(Map.of(look), mood),
-      ),
-    ),
+    child: bare ? _drawing : ClipOval(child: _drawing),
+  );
+
+  Widget get _drawing => CustomPaint(
+    size: Size.square(size),
+    painter: _PortraitPainter(Map.of(look), mood, bare, blink),
   );
 }
 
 class _PortraitPainter extends CustomPainter {
-  _PortraitPainter(this.look, this.mood);
+  _PortraitPainter(this.look, this.mood, this.bare, this.blink);
   final Map<String, int> look;
   final Mood mood;
+  final bool bare, blink;
 
   static const skins = [
     Color(0xfff6d3b8),
@@ -86,14 +92,16 @@ class _PortraitPainter extends CustomPainter {
     final hair = hairColors[_pick('hairColor')];
     final style = _pick('hair');
 
-    canvas.drawRect(
-      const Rect.fromLTWH(0, 0, 100, 100),
-      Paint()
-        ..shader = const RadialGradient(
-          center: Alignment(-0.4, -0.5),
-          colors: [Color(0xff3a6670), Color(0xff14212f)],
-        ).createShader(const Rect.fromLTWH(0, 0, 100, 100)),
-    );
+    if (!bare) {
+      canvas.drawRect(
+        const Rect.fromLTWH(0, 0, 100, 100),
+        Paint()
+          ..shader = const RadialGradient(
+            center: Alignment(-0.4, -0.5),
+            colors: [Color(0xff3a6670), Color(0xff14212f)],
+          ).createShader(const Rect.fromLTWH(0, 0, 100, 100)),
+      );
+    }
     // Hair behind the head.
     if (style == 2) {
       canvas.drawRRect(
@@ -159,7 +167,7 @@ class _PortraitPainter extends CustomPainter {
     canvas.drawLine(Offset(36, 41), Offset(45, 41 - lift), line);
     canvas.drawLine(Offset(55, 41 - lift), Offset(64, 41), line);
     for (final x in [41.0, 59.0]) {
-      if (mood == Mood.tired) {
+      if (mood == Mood.tired || blink) {
         canvas.drawLine(Offset(x - 3, 47), Offset(x + 3, 47), line);
       } else {
         canvas.drawOval(
@@ -208,5 +216,7 @@ class _PortraitPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_PortraitPainter old) =>
-      old.mood != mood || old.look.toString() != look.toString();
+      old.mood != mood ||
+      old.blink != blink ||
+      old.look.toString() != look.toString();
 }

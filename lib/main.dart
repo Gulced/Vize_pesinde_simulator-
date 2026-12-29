@@ -19,6 +19,8 @@ import 'ui/calendar_tab.dart';
 import 'ui/creator.dart';
 import 'ui/files_tab.dart';
 import 'ui/interview_card.dart';
+import 'ui/game/stamp.dart';
+import 'ui/game/world_map.dart';
 import 'ui/people_tab.dart';
 import 'engine/people.dart';
 import 'ui/trip_card.dart';
@@ -318,8 +320,21 @@ class _DashboardState extends State<Dashboard> {
           'moreDocuments' => l.moreDocuments,
           _ => l.rejected,
         }),
-        content: Text(
-          '${l.resultBreakdown(file, lost)}\n${l.thresholds(game.rules.approvedAt, game.rules.retryAt)}',
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ResultStamp(
+              result,
+              word: switch (result) {
+                'approved' => l.stampApproved,
+                'moreDocuments' => l.stampMore,
+                _ => l.stampRejected,
+              },
+            ),
+            Text(
+              '${l.resultBreakdown(file, lost)}\n${l.thresholds(game.rules.approvedAt, game.rules.retryAt)}',
+            ),
+          ],
         ),
         actions: [
           FilledButton(
@@ -473,6 +488,17 @@ class _DashboardState extends State<Dashboard> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
+                WorldMap(
+                  routes: [for (final r in catalog!.routes) r.id],
+                  visited: game.cities,
+                  label: (id) => catalog!
+                      .find(id)
+                      .city(
+                        Localizations.localeOf(context).languageCode == 'tr',
+                      ),
+                  onPick: (id) => Navigator.pop(context, catalog!.find(id)),
+                ),
+                const SizedBox(height: 8),
                 for (final route in catalog!.routes)
                   ListTile(
                     leading: RouteFlag(route.id),

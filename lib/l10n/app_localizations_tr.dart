@@ -791,4 +791,13 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get settingsTitle => 'Ayarlar';
+
+  @override
+  String get stampApproved => 'ONAY';
+
+  @override
+  String get stampMore => 'EKSİK';
+
+  @override
+  String get stampRejected => 'RET';
 }

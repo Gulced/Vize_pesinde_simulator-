@@ -108,68 +108,88 @@ class _ScenePainter extends CustomPainter {
             ? const Color(0xfff2efe0)
             : const Color(0xffffd58a),
     );
-    // Two layers of buildings, fixed by the seed.
-    for (final (layer, color) in [
-      (0, const Color(0x99223a4c)),
-      (1, const Color(0xff14212e)),
-    ]) {
-      final random = Random(seed * 31 + layer);
-      var x = 0.0;
-      while (x < w) {
-        final width = 18 + random.nextDouble() * 34;
-        final tall = h * (.2 + random.nextDouble() * (layer == 0 ? .5 : .32));
-        final body = Rect.fromLTWH(x, h - tall, width, tall);
-        // A dome only reads as a roof on a building taller than it is wide.
-        final domed = random.nextInt(3) == 0 && tall > width * 1.4;
-        final roof = Radius.circular(domed ? width / 2 : 2);
-        canvas.drawRRect(
-          RRect.fromRectAndCorners(body, topLeft: roof, topRight: roof),
-          Paint()..color = color,
-        );
-        if (layer == 1) {
-          for (var y = body.top + 10; y < h - 6; y += 11) {
-            if (random.nextBool()) {
-              _fill(
-                canvas,
-                Rect.fromLTWH(x + width * .3, y, 4, 5),
-                const Color(0xccffd58a),
-              );
-            }
-          }
-        }
-        x += width + 3;
-      }
+    paintSkyline(canvas, Offset.zero & size, seed);
+    if (kind != SceneKind.day) {
+      paintPlane(
+        canvas,
+        Offset(w * .72, h * .24),
+        tilt: kind == SceneKind.arrival ? .18 : -.18,
+      );
     }
-    if (kind != SceneKind.day) _plane(canvas, Offset(w * .72, h * .24));
-  }
-
-  void _plane(Canvas canvas, Offset at) {
-    canvas.save();
-    canvas.translate(at.dx, at.dy);
-    canvas.rotate(kind == SceneKind.arrival ? .18 : -.18);
-    final paint = Paint()..color = Colors.white;
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(
-        Rect.fromCenter(center: Offset.zero, width: 34, height: 7),
-        const Radius.circular(4),
-      ),
-      paint,
-    );
-    canvas.drawPath(
-      Path()
-        ..moveTo(-4, 0)
-        ..lineTo(8, 0)
-        ..lineTo(-6, 13)
-        ..close()
-        ..moveTo(-16, 0)
-        ..lineTo(-11, 0)
-        ..lineTo(-17, -8)
-        ..close(),
-      paint,
-    );
-    canvas.restore();
   }
 
   @override
   bool shouldRepaint(_ScenePainter old) => old.kind != kind || old.seed != seed;
+}
+
+/// Two layers of buildings along the bottom of [view], fixed by the seed.
+void paintSkyline(Canvas canvas, Rect view, int seed, {bool lit = true}) {
+  final h = view.height;
+  for (final (layer, color) in [
+    (0, const Color(0x99223a4c)),
+    (1, const Color(0xff14212e)),
+  ]) {
+    final random = Random(seed * 31 + layer);
+    var x = view.left;
+    while (x < view.right) {
+      final width = 18 + random.nextDouble() * 34;
+      final tall = h * (.2 + random.nextDouble() * (layer == 0 ? .5 : .32));
+      final body = Rect.fromLTWH(x, view.bottom - tall, width, tall);
+      // A dome only reads as a roof on a building taller than it is wide.
+      final domed = random.nextInt(3) == 0 && tall > width * 1.4;
+      final roof = Radius.circular(domed ? width / 2 : 2);
+      canvas.drawRRect(
+        RRect.fromRectAndCorners(body, topLeft: roof, topRight: roof),
+        Paint()..color = color,
+      );
+      if (layer == 1) {
+        for (var y = body.top + 10; y < view.bottom - 6; y += 11) {
+          if (random.nextBool()) {
+            canvas.drawRect(
+              Rect.fromLTWH(x + width * .3, y, 4, 5),
+              Paint()
+                ..color = lit
+                    ? const Color(0xccffd58a)
+                    : const Color(0x559fd0e0),
+            );
+          }
+        }
+      }
+      x += width + 3;
+    }
+  }
+}
+
+/// A small airliner, nose to the right unless flipped.
+void paintPlane(
+  Canvas canvas,
+  Offset at, {
+  double tilt = 0,
+  bool flip = false,
+}) {
+  canvas.save();
+  canvas.translate(at.dx, at.dy);
+  if (flip) canvas.scale(-1, 1);
+  canvas.rotate(tilt);
+  final paint = Paint()..color = Colors.white;
+  canvas.drawRRect(
+    RRect.fromRectAndRadius(
+      Rect.fromCenter(center: Offset.zero, width: 34, height: 7),
+      const Radius.circular(4),
+    ),
+    paint,
+  );
+  canvas.drawPath(
+    Path()
+      ..moveTo(-4, 0)
+      ..lineTo(8, 0)
+      ..lineTo(-6, 13)
+      ..close()
+      ..moveTo(-16, 0)
+      ..lineTo(-11, 0)
+      ..lineTo(-17, -8)
+      ..close(),
+    paint,
+  );
+  canvas.restore();
 }
