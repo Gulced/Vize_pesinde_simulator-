@@ -410,5 +410,28 @@
   "bookingEvent": "Uçuş ve konaklama ayırtıldı",
   "adviceTravel": "Yoldasın. Yukarıdaki anı yaşa.",
   "firstTrip": "İlk yolculuğunu tamamla",
-  "adviceTrip": "Onayın hazır. Yolculuğunu planla ya da yeni rota seç."
+  "adviceTrip": "Onayın hazır. Yolculuğunu planla ya da yeni rota seç.",
+  "tabPeople": "Çevre",
+  "people": "Çevrendekiler",
+  "wantsToTalk": "Konuşmak ister",
+  "talkAgain": "{days} gün sonra yeniden konuşabilirsin.",
+  "@talkAgain": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "news": "Haberler",
+  "newsDay": "Gün {day}",
+  "@newsDay": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "inEffect": "şu an geçerli",
+  "newsNote": "Haberler kurgusaldır ve yalnızca oyunu etkiler.",
+  "talkEvent": "Sohbet"
 }

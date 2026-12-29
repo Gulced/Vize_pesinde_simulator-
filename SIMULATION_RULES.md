@@ -43,3 +43,15 @@ One optional trip per approval. Departure in 5, 15 or 30 days (flight price 130,
 total. Booking pays at once. No world events fire during the trip; it ends after
 three moments, lowers stress by 20 and applies the flight and bed effects. All
 prices are fictional.
+
+## People and news (`lib/engine/people.dart`, `lib/engine/news.dart`)
+Four fictional people (family, friend, manager, travel adviser). The line they
+say depends on state and history; a reply applies its effects and that person
+waits 10 days. Talking does not use the day's action.
+
+Every 14 days a headline is drawn from the seed; the first period is quiet.
+It can lengthen or shorten new appointment waits (+7 / -5 days), raise the fee
+15%, change paper costs (75% / 120%) or raise overtime pay 50%.
+
+A "more documents" result clears any negative file note, so the next attempt is
+judged on the papers again.

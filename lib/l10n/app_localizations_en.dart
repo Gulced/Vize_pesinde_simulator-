@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -13,8 +12,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get title => 'Visa Quest';
 
   @override
-  String get fiction =>
-      'A fictional simulation. It does not predict real visa decisions.';
+  String get fiction => 'A fictional simulation. It does not predict real visa decisions.';
 
   @override
   String get day => 'Day';
@@ -60,8 +58,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appointment => 'Book an earlier appointment';
 
   @override
-  String get appointmentDetail =>
-      '−250 budget · −1 leave · appointment in 14 days';
+  String get appointmentDetail => '−250 budget · −1 leave · appointment in 14 days';
 
   @override
   String get actions => 'YOUR CHOICES';
@@ -79,15 +76,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get approved => 'Fictional result: approved';
 
   @override
-  String get moreDocuments =>
-      'Fictional result: additional documents requested';
+  String get moreDocuments => 'Fictional result: additional documents requested';
 
   @override
   String get appointmentOn => 'Appointment: day';
 
   @override
-  String get manager =>
-      'Your manager\'s response follows the leave taken on day';
+  String get manager => 'Your manager\'s response follows the leave taken on day';
 
   @override
   String get income => 'Monthly income after living costs';
@@ -111,8 +106,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get language => 'Türkçe';
 
   @override
-  String get ready =>
-      'Your appointment is today. Attend before time can advance.';
+  String get ready => 'Your appointment is today. Attend before time can advance.';
 
   @override
   String get result => 'Application result';
@@ -130,12 +124,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get recovered => 'The previous snapshot was restored.';
 
   @override
-  String get storageError =>
-      'Unable to access this save. Your current game remains in memory.';
+  String get storageError => 'Unable to access this save. Your current game remains in memory.';
 
   @override
-  String get corruptSave =>
-      'This slot and its backup could not be read. They were not overwritten.';
+  String get corruptSave => 'This slot and its backup could not be read. They were not overwritten.';
 
   @override
   String get retry => 'Retry';
@@ -210,8 +202,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stability => 'Administrative stability';
 
   @override
-  String get routeNotice =>
-      'These figures describe a fictional game world; they are not real visa statistics.';
+  String get routeNotice => 'These figures describe a fictional game world; they are not real visa statistics.';
 
   @override
   String get chooseRoute => 'Choose this destination';
@@ -286,8 +277,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get howToPlay =>
-      'You do one thing a day. Complete your file, book an appointment and attend on the day. Move time with the buttons below.';
+  String get howToPlay => 'You do one thing a day. Complete your file, book an appointment and attend on the day. Move time with the buttons below.';
 
   @override
   String get adviceEvent => 'Something happened: choose an option above.';
@@ -310,8 +300,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get adviceTomorrow =>
-      'That is today\'s work done. Move to the next day.';
+  String get adviceTomorrow => 'That is today\'s work done. Move to the next day.';
 
   @override
   String get adviceBook => 'Your file is strong. Book an appointment now.';
@@ -426,8 +415,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get performance => 'Work performance';
 
   @override
-  String get performanceHint =>
-      '70+ with a good manager tie brings a raise every 60 days.';
+  String get performanceHint => '70+ with a good manager tie brings a raise every 60 days.';
 
   @override
   String get relationshipHint => 'A raise needs at least 60.';
@@ -512,8 +500,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get communication => 'Communication';
 
   @override
-  String get communicationHint =>
-      'Ties grow faster and leave upsets your manager less.';
+  String get communicationHint => 'Ties grow faster and leave upsets your manager less.';
 
   @override
   String get stamina => 'Stamina';
@@ -566,16 +553,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get realistic => 'Realistic';
 
   @override
-  String get relaxedHint =>
-      'A file with one gap can still pass. Full savings, later appointments, longer-lasting documents.';
+  String get relaxedHint => 'A file with one gap can still pass. Full savings, later appointments, longer-lasting documents.';
 
   @override
-  String get balancedHint =>
-      'Approval needs an almost complete file. Less savings and slightly costlier living.';
+  String get balancedHint => 'Approval needs an almost complete file. Less savings and slightly costlier living.';
 
   @override
-  String get realisticHint =>
-      'A flawless file, thin savings, a close appointment, short-lived documents and frequent events. A fictional game challenge only; it does not predict real visa outcomes.';
+  String get realisticHint => 'A flawless file, thin savings, a close appointment, short-lived documents and frequent events. A fictional game challenge only; it does not predict real visa outcomes.';
 
   @override
   String get officer => 'Officer';
@@ -589,8 +573,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get contradicts => 'Your file contradicts this';
 
   @override
-  String get interviewNote =>
-      'A fictional interview. Keep your answers consistent with your file and history.';
+  String get interviewNote => 'A fictional interview. Keep your answers consistent with your file and history.';
 
   @override
   String resultBreakdown(int file, int lost) {
@@ -665,8 +648,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get book => 'Book flight and bed';
 
   @override
-  String get tripNote =>
-      'Prices are fictional. The trip is optional; choosing a new route leaves this approval unused.';
+  String get tripNote => 'Prices are fictional. The trip is optional; choosing a new route leaves this approval unused.';
 
   @override
   String tripBooked(int day) {
@@ -691,6 +673,36 @@ class AppLocalizationsEn extends AppLocalizations {
   String get firstTrip => 'Complete your first trip';
 
   @override
-  String get adviceTrip =>
-      'You are approved. Plan your trip or choose a new route.';
+  String get adviceTrip => 'You are approved. Plan your trip or choose a new route.';
+
+  @override
+  String get tabPeople => 'People';
+
+  @override
+  String get people => 'People around you';
+
+  @override
+  String get wantsToTalk => 'Would like a word';
+
+  @override
+  String talkAgain(int days) {
+    return 'You can talk again in $days days.';
+  }
+
+  @override
+  String get news => 'News';
+
+  @override
+  String newsDay(int day) {
+    return 'Day $day';
+  }
+
+  @override
+  String get inEffect => 'in effect';
+
+  @override
+  String get newsNote => 'The news is fictional and only affects the game.';
+
+  @override
+  String get talkEvent => 'Talk';
 }

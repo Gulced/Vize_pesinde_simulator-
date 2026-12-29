@@ -39,8 +39,8 @@ void main() {
       await tester.pumpAndSettle();
       for (final language in ['tr', 'en']) {
         final labels = language == 'tr'
-            ? ['Belgeler', 'Takvim', 'Karakter', 'Genel']
-            : ['Documents', 'Calendar', 'Character', 'Overview'];
+            ? ['Belgeler', 'Takvim', 'Karakter', 'Çevre', 'Genel']
+            : ['Documents', 'Calendar', 'Character', 'People', 'Overview'];
         for (final label in labels) {
           await tester.tap(find.text(label).last);
           await tester.pumpAndSettle();

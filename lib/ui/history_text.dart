@@ -2,6 +2,7 @@ import '../engine/documents.dart';
 import '../engine/events.dart';
 import '../engine/game.dart';
 import '../engine/interview.dart';
+import '../engine/people.dart';
 import '../engine/trip.dart';
 import '../engine/routes.dart';
 import '../l10n/app_localizations.dart';
@@ -35,6 +36,14 @@ String historyText(
       '${l.journeyEvent}: ${routes.find(id).name(turkish)}',
     ['answer', final question, final id] =>
       '${l.interviewEvent}: “${InterviewQuestion.find(question)!.answer(id)!.text.of(turkish)}” (−${e.amount})',
+    ['talk', final who, final lineId, final replyId] => () {
+      final person = Person.values.byName(who);
+      final reply = person.lines
+          .firstWhere((line) => line.id == lineId)
+          .replies
+          .firstWhere((r) => r.id == replyId);
+      return '${l.talkEvent}: ${person.firstName} · ${reply.text.of(turkish)}';
+    }(),
     ['booking'] => '${l.bookingEvent} (−${e.amount})',
     ['trip', final id] => '${l.tripDone}: ${routes.find(id).city(turkish)}',
     ['moment', final id, final choiceId] => () {

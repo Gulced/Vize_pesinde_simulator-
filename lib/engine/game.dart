@@ -2,6 +2,8 @@ import 'difficulty.dart';
 import 'documents.dart';
 import 'events.dart';
 import 'interview.dart';
+import 'news.dart';
+import 'people.dart';
 import 'trip.dart';
 import 'routes.dart';
 
@@ -101,7 +103,9 @@ class GameEngine {
 
   Difficulty get rules => state.difficulty;
   int _scaledCost(int base) => base * rules.costPercent ~/ 100;
-  int get fee => _scaledCost(route.fee);
+  int get fee => _scaledCost(route.fee) * news.feePercent ~/ 100;
+  int get waitDays => route.waitDays + news.waitDelta;
+  int get overtimePay => rules.overtimePay * news.payPercent ~/ 100;
   int get expenses => state.monthlyExpenses * rules.expensePercent ~/ 100;
   int validDays(DocumentDefinition paper) =>
       paper.validDays * rules.validityPercent ~/ 100;
@@ -141,7 +145,7 @@ class GameEngine {
   int get approvals => approvalsIn(state.history);
 
   int paperCost(DocumentDefinition paper) {
-    final cost = _scaledCost(paper.cost);
+    final cost = _scaledCost(paper.cost) * news.paperPercent ~/ 100;
     return paper.id == 'reservation' && state.friend >= 75 ? cost ~/ 2 : cost;
   }
 
@@ -229,7 +233,7 @@ class GameEngine {
         break;
       case ActionId.overtime:
         _apply({
-          'balance': rules.overtimePay,
+          'balance': overtimePay,
           'energy': -15,
           'stress': 8,
           'performance': 3,
@@ -254,7 +258,7 @@ class GameEngine {
       case ActionId.earlyAppointment:
         state.balance -= fee;
         state.leave--;
-        state.appointmentDay = state.day + route.waitDays;
+        state.appointmentDay = state.day + waitDays;
         state.stress = (state.stress + 10).clamp(0, 100);
         state.pending.add(PendingEffect(state.day + 7, state.day));
     }
@@ -592,6 +596,57 @@ class GameEngine {
     return true;
   }
 
+  /// The headline for a two-week period, fixed by the seed.
+  NewsItem _newsIn(int period) {
+    if (period == 0) return NewsItem.quiet;
+    const modulus = 2147483647;
+    var value =
+        (state.seed % 1000003 * 3301 + period * 15485) % (modulus - 1) + 1;
+    for (var i = 0; i < 4; i++) {
+      value = value * 16807 % modulus;
+    }
+    return NewsItem.values[value % NewsItem.values.length];
+  }
+
+  NewsItem get news => _newsIn((state.day - 1) ~/ newsPeriod);
+
+  /// First day and headline of each period so far, newest first.
+  List<(int, NewsItem)> get newsFeed => [
+    for (var p = (state.day - 1) ~/ newsPeriod; p >= 0; p--)
+      (p * newsPeriod + 1, _newsIn(p)),
+  ];
+
+  Line lineFor(Person person) =>
+      person.lines.firstWhere((line) => line.when?.call(this) ?? true);
+
+  bool canTalk(Person person) =>
+      state.activeEvent == null &&
+      state.interview == null &&
+      !travelling &&
+      !state.history.any(
+        (e) =>
+            e.key.startsWith('talk:${person.name}:') &&
+            state.day - e.day < talkCooldown,
+      );
+
+  bool canReply(Reply reply) =>
+      state.balance + (reply.effects['balance'] ?? 0) >= 0;
+
+  bool talk(Person person, String replyId) {
+    if (!canTalk(person)) return false;
+    final line = lineFor(person);
+    for (final reply in line.replies) {
+      if (reply.id == replyId && canReply(reply)) {
+        _apply(reply.effects);
+        state.history.add(
+          HistoryEntry(state.day, 'talk:${person.name}:${line.id}:$replyId', 0),
+        );
+        return true;
+      }
+    }
+    return false;
+  }
+
   /// Opens the interview on the appointment day. History questions come first
   /// after the purpose; the rest rotate with the seed and day.
   bool startInterview() {
@@ -681,6 +736,8 @@ class GameEngine {
         : 'rejected';
     if (result == 'moreDocuments') {
       state.appointmentDay = state.day + rules.retryDays;
+      // The request says what was wrong, so the next file no longer carries it.
+      if (state.fileNote < 0) state.fileNote = 0;
     } else {
       state.applied = true;
     }

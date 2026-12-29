@@ -16,6 +16,8 @@ import 'ui/calendar_tab.dart';
 import 'ui/creator.dart';
 import 'ui/files_tab.dart';
 import 'ui/interview_card.dart';
+import 'ui/people_tab.dart';
+import 'engine/people.dart';
 import 'ui/trip_card.dart';
 import 'engine/trip.dart';
 import 'ui/life_tab.dart';
@@ -469,6 +471,12 @@ class _DashboardState extends State<Dashboard> {
     }
   }
 
+  void reply(Person person, String replyId) {
+    if (busy || dirty || !game.talk(person, replyId)) return;
+    setState(() {});
+    persist();
+  }
+
   Future<void> nextJourney() async {
     final next = await selectRoute();
     if (next != null && mounted && game.beginJourney(next)) {
@@ -541,6 +549,7 @@ class _DashboardState extends State<Dashboard> {
       (Icons.folder_copy_outlined, l.tabFiles),
       (Icons.calendar_month_outlined, l.tabCalendar),
       (Icons.person_outline, l.tabLife),
+      (Icons.forum_outlined, l.tabPeople),
     ];
     return Scaffold(
       appBar: AppBar(
@@ -671,6 +680,7 @@ class _DashboardState extends State<Dashboard> {
       1 => FilesTab(v),
       2 => CalendarTab(v),
       3 => LifeTab(v),
+      4 => PeopleTab(v, onReply: reply),
       _ => TabList(
         key: ValueKey(eventViews),
         children: [

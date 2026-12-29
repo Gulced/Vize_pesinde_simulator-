@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -13,8 +12,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get title => 'Vize Peşinde';
 
   @override
-  String get fiction =>
-      'Kurgusal bir simülasyondur. Gerçek vize sonuçlarını öngörmez.';
+  String get fiction => 'Kurgusal bir simülasyondur. Gerçek vize sonuçlarını öngörmez.';
 
   @override
   String get day => 'Gün';
@@ -129,8 +127,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get storageError => 'Kayda erişilemedi. Mevcut oyun bellekte duruyor.';
 
   @override
-  String get corruptSave =>
-      'Bu kayıt ve yedeği okunamadı. Üzerlerine yazılmadı.';
+  String get corruptSave => 'Bu kayıt ve yedeği okunamadı. Üzerlerine yazılmadı.';
 
   @override
   String get retry => 'Tekrar dene';
@@ -205,8 +202,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get stability => 'İdari istikrar';
 
   @override
-  String get routeNotice =>
-      'Bu sayılar kurgusal oyun dünyasına aittir; gerçek vize istatistiği değildir.';
+  String get routeNotice => 'Bu sayılar kurgusal oyun dünyasına aittir; gerçek vize istatistiği değildir.';
 
   @override
   String get chooseRoute => 'Bu hedefi seç';
@@ -281,8 +277,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get howToPlay =>
-      'Her gün bir iş yaparsın. Dosyanı tamamla, randevu al, randevu günü katıl. Zamanı aşağıdan ilerlet.';
+  String get howToPlay => 'Her gün bir iş yaparsın. Dosyanı tamamla, randevu al, randevu günü katıl. Zamanı aşağıdan ilerlet.';
 
   @override
   String get adviceEvent => 'Yeni bir gelişme var: yukarıdan bir seçim yap.';
@@ -297,8 +292,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get adviceRest => 'Enerjin çok düşük. Mola ver.';
 
   @override
-  String get adviceEarn =>
-      'Bütçe yetmiyor. Fazla mesai yap veya maaş gününü bekle.';
+  String get adviceEarn => 'Bütçe yetmiyor. Fazla mesai yap veya maaş gününü bekle.';
 
   @override
   String advicePrepare(String paper) {
@@ -378,8 +372,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get prepareShort => 'Hazırla';
 
   @override
-  String get actedToday =>
-      'Bugünkü işini yaptın. Yeni gün için zamanı ilerlet.';
+  String get actedToday => 'Bugünkü işini yaptın. Yeni gün için zamanı ilerlet.';
 
   @override
   String get payday => 'Maaş günü';
@@ -422,8 +415,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get performance => 'İş performansı';
 
   @override
-  String get performanceHint =>
-      '70+ ve iyi yönetici ilişkisi 60 günde bir zam getirir.';
+  String get performanceHint => '70+ ve iyi yönetici ilişkisi 60 günde bir zam getirir.';
 
   @override
   String get relationshipHint => 'Zam için en az 60 gerekir.';
@@ -508,8 +500,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get communication => 'İletişim';
 
   @override
-  String get communicationHint =>
-      'Bağlar hızlı güçlenir, izin tepkisi hafifler.';
+  String get communicationHint => 'Bağlar hızlı güçlenir, izin tepkisi hafifler.';
 
   @override
   String get stamina => 'Dayanıklılık';
@@ -562,16 +553,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get realistic => 'Gerçekçi';
 
   @override
-  String get relaxedHint =>
-      'Bir belge eksikse de onay çıkabilir. Birikimin tam, randevular geç, belgeler uzun süre geçerli.';
+  String get relaxedHint => 'Bir belge eksikse de onay çıkabilir. Birikimin tam, randevular geç, belgeler uzun süre geçerli.';
 
   @override
-  String get balancedHint =>
-      'Onay için dosyanın neredeyse tamamı gerekir. Daha az birikim, biraz daha pahalı hayat.';
+  String get balancedHint => 'Onay için dosyanın neredeyse tamamı gerekir. Daha az birikim, biraz daha pahalı hayat.';
 
   @override
-  String get realisticHint =>
-      'Eksiksiz dosya, az birikim, yakın randevu, kısa süreli belgeler ve sık olaylar. Yalnızca kurgusal oyun zorluğudur; gerçek vize sonucunu tahmin etmez.';
+  String get realisticHint => 'Eksiksiz dosya, az birikim, yakın randevu, kısa süreli belgeler ve sık olaylar. Yalnızca kurgusal oyun zorluğudur; gerçek vize sonucunu tahmin etmez.';
 
   @override
   String get officer => 'Görevli';
@@ -585,8 +573,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get contradicts => 'Dosyanla çelişiyor';
 
   @override
-  String get interviewNote =>
-      'Kurgusal bir görüşme. Cevapların dosyan ve geçmişinle tutarlı olsun.';
+  String get interviewNote => 'Kurgusal bir görüşme. Cevapların dosyan ve geçmişinle tutarlı olsun.';
 
   @override
   String resultBreakdown(int file, int lost) {
@@ -661,8 +648,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get book => 'Bileti ve odayı ayırt';
 
   @override
-  String get tripNote =>
-      'Fiyatlar kurgusaldır. Yolculuk isteğe bağlıdır; yeni rota seçersen bu onay kullanılmadan kalır.';
+  String get tripNote => 'Fiyatlar kurgusaldır. Yolculuk isteğe bağlıdır; yeni rota seçersen bu onay kullanılmadan kalır.';
 
   @override
   String tripBooked(int day) {
@@ -687,6 +673,36 @@ class AppLocalizationsTr extends AppLocalizations {
   String get firstTrip => 'İlk yolculuğunu tamamla';
 
   @override
-  String get adviceTrip =>
-      'Onayın hazır. Yolculuğunu planla ya da yeni rota seç.';
+  String get adviceTrip => 'Onayın hazır. Yolculuğunu planla ya da yeni rota seç.';
+
+  @override
+  String get tabPeople => 'Çevre';
+
+  @override
+  String get people => 'Çevrendekiler';
+
+  @override
+  String get wantsToTalk => 'Konuşmak ister';
+
+  @override
+  String talkAgain(int days) {
+    return '$days gün sonra yeniden konuşabilirsin.';
+  }
+
+  @override
+  String get news => 'Haberler';
+
+  @override
+  String newsDay(int day) {
+    return 'Gün $day';
+  }
+
+  @override
+  String get inEffect => 'şu an geçerli';
+
+  @override
+  String get newsNote => 'Haberler kurgusaldır ve yalnızca oyunu etkiler.';
+
+  @override
+  String get talkEvent => 'Sohbet';
 }

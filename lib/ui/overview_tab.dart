@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../engine/documents.dart';
 import '../engine/game.dart';
+import '../engine/news.dart';
 import 'route_flag.dart';
 import 'theme.dart';
 import 'view_context.dart';
@@ -95,6 +96,23 @@ class OverviewContent {
           ],
         ),
       ),
+      if (v.game.news != NewsItem.quiet)
+        Padding(
+          padding: const EdgeInsets.only(top: 10),
+          child: Row(
+            children: [
+              const Icon(Icons.newspaper, color: muted, size: 18),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  '${v.game.news.title.of(v.turkish)}: '
+                  '${v.game.news.body.of(v.turkish)}',
+                  style: const TextStyle(color: muted),
+                ),
+              ),
+            ],
+          ),
+        ),
       if (s.history.isEmpty)
         Padding(
           padding: const EdgeInsets.only(top: 10),
@@ -166,13 +184,13 @@ class OverviewContent {
       ),
       action(
         l.appointment,
-        l.appointmentDynamic(v.game.fee, route.waitDays),
+        l.appointmentDynamic(v.game.fee, v.game.waitDays),
         Icons.event_available_outlined,
         ActionId.earlyAppointment,
       ),
       action(
         l.overtime,
-        l.overtimeDetail(v.game.rules.overtimePay),
+        l.overtimeDetail(v.game.overtimePay),
         Icons.work_outline,
         ActionId.overtime,
       ),

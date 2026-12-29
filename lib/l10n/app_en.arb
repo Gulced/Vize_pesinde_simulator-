@@ -410,5 +410,28 @@
   "bookingEvent": "Flight and accommodation booked",
   "adviceTravel": "You are away. Live the moment above.",
   "firstTrip": "Complete your first trip",
-  "adviceTrip": "You are approved. Plan your trip or choose a new route."
+  "adviceTrip": "You are approved. Plan your trip or choose a new route.",
+  "tabPeople": "People",
+  "people": "People around you",
+  "wantsToTalk": "Would like a word",
+  "talkAgain": "You can talk again in {days} days.",
+  "@talkAgain": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "news": "News",
+  "newsDay": "Day {day}",
+  "@newsDay": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "inEffect": "in effect",
+  "newsNote": "The news is fictional and only affects the game.",
+  "talkEvent": "Talk"
 }

@@ -65,6 +65,13 @@ void main() {
     expect(g.state.history.last.amount, 83);
   });
 
+  test('a request for more documents clears the weakness that caused it', () {
+    final g = _ready(Difficulty.realistic)..state.fileNote = -10;
+    expect(attend(g), 'moreDocuments');
+    g.state.day = g.state.appointmentDay!;
+    expect(attend(g), 'approved');
+  });
+
   test('questions follow past decisions', () {
     final g = _ready(Difficulty.realistic)
       ..state.history.addAll(const [

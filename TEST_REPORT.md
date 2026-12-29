@@ -1,5 +1,5 @@
 # Test report — 2026-12-29
-`flutter analyze`: no issues. `flutter test`: 69 passed. `flutter build web`: successful (existing Cupertino icon font warning).
+`flutter analyze`: no issues. `flutter test`: 78 passed. `flutter build web`: successful (existing Cupertino icon font warning).
 
 Covered: actions, documents and expiry, approval/second chance/refusal, new journey, raises and fading ties, traits, appearance not affecting results, events (conditions, chains, routes, pacing, determinism, save/reload), save migration v1–v4, slot recovery and write failure, every tab in TR/EN at 320x568 and 1024x768, character creator, and a player that follows the on-screen hint reaching 3 approvals on all 5 characters x 5 routes x 10 seeds.
 
@@ -8,6 +8,8 @@ Difficulty: rule differences, save/migration, every level winnable on all 5 char
 Interview: scoring, contradictions, save mid-interview, UI at 320x568 and 1024x768; played once in the mobile web preview. Not checked by a human player or on iOS.
 
 Trips: pricing, booking limits, departure day, save mid-trip, UI at 320x568 and 1024x768; one three-day trip in the mobile web preview. Not checked by a human player or on iOS.
+
+People and news: headline effects, talk cooldown, UI at 320x568 and 1024x768; one dialogue in the mobile web preview. Not checked by a human player or on iOS.
 
 Checked by hand in a 375x812 web viewport: migrated old save, all four tabs, new career through the creator, preparing a document.
 
