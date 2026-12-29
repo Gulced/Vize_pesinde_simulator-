@@ -124,6 +124,13 @@ import UserNotifications
         if case .verified(let transaction) = update { await transaction.finish() }
       }
     }
+    // Web pages of our own, such as the privacy page, open in the browser.
+    let link = FlutterMethodChannel(name: "visa_quest/link", binaryMessenger: registrar.messenger())
+    link.setMethodCallHandler { call, result in
+      guard call.method == "open", let address = call.arguments as? String,
+        let url = URL(string: address), url.scheme == "https" else { result(false); return }
+      UIApplication.shared.open(url) { opened in result(opened) }
+    }
     path.start(queue: DispatchQueue(label: "visa_quest.network"))
     let network = FlutterMethodChannel(name: "visa_quest/network", binaryMessenger: registrar.messenger())
     network.setMethodCallHandler { [weak self] call, result in

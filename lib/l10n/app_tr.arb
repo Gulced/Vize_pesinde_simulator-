@@ -796,5 +796,11 @@
         "type": "String"
       }
     }
-  }
+  },
+  "securityTitle": "Güvenlik",
+  "securityBody": "Uygulama hesap ya da şifre istemez. Oyun kayıtların için bize ait bir sunucu yoktur; kayıtlar bu cihazda durur. Premium ödemesini Apple alır, kart bilgin uygulamaya gelmez.",
+  "supportTitle": "Destek",
+  "supportBody": "Sorun ya da öneri için bize yaz: gulceduruko@gmail.com. Cihaz modelini ve ne olduğunu kısaca anlat. Satın alımın görünmüyorsa bu ekrandaki “Satın alımı geri yükle” düğmesini kullan.",
+  "openPrivacyPage": "Gizlilik ve destek sayfasını aç",
+  "pageFailed": "Sayfa açılamadı."
 }

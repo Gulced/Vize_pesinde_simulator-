@@ -38,3 +38,5 @@ Real-time waits, local notifications (delivery not yet seen), What's new, save 1
 changed by the owner on 2026-12-29. iPad overview and character page checked.
 
 2026-12-29: travel-journal theme (see ART_DIRECTION, current look). Checked in the simulator: title page, overview, documents, calendar, character, people, event card, interview, trip planner, approval, overview during an appeal. Not looked at since the recolour: refusal letter, offline cover, country page, pickers for a new career. The interview screen shows the chance panel twice (older than this change).
+
+- 2026-12-29: the help screen now has privacy, security and support, and a button that opens the public page (`lib/links.dart`). Store headers are drawn by `tool/render_header_test.dart` into `store/header/`. 202 tests passed.

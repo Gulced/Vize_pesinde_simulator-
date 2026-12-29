@@ -1372,4 +1372,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get adPrivacy => 'Ad privacy choices';
+
+  @override
+  String get securityTitle => 'Security';
+
+  @override
+  String get securityBody =>
+      'The app asks for no account or password. We run no server for your saves; they stay on this device. Apple takes the premium payment, and your card details never reach the app.';
+
+  @override
+  String get supportTitle => 'Support';
+
+  @override
+  String get supportBody =>
+      'A problem or an idea? Write to gulceduruko@gmail.com with your device model and what happened. If a purchase is missing, use “Restore purchase” on this screen.';
+
+  @override
+  String get openPrivacyPage => 'Open the privacy and support page';
+
+  @override
+  String get pageFailed => 'The page could not be opened.';
 }

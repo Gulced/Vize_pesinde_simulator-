@@ -29,3 +29,5 @@ Nothing here has been submitted. Fields marked **you** need the account owner.
 - **you:** signing, upload and submission
 - Screenshots: 6.9" iPhone and 13" iPad, to be captured from the final design
 - A check on a physical iPhone, and play by people other than the author
+
+Support URL and privacy policy URL (2026-12-29): the Google Doc in `lib/links.dart`. It must stay readable by anyone with the link, view only.

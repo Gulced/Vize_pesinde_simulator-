@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../ads.dart';
 import '../l10n/app_localizations.dart';
+import '../links.dart';
 import '../purchases.dart';
 import 'theme.dart';
 
@@ -102,6 +103,8 @@ class _AboutScreenState extends State<AboutScreen> {
       (l.howTitle, l.howBody),
       (l.aboutTitle, l.aboutBody),
       (l.privacyTitle, l.privacyBody),
+      (l.securityTitle, l.securityBody),
+      (l.supportTitle, l.supportBody),
     ];
     return Scaffold(
       appBar: AppBar(title: Text(l.helpTitle)),
@@ -159,10 +162,26 @@ class _AboutScreenState extends State<AboutScreen> {
                           ),
                         ),
                         const SizedBox(height: 6),
-                        Text(body, style: const TextStyle(height: 1.55)),
+                        SelectableText(
+                          body,
+                          style: const TextStyle(height: 1.55),
+                        ),
                       ],
                     ),
                   ),
+                const SizedBox(height: 14),
+                OutlinedButton.icon(
+                  onPressed: () async {
+                    final messenger = ScaffoldMessenger.of(context);
+                    if (!await openPage(privacyPage)) {
+                      messenger.showSnackBar(
+                        SnackBar(content: Text(l.pageFailed)),
+                      );
+                    }
+                  },
+                  icon: const Icon(Icons.open_in_new),
+                  label: Text(l.openPrivacyPage),
+                ),
                 FutureBuilder(
                   future: privacyChoices,
                   builder: (context, choices) => choices.data == true

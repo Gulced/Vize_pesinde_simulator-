@@ -1368,4 +1368,24 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get adPrivacy => 'Reklam gizlilik seçenekleri';
+
+  @override
+  String get securityTitle => 'Güvenlik';
+
+  @override
+  String get securityBody =>
+      'Uygulama hesap ya da şifre istemez. Oyun kayıtların için bize ait bir sunucu yoktur; kayıtlar bu cihazda durur. Premium ödemesini Apple alır, kart bilgin uygulamaya gelmez.';
+
+  @override
+  String get supportTitle => 'Destek';
+
+  @override
+  String get supportBody =>
+      'Sorun ya da öneri için bize yaz: gulceduruko@gmail.com. Cihaz modelini ve ne olduğunu kısaca anlat. Satın alımın görünmüyorsa bu ekrandaki “Satın alımı geri yükle” düğmesini kullan.';
+
+  @override
+  String get openPrivacyPage => 'Gizlilik ve destek sayfasını aç';
+
+  @override
+  String get pageFailed => 'Sayfa açılamadı.';
 }

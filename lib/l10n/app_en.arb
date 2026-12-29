@@ -796,5 +796,11 @@
         "type": "String"
       }
     }
-  }
+  },
+  "securityTitle": "Security",
+  "securityBody": "The app asks for no account or password. We run no server for your saves; they stay on this device. Apple takes the premium payment, and your card details never reach the app.",
+  "supportTitle": "Support",
+  "supportBody": "A problem or an idea? Write to gulceduruko@gmail.com with your device model and what happened. If a purchase is missing, use “Restore purchase” on this screen.",
+  "openPrivacyPage": "Open the privacy and support page",
+  "pageFailed": "The page could not be opened."
 }

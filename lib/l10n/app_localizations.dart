@@ -2527,6 +2527,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Ad privacy choices'**
   String get adPrivacy;
+
+  /// No description provided for @securityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Security'**
+  String get securityTitle;
+
+  /// No description provided for @securityBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The app asks for no account or password. We run no server for your saves; they stay on this device. Apple takes the premium payment, and your card details never reach the app.'**
+  String get securityBody;
+
+  /// No description provided for @supportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Support'**
+  String get supportTitle;
+
+  /// No description provided for @supportBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A problem or an idea? Write to gulceduruko@gmail.com with your device model and what happened. If a purchase is missing, use “Restore purchase” on this screen.'**
+  String get supportBody;
+
+  /// No description provided for @openPrivacyPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the privacy and support page'**
+  String get openPrivacyPage;
+
+  /// No description provided for @pageFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The page could not be opened.'**
+  String get pageFailed;
 }
 
 class _AppLocalizationsDelegate
