@@ -1,7 +1,97 @@
 [
- {"id":"deniz","name":"Deniz","professionTr":"Mimar","professionEn":"Architect","homeTr":"Türkiye","homeEn":"Türkiye","balance":1800,"income":1000,"expenses":650},
- {"id":"priya","name":"Priya","professionTr":"Araştırmacı","professionEn":"Researcher","homeTr":"Hindistan","homeEn":"India","balance":1600,"income":950,"expenses":610},
- {"id":"lin","name":"Lin","professionTr":"Yüksek lisans öğrencisi","professionEn":"Graduate student","homeTr":"Çin","homeEn":"China","balance":1400,"income":800,"expenses":520},
- {"id":"aziz","name":"Aziz","professionTr":"İşletme sahibi","professionEn":"Business owner","homeTr":"Özbekistan","homeEn":"Uzbekistan","balance":2100,"income":1150,"expenses":800},
- {"id":"maryam","name":"Maryam","professionTr":"Akademisyen","professionEn":"Academic","homeTr":"Afganistan","homeEn":"Afghanistan","balance":1700,"income":980,"expenses":620}
+ {
+  "id": "deniz",
+  "name": "Deniz",
+  "professionTr": "Mimar",
+  "professionEn": "Architect",
+  "homeTr": "Türkiye",
+  "homeEn": "Türkiye",
+  "balance": 1800,
+  "income": 1000,
+  "expenses": 650,
+  "look": {
+   "skin": 1,
+   "hair": 0,
+   "hairColor": 1,
+   "eyes": 1,
+   "glasses": 0,
+   "outfit": 0
+  }
+ },
+ {
+  "id": "priya",
+  "name": "Priya",
+  "professionTr": "Araştırmacı",
+  "professionEn": "Researcher",
+  "homeTr": "Hindistan",
+  "homeEn": "India",
+  "balance": 1600,
+  "income": 950,
+  "expenses": 610,
+  "look": {
+   "skin": 3,
+   "hair": 2,
+   "hairColor": 0,
+   "eyes": 0,
+   "glasses": 1,
+   "outfit": 1
+  }
+ },
+ {
+  "id": "lin",
+  "name": "Lin",
+  "professionTr": "Yüksek lisans öğrencisi",
+  "professionEn": "Graduate student",
+  "homeTr": "Çin",
+  "homeEn": "China",
+  "balance": 1400,
+  "income": 800,
+  "expenses": 520,
+  "look": {
+   "skin": 1,
+   "hair": 1,
+   "hairColor": 0,
+   "eyes": 0,
+   "glasses": 2,
+   "outfit": 2
+  }
+ },
+ {
+  "id": "aziz",
+  "name": "Aziz",
+  "professionTr": "İşletme sahibi",
+  "professionEn": "Business owner",
+  "homeTr": "Özbekistan",
+  "homeEn": "Uzbekistan",
+  "balance": 2100,
+  "income": 1150,
+  "expenses": 800,
+  "look": {
+   "skin": 2,
+   "hair": 5,
+   "hairColor": 0,
+   "eyes": 1,
+   "glasses": 0,
+   "outfit": 4
+  }
+ },
+ {
+  "id": "maryam",
+  "name": "Maryam",
+  "professionTr": "Akademisyen",
+  "professionEn": "Academic",
+  "homeTr": "Afganistan",
+  "homeEn": "Afghanistan",
+  "balance": 1700,
+  "income": 980,
+  "expenses": 620,
+  "look": {
+   "skin": 2,
+   "hair": 4,
+   "hairColor": 1,
+   "eyes": 2,
+   "glasses": 0,
+   "outfit": 3
+  }
+ }
 ]

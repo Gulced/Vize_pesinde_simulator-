@@ -142,7 +142,7 @@ class OverviewContent {
                 ),
               ],
             ),
-            meter('${l.documents} · ${v.game.readiness}%', v.game.readiness),
+            meter(l.documents, v.game.readiness),
             if (s.appointmentDay != null && !s.applied)
               Text(
                 '${l.appointmentOn} ${s.appointmentDay}',
@@ -159,7 +159,7 @@ class OverviewContent {
         l.prepare,
         paper == null
             ? l.nothingToPrepare
-            : '${paper.name.of(v.turkish)} · −${v.game.paperCost(paper)} ${l.balance} · −${v.game.paperEnergy(paper)} ${l.energy}',
+            : '${paper.name.of(v.turkish)} · ${l.costLine(v.game.paperCost(paper), v.game.paperEnergy(paper))}',
         Icons.folder_copy_outlined,
         ActionId.prepare,
       ),

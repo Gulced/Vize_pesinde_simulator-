@@ -11,7 +11,11 @@ class CharacterDefinition {
     required this.balance,
     required this.income,
     required this.expenses,
+    this.look = const {},
   });
+
+  /// Starting portrait; the player can change every part.
+  final Map<String, int> look;
   final String id, name, professionTr, professionEn, homeTr, homeEn;
   final int balance, income, expenses;
   String profession(bool tr) => tr ? professionTr : professionEn;
@@ -33,7 +37,13 @@ class CharacterDefinition {
       return value;
     }
 
+    final look = data['look'] ?? const <String, dynamic>{};
+    if (look is! Map || look.values.any((v) => v is! int || v < 0 || v > 9)) {
+      throw const FormatException('Invalid look');
+    }
+
     return CharacterDefinition(
+      look: Map.unmodifiable(look.cast<String, int>()),
       id: text('id'),
       name: text('name'),
       professionTr: text('professionTr'),

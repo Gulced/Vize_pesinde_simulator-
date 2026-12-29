@@ -97,13 +97,13 @@ class _PortraitPainter extends CustomPainter {
     // Hair behind the head.
     if (style == 2) {
       canvas.drawRRect(
-        RRect.fromLTRBR(24, 22, 76, 82, const Radius.circular(24)),
+        RRect.fromLTRBR(21, 20, 79, 90, const Radius.circular(27)),
         color(hair),
       );
     }
     if (style == 1) {
       canvas.drawRRect(
-        RRect.fromLTRBR(25, 24, 75, 64, const Radius.circular(20)),
+        RRect.fromLTRBR(22, 21, 78, 70, const Radius.circular(22)),
         color(hair),
       );
     }

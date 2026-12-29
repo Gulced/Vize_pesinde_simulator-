@@ -12,11 +12,11 @@ const muted = Color(0xffa5b1c2);
 Widget sectionTitle(String text) => Padding(
   padding: const EdgeInsets.only(top: 20, bottom: 8),
   child: Text(
-    text.toUpperCase(),
+    text,
     style: const TextStyle(
-      letterSpacing: 2,
+      letterSpacing: 0.5,
       fontWeight: FontWeight.w800,
-      fontSize: 12,
+      fontSize: 14,
       color: muted,
     ),
   ),

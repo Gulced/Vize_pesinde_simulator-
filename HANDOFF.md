@@ -1,29 +1,29 @@
 # Handoff — 2026-12-29
-Status: early prototype, not finished or store-ready. Full request: PROJECT_BRIEF.md. Branch: `feature/event-engine` (not merged into the original branch). Last commit: `git log -1 --oneline`.
+Status: playable prototype, not finished or store-ready. Full request: PROJECT_BRIEF.md. Branch: `feature/event-engine` (not merged into the original branch). Last commit: `git log -1 --oneline`.
 
 ## Completed
-UI-independent simulation; four daily actions; five fictional routes and five character presets; appointment and two fictional outcomes; sequential journeys; 32 bilingual world events with delayed, explained consequences and a saved seed; three autosave slots with backup recovery; save v4 (migrates v1–v3); TR/EN dashboard.
+UI-independent simulation. Route-specific document lists with validity periods; file strength decides approval (85+), a second appointment (60–84) or refusal. Work performance, raises, leave accrual, family and friend ties with perks. 43 bilingual events including route-specific and chained ones, with delayed, explained consequences. Four tabs (overview, documents, calendar, character), next-step hint, skip to next key day. Layered vector portraits, character creator with name, appearance and three skills. Milestones. Three autosave slots; save v5 (migrates v1–v4). TR/EN.
 
 ## Not completed
-Character creator, real calendar, documents, travel planning, career, NPCs, interviews, news, charts, achievements, game modes, dynamic country statistics, audio, app icon/splash, portraits and scenes, tutorial, settings, about/privacy screens.
+Interview scene, real dates, travel planning (flights, hotels, dates), job changes, individual NPCs with dialogue, news centre, history charts, country detail screens, game modes and difficulty levels, scenes per location, audio, animations, app icon and splash, settings, about and privacy screens, the other 15 countries.
 
 ## Known limits
-Events are not yet character- or route-specific and do not chain. History shows only the last 8 entries. Slot 1 always opens first. New career overwrites the active slot after confirmation. Web build warns about a Cupertino icon font.
+Numbers are a first balance pass and have only been checked by simulation, not by human players. A player following the hint can reach 3 approvals on every character and route within 540 days, so the game may be too easy. Documents are defined in Dart, not in a data file. Slot 1 opens first. New career overwrites the active slot after confirmation. Web build warns about a Cupertino icon font.
 
 ## Graphics and content
-One generated desk scene and vector flags exist; everything else is placeholder. TR/EN parity holds for implemented content only.
+One generated desk scene, vector flags, vector portraits. TR/EN parity for implemented content.
 
 ## Tests
-34 pass, analyze clean, web build succeeds. See TEST_REPORT.md.
+49 pass, analyze clean, web build succeeds. See TEST_REPORT.md.
 
 ## iOS and App Store
-No full Xcode or simulator (only Command Line Tools): never built or run on iOS. No signing, bundle ID is a placeholder. See IOS_RELEASE.md. Never publish without explicit authorization.
+No full Xcode or simulator: never built or run on iOS. Bundle ID is a placeholder, no signing. See IOS_RELEASE.md. Never publish without explicit authorization.
 
 ## Blockers
-Full Xcode must be installed by the user before any iOS work can be verified.
+Full Xcode must be installed by the user before iOS work can be verified.
 
 ## Next
-Most important: a real calendar with documents that have validity dates and feed the application result. Then character creator, career/relationship system, route-specific and chained events. Order: TASKS.md.
+Play it and tune difficulty from real feedback. Then interview scene, difficulty levels, travel planning, iOS verification. Order: TASKS.md.
 
 ## Commands
 `flutter pub get`, `flutter gen-l10n`, `python3 tool/build_events.py`, `dart format lib test`, `flutter analyze`, `flutter test`, `flutter run -d chrome`, `flutter build web`. Flutter is at `~/develop/flutter/bin`.

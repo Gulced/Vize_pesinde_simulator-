@@ -94,7 +94,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text('Dosya gücü · 17%'), findsOneWidget);
+    expect(find.text('17/100'), findsOneWidget);
     expect(find.text('1710'), findsOneWidget);
   });
 

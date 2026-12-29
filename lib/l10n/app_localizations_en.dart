@@ -546,4 +546,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get friendEffect => 'Friendship';
+
+  @override
+  String costLine(int cost, int energy) {
+    return '−$cost budget · −$energy energy';
+  }
 }

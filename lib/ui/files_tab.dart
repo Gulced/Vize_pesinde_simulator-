@@ -70,7 +70,7 @@ class FilesTab extends StatelessWidget {
                 ),
                 title: Text(paper.name.of(v.turkish)),
                 subtitle: Text(
-                  '$status\n−${game.paperCost(paper)} ${l.balance} · −${game.paperEnergy(paper)} ${l.energy} · ${l.validFor(paper.validDays)}',
+                  '$status\n${l.costLine(game.paperCost(paper), game.paperEnergy(paper))} · ${l.validFor(paper.validDays)}',
                 ),
                 isThreeLine: true,
                 trailing: valid

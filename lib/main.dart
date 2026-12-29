@@ -308,7 +308,7 @@ class _DashboardState extends State<Dashboard> {
       MaterialPageRoute(
         builder: (_) => CharacterCreator(
           name: person.name,
-          look: defaults.look,
+          look: {...defaults.look, ...person.look},
           traits: defaults.traits,
         ),
       ),
@@ -650,23 +650,42 @@ class _DashboardState extends State<Dashboard> {
         dirty ||
         game.state.activeEvent != null ||
         (game.state.appointmentDay == game.state.day && !game.state.applied);
+    Widget button(Widget child) => Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 3),
+      child: child,
+    );
+    const tight = ButtonStyle(
+      padding: WidgetStatePropertyAll(EdgeInsets.symmetric(horizontal: 10)),
+    );
     return Container(
       color: panelDark,
-      width: double.infinity,
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-      child: Wrap(
-        alignment: WrapAlignment.center,
-        spacing: 6,
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          OutlinedButton(
-            onPressed: blocked ? null : () => advance(1),
-            child: Text(l.dayShort),
+          button(
+            OutlinedButton(
+              style: tight,
+              onPressed: blocked ? null : () => advance(1),
+              child: Text(l.dayShort),
+            ),
           ),
-          OutlinedButton(
-            onPressed: blocked ? null : () => advance(7),
-            child: Text(l.weekShort),
+          button(
+            OutlinedButton(
+              style: tight,
+              onPressed: blocked ? null : () => advance(7),
+              child: Text(l.weekShort),
+            ),
           ),
-          FilledButton(onPressed: blocked ? null : skip, child: Text(l.skip)),
+          Flexible(
+            child: button(
+              FilledButton(
+                style: tight,
+                onPressed: blocked ? null : skip,
+                child: Text(l.skip, overflow: TextOverflow.ellipsis),
+              ),
+            ),
+          ),
         ],
       ),
     );

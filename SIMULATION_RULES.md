@@ -1,2 +1,10 @@
 # Simulation rules (prototype)
-Start day 1, budget 1800, energy 80, stress 20, preparation 0, manager relationship 70 and leave 8. One choice per day. Preparation costs 100 and 10 energy, adds 25 preparation (max 100). Overtime adds 180, costs 15 energy and adds 8 stress. Rest adds 20 energy and reduces stress by 10, bounded 0–100. Earlier appointment costs the selected fictional route fee and one leave, adds 10 stress, and is scheduled after that route’s waiting period (Italy: 250 and 14 days). Seven days after the decision manager relationship falls by 8 with a source-day history entry. Every 30th day adds the selected character’s fictional income minus expenses (Deniz: 350 net). At appointment day time stops; preparation >=75 yields fictional approval, otherwise additional documents. This is not real policy. After a result, the player can start another route while retaining resources and history. World events are described in DECISION_SYSTEM.md. Event effects are clamped to 0–100 (budget and leave never below 0); an event may move a pending appointment, never into the past. No actual travel completion yet.
+All numbers are fictional. One action per day. Start: energy 80, stress 20, manager 70, performance 50, family 60, friends 60, leave 8; budget and income come from the character.
+
+**Actions.** Prepare a document (its cost and energy); overtime (+180, -15 energy, +8 stress, +3 performance); focus (-10 energy, +7 performance, +2 manager); rest (+20 plus 3 per stamina, -10 stress); family (-30, +5 energy, -8 stress, +8 family plus communication); friends (-40, -10 stress, +8 friends plus communication); early appointment (route fee, 1 leave, +10 stress; manager falls by 8 minus communication a week later).
+
+**File strength** = share of the route's documents still valid, plus event effects (-30 to +20). At the appointment: 85+ approved, 60-84 second appointment in 7 days, below 60 refused. Definitions: `lib/engine/documents.dart`.
+
+**Time.** Every 30 days: income minus expenses, +1 leave (max 20), +60 support if family 75+. Every 10 days: family and friends -3, performance -2. Every 60 days: +80 income (max 5 times) if performance 70+ and manager 60+; a warning (manager -8) if performance under 30. Friends 75+ halve accommodation cost. Time stops for events and appointments.
+
+Events: see DECISION_SYSTEM.md.

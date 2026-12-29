@@ -542,4 +542,9 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get friendEffect => 'Arkadaşlık';
+
+  @override
+  String costLine(int cost, int energy) {
+    return '−$cost bütçe · −$energy enerji';
+  }
 }

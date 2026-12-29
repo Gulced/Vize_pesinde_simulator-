@@ -278,5 +278,16 @@
     }
   },
   "familyEffect": "Aile",
-  "friendEffect": "Arkadaşlık"
+  "friendEffect": "Arkadaşlık",
+  "costLine": "−{cost} bütçe · −{energy} enerji",
+  "@costLine": {
+    "placeholders": {
+      "cost": {
+        "type": "int"
+      },
+      "energy": {
+        "type": "int"
+      }
+    }
+  }
 }

@@ -101,7 +101,7 @@ void main() {
     await tester.pumpAndSettle();
     final saved = SaveCodec.decode(store.values['visa_quest.slot.1']!);
     expect(saved.characterName, 'Ada');
-    expect(saved.look['skin'], 3);
+    expect(saved.look['skin'], 2);
     expect(saved.traits, {'organisation': 1, 'communication': 2, 'stamina': 3});
   });
 }

@@ -278,5 +278,16 @@
     }
   },
   "familyEffect": "Family",
-  "friendEffect": "Friendship"
+  "friendEffect": "Friendship",
+  "costLine": "−{cost} budget · −{energy} energy",
+  "@costLine": {
+    "placeholders": {
+      "cost": {
+        "type": "int"
+      },
+      "energy": {
+        "type": "int"
+      }
+    }
+  }
 }

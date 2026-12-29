@@ -1087,6 +1087,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Friendship'**
   String get friendEffect;
+
+  /// No description provided for @costLine.
+  ///
+  /// In en, this message translates to:
+  /// **'−{cost} budget · −{energy} energy'**
+  String costLine(int cost, int energy);
 }
 
 class _AppLocalizationsDelegate
