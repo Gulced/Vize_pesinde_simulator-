@@ -1201,4 +1201,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String money(String amount) {
     return '€$amount';
   }
+
+  @override
+  String get splashTagline => 'Every decision opens a new path.';
 }

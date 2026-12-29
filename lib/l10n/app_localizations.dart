@@ -2221,6 +2221,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'€{amount}'**
   String money(String amount);
+
+  /// No description provided for @splashTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Every decision opens a new path.'**
+  String get splashTagline;
 }
 
 class _AppLocalizationsDelegate

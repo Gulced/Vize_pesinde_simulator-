@@ -1197,4 +1197,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String money(String amount) {
     return '$amount €';
   }
+
+  @override
+  String get splashTagline => 'Her karar yeni bir yol açar.';
 }

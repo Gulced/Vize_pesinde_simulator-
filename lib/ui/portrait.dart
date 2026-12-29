@@ -118,6 +118,14 @@ class _PortraitPainter extends CustomPainter {
     artPeach,
     artMint,
   ];
+  static const lips = [
+    Color(0xffc4736a),
+    Color(0xffb86a61),
+    Color(0xffa75d54),
+    Color(0xff8f4c45),
+    Color(0xff74403c),
+    Color(0xff57302e),
+  ];
   static const shoulders = [.78, 1.0, 1.24];
 
   int _pick(String key) =>
@@ -144,9 +152,9 @@ class _PortraitPainter extends CustomPainter {
     final cloth = outfits[outfit];
 
     final pen = Paint()
-      ..color = const Color(0x8a3a2418)
+      ..color = const Color(0x4d24140e)
       ..style = PaintingStyle.stroke
-      ..strokeWidth = .55
+      ..strokeWidth = .4
       ..strokeCap = StrokeCap.round
       ..strokeJoin = StrokeJoin.round
       ..isAntiAlias = true;
@@ -171,10 +179,30 @@ class _PortraitPainter extends CustomPainter {
             ..strokeCap = StrokeCap.round,
         );
 
+    void soft(Path path, Color color, double blur) => canvas.drawPath(
+      path,
+      Paint()
+        ..color = color
+        ..maskFilter = MaskFilter.blur(BlurStyle.normal, blur),
+    );
+    Path oval(double x, double y, double width, double height) => Path()
+      ..addOval(
+        Rect.fromCenter(center: Offset(x, y), width: width, height: height),
+      );
+
     if (!bare) {
+      const whole = Rect.fromLTWH(0, 0, 100, 100);
       canvas.drawRect(
-        const Rect.fromLTWH(0, 0, 100, 100),
-        Paint()..color = backdrops[outfit],
+        whole,
+        Paint()
+          ..shader = RadialGradient(
+            center: const Alignment(-.35, -.5),
+            radius: .95,
+            colors: [
+              Color.lerp(backdrops[outfit], const Color(0xff1a2238), .35)!,
+              Color.lerp(backdrops[outfit], const Color(0xff0d121c), .82)!,
+            ],
+          ).createShader(whole),
       );
     }
 
@@ -242,6 +270,7 @@ class _PortraitPainter extends CustomPainter {
         ..close(),
       shade,
     );
+    soft(oval(51, 68, 19, 11), const Color(0x66200c08), 2.4);
     canvas
       ..save()
       ..translate(50, 0)
@@ -459,23 +488,40 @@ class _PortraitPainter extends CustomPainter {
     shape(face, skin);
     canvas.save();
     canvas.clipPath(face);
-    // One flat shadow down the right side gives the head some volume.
+    // Key light on brow and cheek, shadow turning away to the right.
+    soft(oval(42, 32, 24, 15), const Color(0x40fff1de), 5);
+    soft(oval(39, 53, 11, 9), const Color(0x26fff1de), 3);
+    soft(
+      Path()
+        ..moveTo(68, 22)
+        ..cubicTo(60, 40, 72, 58, 52, 72)
+        ..lineTo(82, 74)
+        ..lineTo(82, 18)
+        ..close(),
+      shade.withValues(alpha: .7),
+      3,
+    );
+    soft(oval(50, 68, 26, 7), shade.withValues(alpha: .35), 2.5);
+    // Eye sockets, the side of the nose and a little warmth in the cheeks.
+    for (final x in [40.0, 60.0]) {
+      soft(oval(x, 44, 13, 7), shade.withValues(alpha: .35), 2);
+    }
+    soft(oval(54, 51, 4, 12), shade.withValues(alpha: .55), 1.4);
+    soft(oval(49.5, 52.5, 2.6, 7), const Color(0x40fff1de), 1);
+    for (final x in [37.0, 63.0]) {
+      soft(oval(x, 55.5, 9, 6), const Color(0x2ec4453a), 2.5);
+    }
+    // A warm rim along the shadow edge.
     canvas.drawPath(
       Path()
-        ..moveTo(66, 24)
-        ..cubicTo(60, 40, 70, 56, 52, 71)
-        ..lineTo(80, 72)
-        ..lineTo(80, 20)
-        ..close(),
-      Paint()..color = shade.withValues(alpha: .45),
+        ..moveTo(68, 30)
+        ..cubicTo(73, 44, 69, 62, 55, 69.5),
+      Paint()
+        ..color = const Color(0x8cffbd85)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.5
+        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, .9),
     );
-    for (final x in [37.0, 63.0]) {
-      canvas.drawCircle(
-        Offset(x, 55),
-        4.2,
-        Paint()..color = const Color(0x2ac4453a),
-      );
-    }
     canvas.restore();
 
     // Facial hair sits under the features.
@@ -545,11 +591,24 @@ class _PortraitPainter extends CustomPainter {
         shape(eye, const Color(0xfffbf8ef), outline: false);
         canvas.save();
         canvas.clipPath(eye);
+        final iris = eyeColors[_pick('eyes')];
+        final at = Offset(x, 46) + gaze;
         canvas.drawCircle(
-          Offset(x, 46) + gaze,
-          2.5,
-          Paint()..color = eyeColors[_pick('eyes')],
+          at,
+          2.6,
+          Paint()
+            ..shader = RadialGradient(
+              center: const Alignment(0, .5),
+              colors: [
+                Color.lerp(iris, Colors.white, .35)!,
+                iris,
+                Color.lerp(iris, Colors.black, .55)!,
+              ],
+              stops: const [0, .6, 1],
+            ).createShader(Rect.fromCircle(center: at, radius: 2.6)),
         );
+        // The lid's shadow across the top of the eye.
+        soft(oval(x, 42.6, 11, 3.4), const Color(0x66301810), .8);
         canvas.drawCircle(Offset(x, 46) + gaze, 1.1, Paint()..color = line);
         canvas.drawCircle(
           Offset(x - .9, 45) + gaze,
@@ -563,6 +622,13 @@ class _PortraitPainter extends CustomPainter {
             ..quadraticBezierTo(x, 41.6, x + 4.9, 46.1),
           width: 1.3,
         );
+        stroke(
+          Path()
+            ..moveTo(x - 4.4, 43.4)
+            ..quadraticBezierTo(x, 40.2, x + 4.4, 43.2),
+          width: .5,
+          color: shade,
+        );
       }
     }
     stroke(
@@ -570,8 +636,10 @@ class _PortraitPainter extends CustomPainter {
         ..moveTo(51.5, 44)
         ..quadraticBezierTo(51, 51, 53.5, 55)
         ..quadraticBezierTo(52, 57.6, 47.5, 56.4),
-      width: .9,
+      width: .7,
+      color: Color.lerp(shade, line, .45)!,
     );
+    soft(oval(50.6, 57.6, 7, 2), shade.withValues(alpha: .6), .8);
 
     // Mouth: an inked line with a soft lower lip.
     final mouth = Path()..moveTo(43.5, 62.5);
@@ -595,7 +663,29 @@ class _PortraitPainter extends CustomPainter {
         const Color(0xff6b2f2c),
       );
     } else {
-      stroke(mouth, width: 1.25);
+      final lip = lips[_pick('skin')];
+      if (mood != Mood.happy) {
+        canvas
+          ..drawPath(
+            Path()
+              ..moveTo(44.5, 62.6)
+              ..quadraticBezierTo(47.5, 60.6, 50, 61.8)
+              ..quadraticBezierTo(52.5, 60.6, 55.5, 62.4)
+              ..quadraticBezierTo(50, 63.6, 44.5, 62.6)
+              ..close(),
+            Paint()..color = Color.lerp(lip, line, .18)!,
+          )
+          ..drawPath(
+            Path()
+              ..moveTo(44.8, 62.9)
+              ..quadraticBezierTo(50, 64, 55.2, 62.7)
+              ..quadraticBezierTo(50, 68.4, 44.8, 62.9)
+              ..close(),
+            Paint()..color = lip,
+          );
+        soft(oval(48.8, 65, 4.5, 1.4), const Color(0x55ffe4d8), .5);
+      }
+      stroke(mouth, width: .9, color: const Color(0xff4a211d));
     }
     if (mood == Mood.happy) {
       // Teeth in the open smile.
@@ -619,13 +709,7 @@ class _PortraitPainter extends CustomPainter {
         artSky,
       );
     }
-    stroke(
-      Path()
-        ..moveTo(46.5, 66.3)
-        ..quadraticBezierTo(50, 67.8, 53.5, 66.2),
-      width: 1.6,
-      color: shade,
-    );
+    soft(oval(50, 68, 8, 2), shade.withValues(alpha: .55), .9);
     if (facial == 1) {
       shape(
         Path()
@@ -729,6 +813,22 @@ class _PortraitPainter extends CustomPainter {
             ..quadraticBezierTo(48, 17, 66, 30),
           width: .8,
         );
+    }
+
+    if (style != 5 && style != 7) {
+      canvas
+        ..save()
+        ..clipPath(cap);
+      soft(
+        Path()
+          ..moveTo(31, 29)
+          ..quadraticBezierTo(46, 14, 66, 22)
+          ..quadraticBezierTo(48, 21, 31, 29)
+          ..close(),
+        sheen.withValues(alpha: .8),
+        1.6,
+      );
+      canvas.restore();
     }
 
     final glasses = _pick('glasses');
