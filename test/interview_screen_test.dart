@@ -10,6 +10,7 @@ import 'package:visa_quest/engine/routes.dart';
 import 'package:visa_quest/engine/save_codec.dart';
 import 'package:visa_quest/engine/waits.dart';
 import 'package:visa_quest/main.dart';
+import 'package:visa_quest/ui/chance.dart';
 
 import 'support.dart';
 
@@ -17,6 +18,39 @@ String _read(String name) => File('assets/data/$name.json').readAsStringSync();
 
 void main() {
   for (final size in [const Size(320, 568), const Size(1024, 768)]) {
+    testWidgets('the interview shows the chance only once $size', (
+      tester,
+    ) async {
+      // Tall enough for the whole list to be built.
+      tester.view.physicalSize = Size(size.width, 4000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final state = GameState()
+        ..difficulty = Difficulty.relaxed
+        ..day = 20
+        ..appointmentDay = 20;
+      for (final id in ['passport', 'photo', 'form', 'work', 'bank']) {
+        state.papers[id] = 20;
+      }
+      final store = playedStore();
+      store.values['visa_quest.slot.1'] = SaveCodec.encode(state);
+      await tester.pumpWidget(
+        VisaQuest(
+          store: store,
+          catalog: RouteCatalog.fromJson(_read('routes')),
+          characters: CharacterCatalog.fromJson(_read('characters')),
+          events: EventCatalog.fromJson(_read('events')),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byType(ChancePanel), findsOneWidget);
+      await tester.tap(find.text('Görüşmeye gir'));
+      await tester.pumpAndSettle();
+      expect(find.text('Soru 1/2'), findsOneWidget);
+      expect(find.byType(ChancePanel), findsOneWidget);
+    });
+
     testWidgets('interview runs from counter to result $size', (tester) async {
       tester.view.physicalSize = size;
       tester.view.devicePixelRatio = 1;

@@ -139,8 +139,11 @@ class OverviewContent {
       const SizedBox(height: 14),
       ProcessSteps(v.game),
       const SizedBox(height: 12),
-      ChancePanel(v.game),
-      const SizedBox(height: 14),
+      // The interview draws its own, with the answers counted in.
+      if (v.game.state.interview == null) ...[
+        ChancePanel(v.game),
+        const SizedBox(height: 14),
+      ],
       Container(
         padding: const EdgeInsets.all(12),
         decoration: card(panel),
