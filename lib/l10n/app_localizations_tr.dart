@@ -758,4 +758,31 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get visited => 'Gidildi';
+
+  @override
+  String get helpTitle => 'Yardım ve gizlilik';
+
+  @override
+  String get howTitle => 'Nasıl oynanır';
+
+  @override
+  String get howBody =>
+      'Her gün bir iş yaparsın. Rotanın belgelerini süreleri dolmadan hazırla, randevu al ve görüşmede dosyanla tutarlı cevap ver. Onay alınca yolculuğunu planla. Üç yılda beş şehri görmeye çalış; her yolculuk yıllık izninden düşer. Takıldığında Genel sekmesindeki ipucuna bak.';
+
+  @override
+  String get aboutTitle => 'Hakkında';
+
+  @override
+  String get aboutBody =>
+      'Vize Peşinde kurgusal bir yaşam ve başvuru oyunudur. Ülkeler için kullanılan ücretler, süreler, sorular ve sonuçlar uydurmadır; gerçek vize kurallarını, istatistiklerini veya sonuçlarını göstermez. Gerçek bir başvuru için resmi kaynaklara bak.';
+
+  @override
+  String get privacyTitle => 'Gizlilik';
+
+  @override
+  String get privacyBody =>
+      'Hesap, reklam, takip veya uygulama içi satın alma yok. Oyun, girdiğin bilgileri hiçbir yere göndermez. Karakter adın ve kayıtların yalnızca bu cihazda saklanır; uygulamayı ya da site verilerini silersen kayıtlar da silinir.';
+
+  @override
+  String get licences => 'Açık kaynak lisansları';
 }

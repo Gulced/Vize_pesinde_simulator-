@@ -1,5 +1,5 @@
 # Test report — 2026-12-29
-`flutter analyze`: no issues. `flutter test`: 84 passed. `flutter build web`: successful (existing Cupertino icon font warning).
+`flutter analyze`: no issues. `flutter test`: 86 passed. `flutter build web`: successful (existing Cupertino icon font warning).
 
 Covered: actions, documents and expiry, approval/second chance/refusal, new journey, raises and fading ties, traits, appearance not affecting results, events (conditions, chains, routes, pacing, determinism, save/reload), save migration v1–v4, slot recovery and write failure, every tab in TR/EN at 320x568 and 1024x768, character creator, and a player that follows the on-screen hint reaching 3 approvals on all 5 characters x 5 routes x 10 seeds.
 

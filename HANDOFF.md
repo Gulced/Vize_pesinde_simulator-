@@ -5,7 +5,7 @@ Status: playable prototype, not finished or store-ready. Full request: PROJECT_B
 UI-independent simulation. Route-specific document lists with validity periods; file strength decides approval, a second appointment or refusal (thresholds depend on difficulty). Work performance, raises, leave accrual, family and friend ties with perks. Three difficulty levels. A counter interview (2/3/4 questions) tied to documents and past choices. After approval, an optional trip: departure, length, flight and bed, then three moments on the road. A People tab with four dialogue characters and a fictional news feed that changes waits, fees, paper costs and overtime. A three-year career with yearly city targets (1, 3, 5) paced by annual leave. 43 bilingual events including route-specific and chained ones, with delayed, explained consequences. Four tabs (overview, documents, calendar, character), next-step hint, skip to next key day. Layered vector portraits, character creator with name, appearance and three skills. Milestones. Three autosave slots; save v8 (migrates v1–v7; older careers play as balanced). TR/EN.
 
 ## Not completed
-Real dates, job changes, history charts, country detail screens, game modes, scenes per location, audio, animations, app icon and splash, settings, about and privacy screens, the other 15 countries.
+Real dates, job changes, history charts, country detail screens, game modes, scenes per location, audio, animations, app icon and splash, settings, the other 15 countries.
 
 ## Known limits
 Numbers have only been checked by simulation, not by human players. A simulated player who travels after each approval sees all five cities after about 518 days (relaxed), 528 (balanced) and 754 (realistic); relaxed and balanced are close.
@@ -14,7 +14,7 @@ Numbers have only been checked by simulation, not by human players. A simulated 
 One generated desk scene, vector flags, vector portraits. TR/EN parity for implemented content.
 
 ## Tests
-84 pass, analyze clean, web build succeeds. See TEST_REPORT.md.
+86 pass, analyze clean, web build succeeds. See TEST_REPORT.md.
 
 ## iOS and App Store
 No full Xcode or simulator: never built or run on iOS. Bundle ID is a placeholder, no signing. See IOS_RELEASE.md. Never publish without explicit authorization.

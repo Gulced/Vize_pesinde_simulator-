@@ -762,4 +762,31 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get visited => 'Visited';
+
+  @override
+  String get helpTitle => 'Help and privacy';
+
+  @override
+  String get howTitle => 'How to play';
+
+  @override
+  String get howBody =>
+      'You do one thing each day. Prepare the route\'s documents before they expire, book an appointment and answer the interview in line with your file. Once approved, plan the trip. Try to see five cities in three years; every trip uses annual leave. When stuck, read the hint on the Overview tab.';
+
+  @override
+  String get aboutTitle => 'About';
+
+  @override
+  String get aboutBody =>
+      'Visa Quest is a fictional life and application game. The fees, waiting times, questions and results used for each country are invented; they do not describe real visa rules, statistics or outcomes. For a real application, check official sources.';
+
+  @override
+  String get privacyTitle => 'Privacy';
+
+  @override
+  String get privacyBody =>
+      'There are no accounts, ads, tracking or in-app purchases. The game sends nothing you enter anywhere. Your character\'s name and saves stay on this device; deleting the app or site data deletes them.';
+
+  @override
+  String get licences => 'Open source licences';
 }

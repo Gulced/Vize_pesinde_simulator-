@@ -1435,6 +1435,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Visited'**
   String get visited;
+
+  /// No description provided for @helpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Help and privacy'**
+  String get helpTitle;
+
+  /// No description provided for @howTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How to play'**
+  String get howTitle;
+
+  /// No description provided for @howBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You do one thing each day. Prepare the route\'s documents before they expire, book an appointment and answer the interview in line with your file. Once approved, plan the trip. Try to see five cities in three years; every trip uses annual leave. When stuck, read the hint on the Overview tab.'**
+  String get howBody;
+
+  /// No description provided for @aboutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get aboutTitle;
+
+  /// No description provided for @aboutBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Visa Quest is a fictional life and application game. The fees, waiting times, questions and results used for each country are invented; they do not describe real visa rules, statistics or outcomes. For a real application, check official sources.'**
+  String get aboutBody;
+
+  /// No description provided for @privacyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy'**
+  String get privacyTitle;
+
+  /// No description provided for @privacyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no accounts, ads, tracking or in-app purchases. The game sends nothing you enter anywhere. Your character\'s name and saves stay on this device; deleting the app or site data deletes them.'**
+  String get privacyBody;
+
+  /// No description provided for @licences.
+  ///
+  /// In en, this message translates to:
+  /// **'Open source licences'**
+  String get licences;
 }
 
 class _AppLocalizationsDelegate
