@@ -8,6 +8,7 @@ import 'chance.dart';
 import '../l10n/app_localizations.dart';
 import 'portrait.dart';
 import 'theme.dart';
+import 'money.dart';
 
 /// Five people to choose from, each on their own colour of card.
 class CharacterPicker extends StatelessWidget {
@@ -159,7 +160,7 @@ class CharacterPicker extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  '${l.incomeLabel}: ${person.income} · ${l.expensesLabel}: ${person.expenses}',
+                  '${l.incomeLabel}: ${euro(l, person.income)} · ${l.expensesLabel}: ${euro(l, person.expenses)}',
                   style: const TextStyle(fontSize: 10, color: muted),
                 ),
               ],

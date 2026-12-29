@@ -45,7 +45,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String overtimeDetail(int pay) {
-    return '+$pay bütçe · −15 enerji · +8 stres · +3 performans';
+    return '+$pay € · −15 enerji · +8 stres · +3 performans';
   }
 
   @override
@@ -60,7 +60,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get appointment => 'Erken randevu al';
 
   @override
-  String get appointmentDetail => '−250 bütçe · −1 izin · 14 gün sonra randevu';
+  String get appointmentDetail => '−250 € · −1 izin · 14 gün sonra randevu';
 
   @override
   String get actions => 'SEÇİMLERİN';
@@ -213,7 +213,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String appointmentDynamic(int fee, int days) {
-    return '−$fee bütçe · −1 izin · $days gün sonra randevu';
+    return '−$fee € · −1 izin · $days gün sonra randevu';
   }
 
   @override
@@ -327,13 +327,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get familyTime => 'Aileye zaman ayır';
 
   @override
-  String get familyDetail => '−30 bütçe · −8 stres · aile bağı güçlenir';
+  String get familyDetail => '−30 € · −8 stres · aile bağı güçlenir';
 
   @override
   String get friendTime => 'Arkadaşlarla buluş';
 
   @override
-  String get friendDetail => '−40 bütçe · −10 stres · arkadaşlık güçlenir';
+  String get friendDetail => '−40 € · −10 stres · arkadaşlık güçlenir';
 
   @override
   String get fileStrength => 'Dosya gücü';
@@ -546,7 +546,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String costLine(int cost, int energy) {
-    return '−$cost bütçe · −$energy enerji';
+    return '−$cost € · −$energy enerji';
   }
 
   @override
@@ -643,7 +643,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String tripCost(int price, int days) {
-    return 'Toplam $price bütçe · $days gün izin';
+    return 'Toplam $price € · $days gün izin';
   }
 
   @override
@@ -888,7 +888,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get chartEmpty => 'Grafik için biraz zaman geçmesi gerekiyor.';
 
   @override
-  String chartPoint(int day, int value) {
+  String chartPoint(int day, String value) {
     return 'Gün $day: $value';
   }
 
@@ -1143,7 +1143,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String pathAppealHint(int fee, int days, int chance) {
-    return '$fee bütçe · $days gün sonra yanıt · şansın %$chance';
+    return '$fee € · $days gün sonra yanıt · şansın %$chance';
   }
 
   @override
@@ -1192,4 +1192,9 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get stampEntry => 'GİRİŞ';
+
+  @override
+  String money(String amount) {
+    return '$amount €';
+  }
 }

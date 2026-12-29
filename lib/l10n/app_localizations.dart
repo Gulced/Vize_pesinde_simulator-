@@ -167,7 +167,7 @@ abstract class AppLocalizations {
   /// No description provided for @overtimeDetail.
   ///
   /// In en, this message translates to:
-  /// **'+{pay} budget · −15 energy · +8 stress · +3 performance'**
+  /// **'+€{pay} · −15 energy · +8 stress · +3 performance'**
   String overtimeDetail(int pay);
 
   /// No description provided for @rest.
@@ -191,7 +191,7 @@ abstract class AppLocalizations {
   /// No description provided for @appointmentDetail.
   ///
   /// In en, this message translates to:
-  /// **'−250 budget · −1 leave · appointment in 14 days'**
+  /// **'−€250 · −1 leave · appointment in 14 days'**
   String get appointmentDetail;
 
   /// No description provided for @actions.
@@ -491,7 +491,7 @@ abstract class AppLocalizations {
   /// No description provided for @appointmentDynamic.
   ///
   /// In en, this message translates to:
-  /// **'−{fee} budget · −1 leave · appointment in {days} days'**
+  /// **'−€{fee} · −1 leave · appointment in {days} days'**
   String appointmentDynamic(int fee, int days);
 
   /// No description provided for @nextJourney.
@@ -701,7 +701,7 @@ abstract class AppLocalizations {
   /// No description provided for @familyDetail.
   ///
   /// In en, this message translates to:
-  /// **'−30 budget · −8 stress · stronger family tie'**
+  /// **'−€30 · −8 stress · stronger family tie'**
   String get familyDetail;
 
   /// No description provided for @friendTime.
@@ -713,7 +713,7 @@ abstract class AppLocalizations {
   /// No description provided for @friendDetail.
   ///
   /// In en, this message translates to:
-  /// **'−40 budget · −10 stress · stronger friendship'**
+  /// **'−€40 · −10 stress · stronger friendship'**
   String get friendDetail;
 
   /// No description provided for @fileStrength.
@@ -1091,7 +1091,7 @@ abstract class AppLocalizations {
   /// No description provided for @costLine.
   ///
   /// In en, this message translates to:
-  /// **'−{cost} budget · −{energy} energy'**
+  /// **'−€{cost} · −{energy} energy'**
   String costLine(int cost, int energy);
 
   /// No description provided for @difficulty.
@@ -1253,7 +1253,7 @@ abstract class AppLocalizations {
   /// No description provided for @tripCost.
   ///
   /// In en, this message translates to:
-  /// **'Total {price} budget · {days} days of leave'**
+  /// **'Total €{price} · {days} days of leave'**
   String tripCost(int price, int days);
 
   /// No description provided for @needLeave.
@@ -1680,7 +1680,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'Day {day}: {value}'**
-  String chartPoint(int day, int value);
+  String chartPoint(int day, String value);
 
   /// No description provided for @stampReady.
   ///
@@ -2129,7 +2129,7 @@ abstract class AppLocalizations {
   /// No description provided for @pathAppealHint.
   ///
   /// In en, this message translates to:
-  /// **'{fee} budget · answer in {days} days · {chance}% chance'**
+  /// **'€{fee} · answer in {days} days · {chance}% chance'**
   String pathAppealHint(int fee, int days, int chance);
 
   /// No description provided for @pathRetry.
@@ -2215,6 +2215,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'ENTRY'**
   String get stampEntry;
+
+  /// No description provided for @money.
+  ///
+  /// In en, this message translates to:
+  /// **'€{amount}'**
+  String money(String amount);
 }
 
 class _AppLocalizationsDelegate

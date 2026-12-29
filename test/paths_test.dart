@@ -127,6 +127,10 @@ void main() {
     await tester.tap(find.text('+1 gün'));
     await tester.pumpAndSettle();
     expect(find.text('Zarfı aç'), findsOneWidget);
+    await tester.tap(find.text('Zarfı aç'));
+    await tester.pumpAndSettle();
+    // There was no interview, so no interview arithmetic.
+    expect(find.textContaining('görüşme −'), findsNothing);
   });
 
   test('the passport collects a stamp for each visa and each entry', () {

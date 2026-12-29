@@ -8,6 +8,7 @@ import '../engine/trip.dart';
 import '../engine/routes.dart';
 import '../l10n/app_localizations.dart';
 import 'event_card.dart';
+import 'money.dart';
 
 /// Turns a logged fact into a sentence in the active language.
 String historyText(
@@ -25,13 +26,13 @@ String historyText(
   'friends' => l.friendsEvent,
   'earlyAppointment' => l.appointmentEvent,
   'manager' => '${l.manager} ${e.amount}',
-  'income' => '${l.income}: ${e.amount >= 0 ? '+' : ''}${e.amount}',
+  'income' => '${l.income}: ${euro(l, e.amount, signed: true)}',
   'support' => '${l.supportEvent}: +${e.amount}',
   'raise' => '${l.raiseEvent}: +${e.amount}',
   'warning' => l.warningEvent,
   'approved' => '${l.approved} (${l.fileScore(e.amount)})',
   'newYear' => l.newYearEvent(e.amount),
-  'appeal' => '${l.appealEvent} (−${e.amount})',
+  'appeal' => '${l.appealEvent} (${euro(l, -e.amount)})',
   'appealLost' => l.appealLostEvent,
   'moreDocuments' => '${l.moreDocuments} (${l.fileScore(e.amount)})',
   'rejected' => '${l.rejected} (${l.fileScore(e.amount)})',
@@ -42,7 +43,7 @@ String historyText(
     ['journey', final id, ...] =>
       '${l.journeyEvent}: ${routes.find(id).name(turkish)}',
     ['answer', final question, final id] =>
-      '${l.interviewEvent}: “${InterviewQuestion.find(question)!.answer(id)!.text.of(turkish)}” (−${e.amount})',
+      '${l.interviewEvent}: “${InterviewQuestion.find(question)!.answer(id)!.text.of(turkish)}” (${euro(l, -e.amount)})',
     ['talk', final who, final lineId, final replyId] => () {
       final person = Person.values.byName(who);
       final reply = person.lines
@@ -51,7 +52,7 @@ String historyText(
           .firstWhere((r) => r.id == replyId);
       return '${l.talkEvent}: ${person.firstName} · ${reply.text.of(turkish)}';
     }(),
-    ['booking'] => '${l.bookingEvent} (−${e.amount})',
+    ['booking'] => '${l.bookingEvent} (${euro(l, -e.amount)})',
     ['trip', final id] => '${l.tripDone}: ${routes.find(id).city(turkish)}',
     ['moment', final id, final choiceId] => () {
       final moment = TripMoment.find(id)!;

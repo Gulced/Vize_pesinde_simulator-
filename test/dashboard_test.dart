@@ -48,7 +48,7 @@ void main() {
     await tester.scrollUntilVisible(find.text('Erken randevu al'), 200);
     await tester.pumpAndSettle();
     expect(
-      find.text('−330 bütçe · −1 izin · 21 gün sonra randevu'),
+      find.text('−330 € · −1 izin · 21 gün sonra randevu'),
       findsOneWidget,
     );
     await tester.tap(find.text('Karakter'));
@@ -118,7 +118,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text('1080'), findsOneWidget);
+    expect(find.text('1080 €'), findsOneWidget);
     await tester.scrollUntilVisible(find.text('17/100'), 300);
     expect(find.text('17/100'), findsOneWidget);
   });

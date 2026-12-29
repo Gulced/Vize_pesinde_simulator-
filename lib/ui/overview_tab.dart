@@ -72,6 +72,7 @@ class OverviewContent {
             child: StatChip(
               label: l.balance,
               value: s.balance,
+              money: true,
               icon: Doodle.coin,
               color: butter,
             ),

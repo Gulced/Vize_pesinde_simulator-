@@ -39,6 +39,7 @@ import 'ui/route_flag.dart';
 import 'ui/theme.dart';
 import 'ui/verdict.dart';
 import 'ui/view_context.dart';
+import 'ui/money.dart';
 
 void main() => runApp(const VisaQuest(intro: true));
 
@@ -404,6 +405,7 @@ class _DashboardState extends State<Dashboard> {
       0,
       chance,
       weak,
+      appealed: true,
     );
   }
 
@@ -469,12 +471,14 @@ class _DashboardState extends State<Dashboard> {
     int file,
     int lost,
     int chance,
-    List<Weakness> weak,
-  ) async {
+    List<Weakness> weak, {
+    bool appealed = false,
+  }) async {
     final l = AppLocalizations.of(context)!;
     await showDialog<void>(
       context: context,
       barrierDismissible: false,
+      useSafeArea: false,
       builder: (context) => VerdictScreen(
         result: result,
         name: careerName(game.state),
@@ -483,8 +487,9 @@ class _DashboardState extends State<Dashboard> {
         condition: game.route.condition == null
             ? ''
             : conditionText(l, game.route.condition!),
-        breakdown:
-            '${l.resultBreakdown(file, lost)}\n${l.thresholds(game.rules.approvedAt, game.rules.retryAt)}',
+        breakdown: appealed
+            ? ''
+            : '${l.resultBreakdown(file, lost)}\n${l.thresholds(game.rules.approvedAt, game.rules.retryAt)}',
         onOpen: () => cue(result == 'approved' ? Cue.good : Cue.bad),
       ),
     );
@@ -663,53 +668,56 @@ class _DashboardState extends State<Dashboard> {
                 ),
                 const SizedBox(height: 8),
                 for (final route in catalog!.routes)
-                  ListTile(
-                    title: Row(
-                      children: [
-                        RouteFlag(route.id),
-                        const SizedBox(width: 8),
-                        Expanded(
-                          child: Text(
-                            '${route.name(Localizations.localeOf(context).languageCode == 'tr')} · ${route.city(Localizations.localeOf(context).languageCode == 'tr')}',
+                  Card(
+                    color: panelDark,
+                    child: ListTile(
+                      title: Row(
+                        children: [
+                          RouteFlag(route.id),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              '${route.name(Localizations.localeOf(context).languageCode == 'tr')} · ${route.city(Localizations.localeOf(context).languageCode == 'tr')}',
+                            ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
+                      trailing: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          if (game.cities.contains(route.id)) Text(l.visited),
+                          IconButton(
+                            tooltip: l.routeDetails,
+                            onPressed: () => routeDetails(route),
+                            icon: const DoodleIcon(Doodle.help, fill: panel),
+                          ),
+                        ],
+                      ),
+                      subtitle: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            '${l.fee}: ${euro(l, route.fee)} · ${l.wait}: ${route.waitDays} ${l.days}',
+                          ),
+                          if (newCareer && route.condition != null)
+                            Text(conditionText(l, route.condition!))
+                          else if (!newCareer)
+                            () {
+                              final percent = game
+                                  .toward(route)
+                                  .chanceFor(score: 100);
+                              return Text(
+                                l.withFullFile(percent),
+                                style: TextStyle(
+                                  fontWeight: FontWeight.w700,
+                                  color: chanceColor(percent),
+                                ),
+                              );
+                            }(),
+                        ],
+                      ),
+                      onTap: () => Navigator.pop(context, route),
                     ),
-                    trailing: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        if (game.cities.contains(route.id)) Text(l.visited),
-                        IconButton(
-                          tooltip: l.routeDetails,
-                          onPressed: () => routeDetails(route),
-                          icon: const DoodleIcon(Doodle.help, fill: panel),
-                        ),
-                      ],
-                    ),
-                    subtitle: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          '${l.fee}: ${route.fee} · ${l.wait}: ${route.waitDays} ${l.days}',
-                        ),
-                        if (newCareer && route.condition != null)
-                          Text(conditionText(l, route.condition!))
-                        else if (!newCareer)
-                          () {
-                            final percent = game
-                                .toward(route)
-                                .chanceFor(score: 100);
-                            return Text(
-                              l.withFullFile(percent),
-                              style: TextStyle(
-                                fontWeight: FontWeight.w700,
-                                color: chanceColor(percent),
-                              ),
-                            );
-                          }(),
-                      ],
-                    ),
-                    onTap: () => Navigator.pop(context, route),
                   ),
               ],
             ),

@@ -499,37 +499,3 @@ class EffectTags extends StatelessWidget {
     );
   }
 }
-
-/// A sheet pinned to the board: a red drawing pin over its top edge.
-class Pinned extends StatelessWidget {
-  const Pinned({super.key, required this.child});
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) => Stack(
-    clipBehavior: Clip.none,
-    alignment: Alignment.topCenter,
-    children: [
-      child,
-      const Positioned(top: -9, child: ExcludeSemantics(child: _Pin())),
-    ],
-  );
-}
-
-class _Pin extends StatelessWidget {
-  const _Pin();
-
-  @override
-  Widget build(BuildContext context) => Container(
-    width: 20,
-    height: 20,
-    decoration: BoxDecoration(
-      shape: BoxShape.circle,
-      gradient: const RadialGradient(
-        center: Alignment(-.4, -.4),
-        colors: [Color(0xffee8b7c), bad],
-      ),
-      boxShadow: lift(3),
-    ),
-  );
-}

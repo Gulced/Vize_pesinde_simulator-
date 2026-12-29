@@ -1,5 +1,7 @@
 # Changelog
 ## Unreleased
+All amounts are shown in euros (numbers unchanged). Dark chart-style world map and route cards, a gold envelope and full-screen verdict, no interview line on an appeal answer, the paper pushpin gone, softer chip borders.
+
 Four visa types with their own papers and a purpose factor. A refusal opens a fork: appeal (answered in 14 days, in the same envelope screen), strengthen the file, or try another country. Passport stamp pages and a career path timeline. Save format 11.
 
 Management-sim look: dark slate and gold, factor tables, lit portraits and scenes, a logo. Careers are listed by name. The verdict arrives in an envelope with a letter, the chance it was drawn from and what to fix. Privacy manifest, export-compliance key and a store listing draft.

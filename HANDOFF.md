@@ -14,7 +14,7 @@ Numbers have only been checked by simulation, not by human players. A simulated 
 Printed paper-and-ink look (`lib/ui/theme.dart`): hand-inked portraits, own icon set (`lib/ui/doodle_icon.dart`), character choice cards, animated room, invented world map, result stamp, app icon drawn from code. Fonts are iOS system fonts (American Typewriter, Avenir Next); web and Android fall back to their own. Nothing downloaded. Animations stop when reduced motion is on. TR/EN parity for implemented content.
 
 ## Tests
-138 pass, analyze clean, web build succeeds. See TEST_REPORT.md.
+140 pass, analyze clean, web build succeeds. See TEST_REPORT.md.
 
 ## iOS and App Store
 Xcode 27.3 installed. Debug build runs on the iPhone 18 Pro simulator; save survives relaunch. Never run on a physical device; iOS sound not listened to. Bundle ID is a placeholder, no signing. See IOS_RELEASE.md. Never publish without explicit authorization.
@@ -30,5 +30,6 @@ Play it and tune difficulty from real feedback. Order: TASKS.md.
 
 ## Since the last checkpoint
 Visa types, the refusal fork with appeals, passport stamps and the career path
-(save format 11). Not yet viewed on a device: trip planner, event card, pickers,
-slot dialog and rejection letter in the new dark look; iPad; a human playtest.
+(save format 11). Amounts are in euros (`lib/ui/money.dart`). Trip planner, event card, pickers,
+slot dialog and rejection letter checked on the iPhone simulator. Not checked: iPad,
+a physical device, a human playtest.

@@ -11,6 +11,7 @@ import 'difficulty_text.dart';
 import 'portrait.dart';
 import 'theme.dart';
 import 'view_context.dart';
+import 'money.dart';
 
 /// The person behind the applications: skills, work, ties and milestones.
 class LifeTab extends StatelessWidget {
@@ -85,8 +86,8 @@ class LifeTab extends StatelessWidget {
                   employmentName(l, s.employment),
                   v.game.tenureMonths,
                 ),
-                '${l.incomeLabel}: ${s.monthlyIncome}',
-                '${l.expensesLabel}: ${v.game.expenses}',
+                '${l.incomeLabel}: ${euro(l, s.monthlyIncome)}',
+                '${l.expensesLabel}: ${euro(l, v.game.expenses)}',
                 '${l.difficulty}: ${difficultyName(l, s.difficulty)}',
                 '${l.approvalsCount}: ${v.game.approvals}',
               ])
@@ -182,6 +183,7 @@ class LifeTab extends StatelessWidget {
         ])
           TrendChart(
             title: title,
+            money: title == l.balance,
             points: [
               for (final sample in [
                 ...s.samples.where((e) => e.day < s.day),

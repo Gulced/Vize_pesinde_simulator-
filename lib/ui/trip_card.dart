@@ -172,20 +172,17 @@ class TripCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Pinned(
-            child: Container(
-              padding: const EdgeInsets.all(8),
-              decoration: card(Colors.white, radius: 4, by: 4),
-              child: SceneArt(
-                const [
-                  SceneKind.arrival,
-                  SceneKind.day,
-                  SceneKind.departure,
-                ][game.state.trip!.moment],
-                seed:
-                    v.routes.routes.indexWhere((r) => r.id == game.route.id) +
-                    1,
-              ),
+          Container(
+            padding: const EdgeInsets.all(8),
+            decoration: card(panelDark, radius: 14, by: 4),
+            child: SceneArt(
+              const [
+                SceneKind.arrival,
+                SceneKind.day,
+                SceneKind.departure,
+              ][game.state.trip!.moment],
+              seed:
+                  v.routes.routes.indexWhere((r) => r.id == game.route.id) + 1,
             ),
           ),
           const SizedBox(height: 10),

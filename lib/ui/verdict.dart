@@ -189,7 +189,7 @@ class _VerdictScreenState extends State<VerdictScreen> {
                     )
                   : Column(
                       children: [
-                        const Icon(Icons.mail, size: 140, color: panel),
+                        const Icon(Icons.mail, size: 140, color: gold),
                         const SizedBox(height: 16),
                         Text(
                           l.envelopeArrived,

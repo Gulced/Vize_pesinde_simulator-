@@ -171,6 +171,10 @@ ThemeData printTheme() {
         ),
       ),
     ),
+    chipTheme: const ChipThemeData(
+      side: BorderSide(color: Color(0x33ffffff)),
+      selectedColor: manila,
+    ),
     textButtonTheme: TextButtonThemeData(
       style: TextButton.styleFrom(foregroundColor: gold),
     ),

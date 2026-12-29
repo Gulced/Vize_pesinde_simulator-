@@ -4,11 +4,20 @@ import 'package:flutter/material.dart';
 
 import '../l10n/app_localizations.dart';
 import 'theme.dart';
+import 'money.dart';
 
 /// One measure over game days: a titled line with its range. Touching it reads
 /// the nearest day; without a touch it reads the latest.
 class TrendChart extends StatefulWidget {
-  const TrendChart({super.key, required this.title, required this.points});
+  const TrendChart({
+    super.key,
+    required this.title,
+    required this.points,
+    this.money = false,
+  });
+
+  /// Whether the values are amounts of money.
+  final bool money;
   final String title;
 
   /// (day, value), oldest first.
@@ -20,6 +29,9 @@ class TrendChart extends StatefulWidget {
 
 class _TrendChartState extends State<TrendChart> {
   int? picked;
+
+  String amount(AppLocalizations l, int value) =>
+      widget.money ? euro(l, value) : '$value';
 
   void pick(double x, double width) {
     final first = widget.points.first.$1, last = widget.points.last.$1;
@@ -58,7 +70,7 @@ class _TrendChartState extends State<TrendChart> {
           if (empty)
             Text(l.chartEmpty, style: small)
           else ...[
-            Text(l.chartPoint(points[index].$1, points[index].$2)),
+            Text(l.chartPoint(points[index].$1, amount(l, points[index].$2))),
             const SizedBox(height: 6),
             LayoutBuilder(
               builder: (context, box) => GestureDetector(
@@ -77,7 +89,7 @@ class _TrendChartState extends State<TrendChart> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  '${values.reduce(min)} – ${values.reduce(max)}',
+                  '${amount(l, values.reduce(min))} – ${amount(l, values.reduce(max))}',
                   style: small,
                 ),
                 Text('${points.first.$1} → ${points.last.$1}', style: small),

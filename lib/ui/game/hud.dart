@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../doodle_icon.dart';
 import '../theme.dart';
+import '../money.dart';
+import '../../l10n/app_localizations.dart';
 
 /// One game counter. A change floats up beside it and fades.
 class StatChip extends StatefulWidget {
@@ -13,7 +15,11 @@ class StatChip extends StatefulWidget {
     this.color = sky,
     this.gauge = false,
     this.risingIsBad = false,
+    this.money = false,
   });
+
+  /// Whether the value is an amount of money.
+  final bool money;
   final String label;
   final int value;
   final Doodle icon;
@@ -65,7 +71,9 @@ class _StatChipState extends State<StatChip>
               FittedBox(
                 fit: BoxFit.scaleDown,
                 child: Text(
-                  '${widget.value}',
+                  widget.money
+                      ? euro(AppLocalizations.of(context)!, widget.value)
+                      : '${widget.value}',
                   style: const TextStyle(
                     fontFamily: numberFont,
                     fontSize: 22,
@@ -115,7 +123,15 @@ class _StatChipState extends State<StatChip>
                         padding: const EdgeInsets.symmetric(horizontal: 5),
                         decoration: card(panel, radius: 8, by: 1),
                         child: Text(
-                          delta > 0 ? '+$delta' : '−${-delta}',
+                          widget.money
+                              ? euro(
+                                  AppLocalizations.of(context)!,
+                                  delta,
+                                  signed: true,
+                                )
+                              : delta > 0
+                              ? '+$delta'
+                              : '−${-delta}',
                           style: TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.w900,

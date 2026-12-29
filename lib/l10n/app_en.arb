@@ -11,11 +11,11 @@
   "leave": "Leave days",
   "prepare": "Prepare documents",
   "overtime": "Work overtime",
-  "overtimeDetail": "+{pay} budget · −15 energy · +8 stress · +3 performance",
+  "overtimeDetail": "+€{pay} · −15 energy · +8 stress · +3 performance",
   "rest": "Take a break",
   "restDetail": "+{energy} energy · −10 stress",
   "appointment": "Book an earlier appointment",
-  "appointmentDetail": "−250 budget · −1 leave · appointment in 14 days",
+  "appointmentDetail": "−€250 · −1 leave · appointment in 14 days",
   "actions": "YOUR CHOICES",
   "history": "Recent history",
   "none": "No decisions yet.",
@@ -65,7 +65,7 @@
   "stability": "Administrative stability",
   "routeNotice": "These figures describe a fictional game world; they are not real visa statistics.",
   "chooseRoute": "Choose this destination",
-  "appointmentDynamic": "−{fee} budget · −1 leave · appointment in {days} days",
+  "appointmentDynamic": "−€{fee} · −1 leave · appointment in {days} days",
   "@appointmentDynamic": {
     "placeholders": {
       "fee": {
@@ -134,9 +134,9 @@
   "focus": "Focus on work",
   "focusDetail": "−10 energy · +7 performance · +2 manager",
   "familyTime": "Spend time with family",
-  "familyDetail": "−30 budget · −8 stress · stronger family tie",
+  "familyDetail": "−€30 · −8 stress · stronger family tie",
   "friendTime": "Meet friends",
-  "friendDetail": "−40 budget · −10 stress · stronger friendship",
+  "friendDetail": "−€40 · −10 stress · stronger friendship",
   "fileStrength": "File strength",
   "thresholds": "{approve}+ strong file · {retry}+ can ask for more · below risks refusal",
   "@thresholds": {
@@ -279,7 +279,7 @@
   },
   "familyEffect": "Family",
   "friendEffect": "Friendship",
-  "costLine": "−{cost} budget · −{energy} energy",
+  "costLine": "−€{cost} · −{energy} energy",
   "@costLine": {
     "placeholders": {
       "cost": {
@@ -364,7 +364,7 @@
   "hostel": "Hostel",
   "hotel": "Hotel",
   "friendsHome": "A friend's home",
-  "tripCost": "Total {price} budget · {days} days of leave",
+  "tripCost": "Total €{price} · {days} days of leave",
   "@tripCost": {
     "placeholders": {
       "price": {
@@ -528,7 +528,7 @@
         "type": "int"
       },
       "value": {
-        "type": "int"
+        "type": "String"
       }
     }
   },
@@ -654,7 +654,7 @@
   "crossroads": "A fork in the road",
   "crossroadsBody": "Every decision opens a new path. Where from here?",
   "pathAppeal": "Appeal",
-  "pathAppealHint": "{fee} budget · answer in {days} days · {chance}% chance",
+  "pathAppealHint": "€{fee} · answer in {days} days · {chance}% chance",
   "pathRetry": "Strengthen the file",
   "pathRetryHint": "Go back to your papers, then book again.",
   "pathCountry": "Try another country",
@@ -692,6 +692,14 @@
   "@visaChosen": {
     "placeholders": {
       "type": {
+        "type": "String"
+      }
+    }
+  },
+  "money": "€{amount}",
+  "@money": {
+    "placeholders": {
+      "amount": {
         "type": "String"
       }
     }

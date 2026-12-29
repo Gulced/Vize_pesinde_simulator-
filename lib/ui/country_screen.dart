@@ -11,6 +11,7 @@ import 'paper.dart';
 import 'route_flag.dart';
 import 'theme.dart';
 import 'view_context.dart';
+import 'money.dart';
 
 /// Everything the game knows about one destination. All of it is invented.
 class CountryScreen extends StatelessWidget {
@@ -85,7 +86,7 @@ class CountryScreen extends StatelessWidget {
             child: IntrinsicHeight(
               child: Row(
                 children: [
-                  _stub(l.fee, '${trend.last.$2}'),
+                  _stub(l.fee, euro(l, trend.last.$2)),
                   const VerticalDivider(color: Color(0x553a2a14)),
                   _stub(l.wait, '${trend.last.$3} ${l.days}'),
                 ],
@@ -148,6 +149,7 @@ class CountryScreen extends StatelessWidget {
           const SizedBox(height: 14),
           TrendChart(
             title: l.feeTrend,
+            money: true,
             points: [for (final q in trend) (q.$1, q.$2)],
           ),
           TrendChart(

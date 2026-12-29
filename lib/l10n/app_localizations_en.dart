@@ -45,7 +45,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String overtimeDetail(int pay) {
-    return '+$pay budget · −15 energy · +8 stress · +3 performance';
+    return '+€$pay · −15 energy · +8 stress · +3 performance';
   }
 
   @override
@@ -60,8 +60,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appointment => 'Book an earlier appointment';
 
   @override
-  String get appointmentDetail =>
-      '−250 budget · −1 leave · appointment in 14 days';
+  String get appointmentDetail => '−€250 · −1 leave · appointment in 14 days';
 
   @override
   String get actions => 'YOUR CHOICES';
@@ -218,7 +217,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String appointmentDynamic(int fee, int days) {
-    return '−$fee budget · −1 leave · appointment in $days days';
+    return '−€$fee · −1 leave · appointment in $days days';
   }
 
   @override
@@ -332,13 +331,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get familyTime => 'Spend time with family';
 
   @override
-  String get familyDetail => '−30 budget · −8 stress · stronger family tie';
+  String get familyDetail => '−€30 · −8 stress · stronger family tie';
 
   @override
   String get friendTime => 'Meet friends';
 
   @override
-  String get friendDetail => '−40 budget · −10 stress · stronger friendship';
+  String get friendDetail => '−€40 · −10 stress · stronger friendship';
 
   @override
   String get fileStrength => 'File strength';
@@ -550,7 +549,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String costLine(int cost, int energy) {
-    return '−$cost budget · −$energy energy';
+    return '−€$cost · −$energy energy';
   }
 
   @override
@@ -647,7 +646,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String tripCost(int price, int days) {
-    return 'Total $price budget · $days days of leave';
+    return 'Total €$price · $days days of leave';
   }
 
   @override
@@ -892,7 +891,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chartEmpty => 'Let some time pass to draw this chart.';
 
   @override
-  String chartPoint(int day, int value) {
+  String chartPoint(int day, String value) {
     return 'Day $day: $value';
   }
 
@@ -1148,7 +1147,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String pathAppealHint(int fee, int days, int chance) {
-    return '$fee budget · answer in $days days · $chance% chance';
+    return '€$fee · answer in $days days · $chance% chance';
   }
 
   @override
@@ -1197,4 +1196,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stampEntry => 'ENTRY';
+
+  @override
+  String money(String amount) {
+    return '€$amount';
+  }
 }

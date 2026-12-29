@@ -11,11 +11,11 @@
   "leave": "İzin günü",
   "prepare": "Belgeleri hazırla",
   "overtime": "Fazla mesai yap",
-  "overtimeDetail": "+{pay} bütçe · −15 enerji · +8 stres · +3 performans",
+  "overtimeDetail": "+{pay} € · −15 enerji · +8 stres · +3 performans",
   "rest": "Mola ver",
   "restDetail": "+{energy} enerji · −10 stres",
   "appointment": "Erken randevu al",
-  "appointmentDetail": "−250 bütçe · −1 izin · 14 gün sonra randevu",
+  "appointmentDetail": "−250 € · −1 izin · 14 gün sonra randevu",
   "actions": "SEÇİMLERİN",
   "history": "Son gelişmeler",
   "none": "Henüz bir karar alınmadı.",
@@ -65,7 +65,7 @@
   "stability": "İdari istikrar",
   "routeNotice": "Bu sayılar kurgusal oyun dünyasına aittir; gerçek vize istatistiği değildir.",
   "chooseRoute": "Bu hedefi seç",
-  "appointmentDynamic": "−{fee} bütçe · −1 izin · {days} gün sonra randevu",
+  "appointmentDynamic": "−{fee} € · −1 izin · {days} gün sonra randevu",
   "@appointmentDynamic": {
     "placeholders": {
       "fee": {
@@ -134,9 +134,9 @@
   "focus": "İşine odaklan",
   "focusDetail": "−10 enerji · +7 performans · +2 yönetici",
   "familyTime": "Aileye zaman ayır",
-  "familyDetail": "−30 bütçe · −8 stres · aile bağı güçlenir",
+  "familyDetail": "−30 € · −8 stres · aile bağı güçlenir",
   "friendTime": "Arkadaşlarla buluş",
-  "friendDetail": "−40 bütçe · −10 stres · arkadaşlık güçlenir",
+  "friendDetail": "−40 € · −10 stres · arkadaşlık güçlenir",
   "fileStrength": "Dosya gücü",
   "thresholds": "{approve}+ güçlü dosya · {retry}+ ek belge hakkı · altı ret riski",
   "@thresholds": {
@@ -279,7 +279,7 @@
   },
   "familyEffect": "Aile",
   "friendEffect": "Arkadaşlık",
-  "costLine": "−{cost} bütçe · −{energy} enerji",
+  "costLine": "−{cost} € · −{energy} enerji",
   "@costLine": {
     "placeholders": {
       "cost": {
@@ -364,7 +364,7 @@
   "hostel": "Hostel",
   "hotel": "Otel",
   "friendsHome": "Arkadaş evi",
-  "tripCost": "Toplam {price} bütçe · {days} gün izin",
+  "tripCost": "Toplam {price} € · {days} gün izin",
   "@tripCost": {
     "placeholders": {
       "price": {
@@ -528,7 +528,7 @@
         "type": "int"
       },
       "value": {
-        "type": "int"
+        "type": "String"
       }
     }
   },
@@ -654,7 +654,7 @@
   "crossroads": "Yol ayrımı",
   "crossroadsBody": "Her karar yeni bir yol açar. Buradan nereye?",
   "pathAppeal": "İtiraz et",
-  "pathAppealHint": "{fee} bütçe · {days} gün sonra yanıt · şansın %{chance}",
+  "pathAppealHint": "{fee} € · {days} gün sonra yanıt · şansın %{chance}",
   "pathRetry": "Dosyayı güçlendir",
   "pathRetryHint": "Belgelerine dön, sonra yeni randevu al.",
   "pathCountry": "Başka ülke dene",
@@ -692,6 +692,14 @@
   "@visaChosen": {
     "placeholders": {
       "type": {
+        "type": "String"
+      }
+    }
+  },
+  "money": "{amount} €",
+  "@money": {
+    "placeholders": {
+      "amount": {
         "type": "String"
       }
     }
