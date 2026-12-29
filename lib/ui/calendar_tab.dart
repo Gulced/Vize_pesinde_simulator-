@@ -33,6 +33,13 @@ class CalendarTab extends StatelessWidget {
           color: gold,
           text: l.appointmentShort,
         ),
+      if (s.trip != null)
+        (
+          day: s.trip!.departDay,
+          icon: Icons.flight_takeoff,
+          color: gold,
+          text: l.departure,
+        ),
       for (final paper in v.game.requiredPapers)
         if (v.game.isValid(paper.id))
           (

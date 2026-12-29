@@ -76,7 +76,7 @@
       }
     }
   },
-  "nextJourney": "Plan another journey",
+  "nextJourney": "Choose a new route",
   "journeyEvent": "New journey destination",
   "characterSelect": "Choose a character",
   "incomeLabel": "Monthly income",
@@ -116,7 +116,7 @@
   "howToPlay": "You do one thing a day. Complete your file, book an appointment and attend on the day. Move time with the buttons below.",
   "adviceEvent": "Something happened: choose an option above.",
   "adviceAttend": "Your appointment is today. Attend!",
-  "advicePlan": "This application is closed. Plan another journey.",
+  "advicePlan": "This application is closed. Choose a new route.",
   "adviceRest": "You are running on empty. Take a break.",
   "adviceEarn": "Money is short. Work overtime or wait for payday.",
   "advicePrepare": "Next document: {paper}.",
@@ -330,5 +330,85 @@
     }
   },
   "continueLabel": "Continue",
-  "interviewEvent": "Interview"
+  "interviewEvent": "Interview",
+  "planTrip": "Plan your trip: {city}",
+  "@planTrip": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "departure": "Departure",
+  "inDays": "In {days} days",
+  "@inDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "tripLength": "Length",
+  "dayCount": "{days} days",
+  "@dayCount": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "flight": "Flight",
+  "direct": "Direct",
+  "connecting": "With a stopover",
+  "stay": "Accommodation",
+  "hostel": "Hostel",
+  "hotel": "Hotel",
+  "friendsHome": "A friend's home",
+  "tripCost": "Total {price} budget · {days} days of leave",
+  "@tripCost": {
+    "placeholders": {
+      "price": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "needLeave": "You need {days} days of leave.",
+  "@needLeave": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "needFriend": "Your friendship tie must be at least 75.",
+  "needMoney": "Not enough budget. You could work overtime.",
+  "book": "Book flight and bed",
+  "tripNote": "Prices are fictional. The trip is optional; choosing a new route leaves this approval unused.",
+  "tripBooked": "Booked: you leave on day {day}.",
+  "@tripBooked": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "momentNumber": "Moment {current}/{total}",
+  "@momentNumber": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "tripDone": "Trip completed",
+  "bookingEvent": "Flight and accommodation booked",
+  "adviceTravel": "You are away. Live the moment above.",
+  "firstTrip": "Complete your first trip",
+  "adviceTrip": "You are approved. Plan your trip or choose a new route."
 }

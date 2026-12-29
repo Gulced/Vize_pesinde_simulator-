@@ -1,5 +1,7 @@
 # Changelog
 ## Unreleased
+Trip planning after approval (dates, length, flight, accommodation) and three lived moments; the interview now asks about real trips; save v8.
+
 Interview on appointment day: questions from the file and history, contradictions cost points and are logged; save v7.
 
 Three difficulty levels (relaxed, balanced, realistic) with tighter balanced rules; expiring papers can be renewed before an appointment; save v6.

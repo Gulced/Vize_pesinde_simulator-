@@ -5,11 +5,22 @@ import 'documents.dart';
 import 'game.dart';
 import 'interview.dart';
 import 'routes.dart';
+import 'trip.dart';
 
 /// Versioned simulation state encoding; storage is managed by SaveRepository.
 class SaveCodec {
   static String encode(GameState s) => jsonEncode({
-    'version': 7,
+    'version': 8,
+    'trip': s.trip == null
+        ? null
+        : {
+            'departDay': s.trip!.departDay,
+            'departure': s.trip!.plan.departure.name,
+            'length': s.trip!.plan.length,
+            'flight': s.trip!.plan.flight.name,
+            'stay': s.trip!.plan.stay.name,
+            'moment': s.trip!.moment,
+          },
     'interview': s.interview == null
         ? null
         : {
@@ -59,7 +70,7 @@ class SaveCodec {
   static GameState decode(String json) {
     final data = jsonDecode(json);
     if (data is! Map<String, dynamic> ||
-        !const [1, 2, 3, 4, 5, 6, 7].contains(data['version'])) {
+        !const [1, 2, 3, 4, 5, 6, 7, 8].contains(data['version'])) {
       throw const FormatException('Unsupported save version');
     }
     int number(String key, {int? min, int? max}) {
@@ -177,6 +188,14 @@ class SaveCodec {
         throw const FormatException('Interview outside its appointment');
       }
     }
+    final trip = data['trip'];
+    if (trip != null) {
+      s.trip = _trip(trip);
+      final away = s.day - s.trip!.departDay;
+      if (!s.applied || (s.trip!.moment == 0 ? away > 0 : away < 0)) {
+        throw const FormatException('Trip out of step');
+      }
+    }
     final decisions = data['decisions'];
     final history = data['history'];
     final pending = data['pending'];
@@ -220,6 +239,31 @@ class SaveCodec {
       );
     }
     return s;
+  }
+
+  static TripState _trip(Object? data) {
+    if (data
+        case {
+          'departDay': int departDay,
+          'departure': String departure,
+          'length': int length,
+          'flight': String flight,
+          'stay': String stay,
+          'moment': int moment,
+        }
+        when tripLengths.contains(length) && moment >= 0 && moment < 3) {
+      final when = Departure.values.asNameMap()[departure];
+      final by = Flight.values.asNameMap()[flight];
+      final at = Stay.values.asNameMap()[stay];
+      if (when != null && by != null && at != null) {
+        return TripState(
+          TripPlan(departure: when, length: length, flight: by, stay: at),
+          departDay,
+          moment,
+        );
+      }
+    }
+    throw const FormatException('Invalid trip');
   }
 
   static InterviewState _interview(Object? data) {

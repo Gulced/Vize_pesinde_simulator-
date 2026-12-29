@@ -222,7 +222,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get nextJourney => 'Plan another journey';
+  String get nextJourney => 'Choose a new route';
 
   @override
   String get journeyEvent => 'New journey destination';
@@ -296,7 +296,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get adviceAttend => 'Your appointment is today. Attend!';
 
   @override
-  String get advicePlan => 'This application is closed. Plan another journey.';
+  String get advicePlan => 'This application is closed. Choose a new route.';
 
   @override
   String get adviceRest => 'You are running on empty. Take a break.';
@@ -602,4 +602,95 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get interviewEvent => 'Interview';
+
+  @override
+  String planTrip(String city) {
+    return 'Plan your trip: $city';
+  }
+
+  @override
+  String get departure => 'Departure';
+
+  @override
+  String inDays(int days) {
+    return 'In $days days';
+  }
+
+  @override
+  String get tripLength => 'Length';
+
+  @override
+  String dayCount(int days) {
+    return '$days days';
+  }
+
+  @override
+  String get flight => 'Flight';
+
+  @override
+  String get direct => 'Direct';
+
+  @override
+  String get connecting => 'With a stopover';
+
+  @override
+  String get stay => 'Accommodation';
+
+  @override
+  String get hostel => 'Hostel';
+
+  @override
+  String get hotel => 'Hotel';
+
+  @override
+  String get friendsHome => 'A friend\'s home';
+
+  @override
+  String tripCost(int price, int days) {
+    return 'Total $price budget · $days days of leave';
+  }
+
+  @override
+  String needLeave(int days) {
+    return 'You need $days days of leave.';
+  }
+
+  @override
+  String get needFriend => 'Your friendship tie must be at least 75.';
+
+  @override
+  String get needMoney => 'Not enough budget. You could work overtime.';
+
+  @override
+  String get book => 'Book flight and bed';
+
+  @override
+  String get tripNote =>
+      'Prices are fictional. The trip is optional; choosing a new route leaves this approval unused.';
+
+  @override
+  String tripBooked(int day) {
+    return 'Booked: you leave on day $day.';
+  }
+
+  @override
+  String momentNumber(int current, int total) {
+    return 'Moment $current/$total';
+  }
+
+  @override
+  String get tripDone => 'Trip completed';
+
+  @override
+  String get bookingEvent => 'Flight and accommodation booked';
+
+  @override
+  String get adviceTravel => 'You are away. Live the moment above.';
+
+  @override
+  String get firstTrip => 'Complete your first trip';
+
+  @override
+  String get adviceTrip =>
+      'You are approved. Plan your trip or choose a new route.';
 }

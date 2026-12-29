@@ -497,7 +497,7 @@ abstract class AppLocalizations {
   /// No description provided for @nextJourney.
   ///
   /// In en, this message translates to:
-  /// **'Plan another journey'**
+  /// **'Choose a new route'**
   String get nextJourney;
 
   /// No description provided for @journeyEvent.
@@ -635,7 +635,7 @@ abstract class AppLocalizations {
   /// No description provided for @advicePlan.
   ///
   /// In en, this message translates to:
-  /// **'This application is closed. Plan another journey.'**
+  /// **'This application is closed. Choose a new route.'**
   String get advicePlan;
 
   /// No description provided for @adviceRest.
@@ -1177,6 +1177,156 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Interview'**
   String get interviewEvent;
+
+  /// No description provided for @planTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan your trip: {city}'**
+  String planTrip(String city);
+
+  /// No description provided for @departure.
+  ///
+  /// In en, this message translates to:
+  /// **'Departure'**
+  String get departure;
+
+  /// No description provided for @inDays.
+  ///
+  /// In en, this message translates to:
+  /// **'In {days} days'**
+  String inDays(int days);
+
+  /// No description provided for @tripLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Length'**
+  String get tripLength;
+
+  /// No description provided for @dayCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} days'**
+  String dayCount(int days);
+
+  /// No description provided for @flight.
+  ///
+  /// In en, this message translates to:
+  /// **'Flight'**
+  String get flight;
+
+  /// No description provided for @direct.
+  ///
+  /// In en, this message translates to:
+  /// **'Direct'**
+  String get direct;
+
+  /// No description provided for @connecting.
+  ///
+  /// In en, this message translates to:
+  /// **'With a stopover'**
+  String get connecting;
+
+  /// No description provided for @stay.
+  ///
+  /// In en, this message translates to:
+  /// **'Accommodation'**
+  String get stay;
+
+  /// No description provided for @hostel.
+  ///
+  /// In en, this message translates to:
+  /// **'Hostel'**
+  String get hostel;
+
+  /// No description provided for @hotel.
+  ///
+  /// In en, this message translates to:
+  /// **'Hotel'**
+  String get hotel;
+
+  /// No description provided for @friendsHome.
+  ///
+  /// In en, this message translates to:
+  /// **'A friend\'s home'**
+  String get friendsHome;
+
+  /// No description provided for @tripCost.
+  ///
+  /// In en, this message translates to:
+  /// **'Total {price} budget · {days} days of leave'**
+  String tripCost(int price, int days);
+
+  /// No description provided for @needLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'You need {days} days of leave.'**
+  String needLeave(int days);
+
+  /// No description provided for @needFriend.
+  ///
+  /// In en, this message translates to:
+  /// **'Your friendship tie must be at least 75.'**
+  String get needFriend;
+
+  /// No description provided for @needMoney.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough budget. You could work overtime.'**
+  String get needMoney;
+
+  /// No description provided for @book.
+  ///
+  /// In en, this message translates to:
+  /// **'Book flight and bed'**
+  String get book;
+
+  /// No description provided for @tripNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Prices are fictional. The trip is optional; choosing a new route leaves this approval unused.'**
+  String get tripNote;
+
+  /// No description provided for @tripBooked.
+  ///
+  /// In en, this message translates to:
+  /// **'Booked: you leave on day {day}.'**
+  String tripBooked(int day);
+
+  /// No description provided for @momentNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Moment {current}/{total}'**
+  String momentNumber(int current, int total);
+
+  /// No description provided for @tripDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip completed'**
+  String get tripDone;
+
+  /// No description provided for @bookingEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'Flight and accommodation booked'**
+  String get bookingEvent;
+
+  /// No description provided for @adviceTravel.
+  ///
+  /// In en, this message translates to:
+  /// **'You are away. Live the moment above.'**
+  String get adviceTravel;
+
+  /// No description provided for @firstTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete your first trip'**
+  String get firstTrip;
+
+  /// No description provided for @adviceTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'You are approved. Plan your trip or choose a new route.'**
+  String get adviceTrip;
 }
 
 class _AppLocalizationsDelegate

@@ -76,7 +76,7 @@
       }
     }
   },
-  "nextJourney": "Yeni bir yolculuk planla",
+  "nextJourney": "Yeni rota seç",
   "journeyEvent": "Yeni yolculuk hedefi",
   "characterSelect": "Karakter seç",
   "incomeLabel": "Aylık gelir",
@@ -116,7 +116,7 @@
   "howToPlay": "Her gün bir iş yaparsın. Dosyanı tamamla, randevu al, randevu günü katıl. Zamanı aşağıdan ilerlet.",
   "adviceEvent": "Yeni bir gelişme var: yukarıdan bir seçim yap.",
   "adviceAttend": "Randevun bugün. Katıl!",
-  "advicePlan": "Başvuru sonuçlandı. Yeni bir yolculuk planla.",
+  "advicePlan": "Başvuru sonuçlandı. Yeni bir rota seç.",
   "adviceRest": "Enerjin çok düşük. Mola ver.",
   "adviceEarn": "Bütçe yetmiyor. Fazla mesai yap veya maaş gününü bekle.",
   "advicePrepare": "Sıradaki belge: {paper}.",
@@ -330,5 +330,85 @@
     }
   },
   "continueLabel": "Devam",
-  "interviewEvent": "Görüşme"
+  "interviewEvent": "Görüşme",
+  "planTrip": "Yolculuğunu planla: {city}",
+  "@planTrip": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "departure": "Gidiş",
+  "inDays": "{days} gün sonra",
+  "@inDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "tripLength": "Süre",
+  "dayCount": "{days} gün",
+  "@dayCount": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "flight": "Uçuş",
+  "direct": "Aktarmasız",
+  "connecting": "Aktarmalı",
+  "stay": "Konaklama",
+  "hostel": "Hostel",
+  "hotel": "Otel",
+  "friendsHome": "Arkadaş evi",
+  "tripCost": "Toplam {price} bütçe · {days} gün izin",
+  "@tripCost": {
+    "placeholders": {
+      "price": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "needLeave": "{days} gün iznin olmalı.",
+  "@needLeave": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "needFriend": "Bunun için arkadaşlık bağın en az 75 olmalı.",
+  "needMoney": "Bütçen yetmiyor. Fazla mesai yapabilirsin.",
+  "book": "Bileti ve odayı ayırt",
+  "tripNote": "Fiyatlar kurgusaldır. Yolculuk isteğe bağlıdır; yeni rota seçersen bu onay kullanılmadan kalır.",
+  "tripBooked": "Biletin hazır: gidiş gün {day}.",
+  "@tripBooked": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "momentNumber": "An {current}/{total}",
+  "@momentNumber": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "tripDone": "Yolculuk tamamlandı",
+  "bookingEvent": "Uçuş ve konaklama ayırtıldı",
+  "adviceTravel": "Yoldasın. Yukarıdaki anı yaşa.",
+  "firstTrip": "İlk yolculuğunu tamamla",
+  "adviceTrip": "Onayın hazır. Yolculuğunu planla ya da yeni rota seç."
 }

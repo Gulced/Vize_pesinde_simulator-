@@ -16,6 +16,8 @@ import 'ui/calendar_tab.dart';
 import 'ui/creator.dart';
 import 'ui/files_tab.dart';
 import 'ui/interview_card.dart';
+import 'ui/trip_card.dart';
+import 'engine/trip.dart';
 import 'ui/life_tab.dart';
 import 'ui/overview_tab.dart';
 import 'ui/route_flag.dart';
@@ -449,6 +451,24 @@ class _DashboardState extends State<Dashboard> {
     );
   }
 
+  void bookTrip(TripPlan plan) {
+    if (busy || dirty || !game.bookTrip(plan)) return;
+    setState(() {});
+    persist();
+  }
+
+  void takeMoment(String choiceId) {
+    if (busy || dirty || !game.take(choiceId)) return;
+    final home = game.state.trip == null;
+    setState(() => eventViews++);
+    persist();
+    if (home) {
+      final l = AppLocalizations.of(context)!;
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(l.tripDone)));
+    }
+  }
+
   Future<void> nextJourney() async {
     final next = await selectRoute();
     if (next != null && mounted && game.beginJourney(next)) {
@@ -673,7 +693,18 @@ class _DashboardState extends State<Dashboard> {
             ),
             const SizedBox(height: 12),
           ],
-          if (s.applied) ...[
+          if (game.travelling) ...[
+            TripCard(v, onTake: takeMoment),
+            const SizedBox(height: 12),
+          ] else if (s.trip != null) ...[
+            Text(v.l.tripBooked(s.trip!.departDay)),
+            const SizedBox(height: 12),
+          ],
+          if (game.canPlanTrip) ...[
+            TripPlanner(v, onBook: bookTrip),
+            const SizedBox(height: 12),
+          ],
+          if (s.applied && s.trip == null) ...[
             FilledButton.icon(
               onPressed: v.locked ? null : nextJourney,
               icon: const Icon(Icons.explore_outlined),
@@ -693,6 +724,7 @@ class _DashboardState extends State<Dashboard> {
         busy ||
         dirty ||
         game.state.activeEvent != null ||
+        game.travelling ||
         (game.state.appointmentDay == game.state.day && !game.state.applied);
     Widget button(Widget child) => Padding(
       padding: const EdgeInsets.symmetric(horizontal: 3),

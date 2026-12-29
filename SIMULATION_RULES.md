@@ -34,3 +34,12 @@ Score = file strength minus penalties: an evasive answer 8, a claim the file or
 history contradicts 20, a true statement 0. Good answers never add points, so
 they cannot replace a missing paper. Relaxed labels contradicting answers. Time
 and other actions are frozen while the interview is open. Entirely fictional.
+
+## Trips (`lib/engine/trip.dart`)
+One optional trip per approval. Departure in 5, 15 or 30 days (flight price 130,
+100 or 80%); 3 or 5 days, each costing a day of leave; direct (300) or stopover
+(180) flight, scaled by the route fee; hostel (30), hotel (70) or a friend's home
+(0, needs friendship 75) per day, plus 30 daily spending. Difficulty scales the
+total. Booking pays at once. No world events fire during the trip; it ends after
+three moments, lowers stress by 20 and applies the flight and bed effects. All
+prices are fictional.

@@ -217,7 +217,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get nextJourney => 'Yeni bir yolculuk planla';
+  String get nextJourney => 'Yeni rota seç';
 
   @override
   String get journeyEvent => 'Yeni yolculuk hedefi';
@@ -291,7 +291,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get adviceAttend => 'Randevun bugün. Katıl!';
 
   @override
-  String get advicePlan => 'Başvuru sonuçlandı. Yeni bir yolculuk planla.';
+  String get advicePlan => 'Başvuru sonuçlandı. Yeni bir rota seç.';
 
   @override
   String get adviceRest => 'Enerjin çok düşük. Mola ver.';
@@ -598,4 +598,95 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get interviewEvent => 'Görüşme';
+
+  @override
+  String planTrip(String city) {
+    return 'Yolculuğunu planla: $city';
+  }
+
+  @override
+  String get departure => 'Gidiş';
+
+  @override
+  String inDays(int days) {
+    return '$days gün sonra';
+  }
+
+  @override
+  String get tripLength => 'Süre';
+
+  @override
+  String dayCount(int days) {
+    return '$days gün';
+  }
+
+  @override
+  String get flight => 'Uçuş';
+
+  @override
+  String get direct => 'Aktarmasız';
+
+  @override
+  String get connecting => 'Aktarmalı';
+
+  @override
+  String get stay => 'Konaklama';
+
+  @override
+  String get hostel => 'Hostel';
+
+  @override
+  String get hotel => 'Otel';
+
+  @override
+  String get friendsHome => 'Arkadaş evi';
+
+  @override
+  String tripCost(int price, int days) {
+    return 'Toplam $price bütçe · $days gün izin';
+  }
+
+  @override
+  String needLeave(int days) {
+    return '$days gün iznin olmalı.';
+  }
+
+  @override
+  String get needFriend => 'Bunun için arkadaşlık bağın en az 75 olmalı.';
+
+  @override
+  String get needMoney => 'Bütçen yetmiyor. Fazla mesai yapabilirsin.';
+
+  @override
+  String get book => 'Bileti ve odayı ayırt';
+
+  @override
+  String get tripNote =>
+      'Fiyatlar kurgusaldır. Yolculuk isteğe bağlıdır; yeni rota seçersen bu onay kullanılmadan kalır.';
+
+  @override
+  String tripBooked(int day) {
+    return 'Biletin hazır: gidiş gün $day.';
+  }
+
+  @override
+  String momentNumber(int current, int total) {
+    return 'An $current/$total';
+  }
+
+  @override
+  String get tripDone => 'Yolculuk tamamlandı';
+
+  @override
+  String get bookingEvent => 'Uçuş ve konaklama ayırtıldı';
+
+  @override
+  String get adviceTravel => 'Yoldasın. Yukarıdaki anı yaşa.';
+
+  @override
+  String get firstTrip => 'İlk yolculuğunu tamamla';
+
+  @override
+  String get adviceTrip =>
+      'Onayın hazır. Yolculuğunu planla ya da yeni rota seç.';
 }

@@ -62,7 +62,7 @@ void main() {
       Difficulty.realistic,
     );
     final old = SaveCodec.encode(state)
-        .replaceFirst('"version":7', '"version":5')
+        .replaceFirst('"version":8', '"version":5')
         .replaceFirst('"difficulty":"realistic",', '');
     expect(SaveCodec.decode(old).difficulty, Difficulty.balanced);
   });

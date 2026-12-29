@@ -16,6 +16,8 @@ void _followAdvice(GameEngine g) {
   final s = g.state;
   final id = 'd${s.day}';
   switch (g.advice) {
+    case Advice.travel:
+      g.take(g.moment!.choices.last.id);
     case Advice.event:
       final event = g.events.find(s.activeEvent!);
       g.resolve(event.choices.firstWhere((c) => c.isFree).id);

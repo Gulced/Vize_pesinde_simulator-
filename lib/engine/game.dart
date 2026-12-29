@@ -2,6 +2,7 @@ import 'difficulty.dart';
 import 'documents.dart';
 import 'events.dart';
 import 'interview.dart';
+import 'trip.dart';
 import 'routes.dart';
 
 /// Pure simulation. All amounts and routes are fictional.
@@ -16,7 +17,7 @@ enum ActionId {
 }
 
 /// The single most useful thing to do now; the UI turns it into a hint.
-enum Advice { event, attend, plan, rest, earn, prepare, book, wait }
+enum Advice { travel, event, attend, plan, rest, earn, prepare, book, wait }
 
 class HistoryEntry {
   const HistoryEntry(this.day, this.key, this.amount);
@@ -36,6 +37,7 @@ class PendingEffect {
 
 class GameState {
   InterviewState? interview;
+  TripState? trip;
   Difficulty difficulty = Difficulty.balanced;
   int seed = 1;
   String? activeEvent;
@@ -163,6 +165,7 @@ class GameEngine {
     final paper = DocumentDefinition.find(id);
     return paper != null &&
         state.interview == null &&
+        !travelling &&
         !state.actedToday &&
         needsPaper(id) &&
         state.balance >= paperCost(paper) &&
@@ -198,6 +201,7 @@ class GameEngine {
 
   bool canDo(ActionId action) =>
       state.interview == null &&
+      !travelling &&
       !state.actedToday &&
       switch (action) {
         ActionId.prepare => nextPaper != null,
@@ -261,7 +265,13 @@ class GameEngine {
   /// Advance one day at a time; stop for appointments and open events.
   bool advance() {
     if (state.appointmentDay == state.day && !state.applied) return false;
-    if (state.activeEvent != null) return false;
+    if (state.activeEvent != null || travelling) return false;
+    _passDay();
+    _drawEvent();
+    return true;
+  }
+
+  void _passDay() {
     state.day++;
     state.actedToday = false;
     if (state.day % 30 == 0) {
@@ -283,8 +293,6 @@ class GameEngine {
       _applyDue(effect);
       state.pending.remove(effect);
     }
-    _drawEvent();
-    return true;
   }
 
   static const raise = 80;
@@ -455,6 +463,7 @@ class GameEngine {
       if (state.activeEvent != null ||
           state.history.length != logged ||
           (state.appointmentDay == state.day && !state.applied) ||
+          travelling ||
           route.papers.where(isValid).length < valid) {
         break;
       }
@@ -464,6 +473,7 @@ class GameEngine {
 
   Advice get advice {
     if (state.activeEvent != null) return Advice.event;
+    if (travelling) return Advice.travel;
     if (state.applied) return Advice.plan;
     final appointment = state.appointmentDay;
     if (appointment == state.day) return Advice.attend;
@@ -481,7 +491,7 @@ class GameEngine {
 
   /// Continue the same career after a completed application.
   bool beginJourney(RouteDefinition next) {
-    if (!state.applied) return false;
+    if (!state.applied || state.trip != null) return false;
     state.routeId = next.id;
     route = next;
     state.appointmentDay = null;
@@ -491,6 +501,94 @@ class GameEngine {
       (id, _) => DocumentDefinition.find(id)!.perJourney,
     );
     state.history.add(HistoryEntry(state.day, 'journey:${next.id}', 0));
+    return true;
+  }
+
+  int get trips => state.history.where((e) => e.key.startsWith('trip:')).length;
+
+  /// True from departure day until the last moment is lived.
+  bool get travelling =>
+      state.trip != null && state.day >= state.trip!.departDay;
+
+  /// An approval buys one trip, on the route it was given for.
+  bool get canPlanTrip {
+    if (!state.applied || state.trip != null) return false;
+    final approved = state.history.lastIndexWhere((e) => e.key == 'approved');
+    return approved >= 0 &&
+        !state.history.skip(approved).any((e) => e.key.startsWith('trip:'));
+  }
+
+  int tripPrice(TripPlan plan) {
+    final flight =
+        plan.flight.price * route.fee ~/ 250 * plan.departure.pricePercent;
+    return _scaledCost(
+      flight ~/ 100 + (plan.stay.nightly + dailySpending) * plan.length,
+    );
+  }
+
+  bool canBook(TripPlan plan) =>
+      canPlanTrip &&
+      tripLengths.contains(plan.length) &&
+      state.balance >= tripPrice(plan) &&
+      state.leave >= plan.length &&
+      (plan.stay != Stay.friend || state.friend >= 75);
+
+  bool bookTrip(TripPlan plan) {
+    if (!canBook(plan)) return false;
+    final price = tripPrice(plan);
+    state.balance -= price;
+    state.leave -= plan.length;
+    state.trip = TripState(plan, state.day + plan.departure.inDays);
+    state.history.add(HistoryEntry(state.day, 'booking', price));
+    return true;
+  }
+
+  TripMoment? get moment {
+    if (!travelling) return null;
+    final trip = state.trip!;
+    final options = TripMoment.phases[trip.moment];
+    // Fixed by the departure day, so a reload shows the same moment.
+    return options[(state.seed + trip.departDay + trip.moment) %
+        options.length];
+  }
+
+  TripChoice? _tripChoice(String id) {
+    for (final choice in moment?.choices ?? const <TripChoice>[]) {
+      if (choice.id == id) return choice;
+    }
+    return null;
+  }
+
+  bool canTake(String choiceId) {
+    final choice = _tripChoice(choiceId);
+    return choice != null &&
+        state.activeEvent == null &&
+        state.balance + (choice.effects['balance'] ?? 0) >= 0;
+  }
+
+  /// Lives one moment, then moves to the next one or home.
+  bool take(String choiceId) {
+    if (!canTake(choiceId)) return false;
+    final current = moment!;
+    final choice = _tripChoice(choiceId)!;
+    final trip = state.trip!;
+    _apply(choice.effects);
+    state.history.add(
+      HistoryEntry(state.day, 'moment:${current.id}:$choiceId', 0),
+    );
+    trip.moment++;
+    final next = trip.departDay + trip.schedule[trip.moment];
+    while (state.day < next) {
+      _passDay();
+    }
+    if (trip.moment == TripMoment.phases.length) {
+      _apply(trip.plan.flight.effects);
+      _apply(trip.plan.stay.effects);
+      _apply({'stress': -20});
+      state.trip = null;
+      state.history.add(HistoryEntry(state.day, 'trip:${state.routeId}', 0));
+    }
+    state.actedToday = false;
     return true;
   }
 

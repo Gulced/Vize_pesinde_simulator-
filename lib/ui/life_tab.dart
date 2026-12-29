@@ -22,6 +22,7 @@ class LifeTab extends StatelessWidget {
       (l.goalFirstPaper, s.history.any((e) => e.key.startsWith('paper:'))),
       (l.goalFullFile, v.game.readiness >= 100),
       (l.goalFirstApproval, logged('approved')),
+      (l.firstTrip, v.game.trips > 0),
       (l.goalRaise, logged('raise')),
       (l.goalTies, s.family >= 80 && s.friend >= 80),
       (l.goalTraveller(goalApprovals), v.game.approvals >= goalApprovals),

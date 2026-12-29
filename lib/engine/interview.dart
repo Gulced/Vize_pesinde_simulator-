@@ -186,7 +186,7 @@ class InterviewQuestion {
             'Evet, gittim ve zamanında döndüm.',
             'Yes, I went and came back on time.',
           ),
-          holds: (g) => true,
+          holds: (g) => g.trips > 0,
         ),
         InterviewAnswer(
           'first',
@@ -194,7 +194,7 @@ class InterviewQuestion {
             'Hayır, bu ilk seyahatim.',
             'No, this is my first trip.',
           ),
-          holds: (g) => false,
+          holds: (g) => g.trips == 0,
         ),
         const InterviewAnswer(
           'vague',
