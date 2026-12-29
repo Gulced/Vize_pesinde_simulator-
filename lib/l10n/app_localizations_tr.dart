@@ -942,4 +942,62 @@ class AppLocalizationsTr extends AppLocalizations {
   String chancePercent(int value) {
     return '%$value';
   }
+
+  @override
+  String get factorCondition => 'Rota şartı';
+
+  @override
+  String get factorProfession => 'Meslek durumu';
+
+  @override
+  String get factorSeniority => 'İş kıdemi';
+
+  @override
+  String get routeCondition => 'Bu rotanın şartı';
+
+  @override
+  String get conditionMet => 'Sağlanıyor';
+
+  @override
+  String get conditionMissed => 'Sağlanmıyor';
+
+  @override
+  String get conditionCushion => 'Randevu ücretinin en az beş katı birikim.';
+
+  @override
+  String get conditionSteady =>
+      'En az 24 aydır aynı işte olmak; öğrenciysen güçlü aile desteği (60+).';
+
+  @override
+  String get conditionFreshBank => 'Son 14 gün içinde alınmış hesap dökümü.';
+
+  @override
+  String get conditionCleanRecord =>
+      'Hiç ret almamış olmak ve düzenli bir dosya (Organizasyon 2+).';
+
+  @override
+  String get conditionHomeTies => 'Dönüş için güçlü aile bağı (60+).';
+
+  @override
+  String get employmentSalaried => 'Maaşlı';
+
+  @override
+  String get employmentOwner => 'Kendi işi';
+
+  @override
+  String get employmentStudent => 'Öğrenci';
+
+  @override
+  String tenureLine(String kind, int months) {
+    return '$kind · $months aydır';
+  }
+
+  @override
+  String get professionSalaried => 'Maaşlı: kıdem arttıkça şans artar.';
+
+  @override
+  String get professionOwner => 'Kendi işi: birikim ve işin yaşı önemli.';
+
+  @override
+  String get professionStudent => 'Öğrenci: aile desteği önemli.';
 }

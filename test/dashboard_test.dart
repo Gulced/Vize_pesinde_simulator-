@@ -6,6 +6,7 @@ import 'package:visa_quest/main.dart';
 import 'package:visa_quest/engine/routes.dart';
 import 'package:visa_quest/engine/characters.dart';
 import 'package:visa_quest/storage/key_value_store.dart';
+import 'package:visa_quest/ui/character_cards.dart';
 
 import 'support.dart';
 
@@ -54,6 +55,27 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.textContaining('Araştırmacı'), findsOneWidget);
   });
+  testWidgets('the new career pickers judge the new choice, not the old', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      VisaQuest(store: playedStore(), catalog: routes, characters: people),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Yeni kariyer başlat'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Değiştir'));
+    await tester.pumpAndSettle();
+    // Nobody is chosen yet, so there is no percentage to show.
+    expect(find.textContaining('Tam dosyayla'), findsNothing);
+    expect(find.textContaining('Hiç ret almamış'), findsOneWidget);
+    await tester.ensureVisible(find.textContaining('Japonya · Tokyo'));
+    await tester.tap(find.textContaining('Japonya · Tokyo'));
+    await tester.pumpAndSettle();
+    final picker = tester.widget<CharacterPicker>(find.byType(CharacterPicker));
+    expect(picker.route.id, 'japan');
+  });
+
   testWidgets('failed save preserves state and retry succeeds', (tester) async {
     final store = (FailingStore()..values['visa_quest.tutorial'] = 'done');
     await tester.pumpWidget(

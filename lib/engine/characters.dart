@@ -1,5 +1,8 @@
 import 'dart:convert';
 
+/// How someone earns. Each proves a settled life its own way; none is better.
+enum Employment { salaried, owner, student }
+
 class CharacterDefinition {
   const CharacterDefinition({
     required this.id,
@@ -12,7 +15,13 @@ class CharacterDefinition {
     required this.income,
     required this.expenses,
     this.look = const {},
+    this.employment = Employment.salaried,
+    this.years = 2,
   });
+  final Employment employment;
+
+  /// Years in the current job or business when the career starts.
+  final int years;
 
   /// Starting portrait; the player can change every part.
   final Map<String, int> look;
@@ -42,7 +51,12 @@ class CharacterDefinition {
       throw const FormatException('Invalid look');
     }
 
+    final employment = Employment.values.asNameMap()[data['employment']];
+    if (employment == null) throw const FormatException('Invalid employment');
+
     return CharacterDefinition(
+      employment: employment,
+      years: money('years'),
       look: Map.unmodifiable(look.cast<String, int>()),
       id: text('id'),
       name: text('name'),

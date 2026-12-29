@@ -2,6 +2,9 @@ import 'dart:convert';
 
 import 'documents.dart';
 
+/// One thing a route looks for beyond the papers. Invented for the game.
+enum RouteCondition { cushion, steady, freshBank, cleanRecord, homeTies }
+
 /// Fictional gameplay route parameters, never real visa statistics.
 class RouteDefinition {
   const RouteDefinition({
@@ -15,7 +18,9 @@ class RouteDefinition {
     required this.waitDays,
     required this.metrics,
     this.papers = basicPapers,
+    this.condition,
   });
+  final RouteCondition? condition;
   final List<String> papers;
   static const basicPapers = [
     'passport',
@@ -73,7 +78,11 @@ class RouteDefinition {
       throw const FormatException('Invalid papers');
     }
 
+    final condition = RouteCondition.values.asNameMap()[json['condition']];
+    if (condition == null) throw const FormatException('Invalid condition');
+
     return RouteDefinition(
+      condition: condition,
       papers: List.unmodifiable(papers.cast<String>()),
       id: string('id'),
       tr: string('tr'),

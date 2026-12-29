@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'characters.dart';
 import 'difficulty.dart';
 import 'documents.dart';
 import 'game.dart';
@@ -10,7 +11,7 @@ import 'trip.dart';
 /// Versioned simulation state encoding; storage is managed by SaveRepository.
 class SaveCodec {
   static String encode(GameState s) => jsonEncode({
-    'version': 9,
+    'version': 10,
     'trip': s.trip == null
         ? null
         : {
@@ -40,6 +41,8 @@ class SaveCodec {
     'characterId': s.characterId,
     'characterName': s.characterName,
     'monthlyIncome': s.monthlyIncome,
+    'employment': s.employment.name,
+    'jobStart': s.jobStart,
     'monthlyExpenses': s.monthlyExpenses,
     'routeId': s.routeId,
     'day': s.day,
@@ -73,7 +76,7 @@ class SaveCodec {
   static GameState decode(String json) {
     final data = jsonDecode(json);
     if (data is! Map<String, dynamic> ||
-        !const [1, 2, 3, 4, 5, 6, 7, 8, 9].contains(data['version'])) {
+        !const [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].contains(data['version'])) {
       throw const FormatException('Unsupported save version');
     }
     int number(String key, {int? min, int? max}) {
@@ -177,6 +180,17 @@ class SaveCodec {
       s.characterName = characterName;
       s.monthlyIncome = number('monthlyIncome', min: 0, max: 1000000);
       s.monthlyExpenses = number('monthlyExpenses', min: 0, max: 1000000);
+    }
+    // Older careers keep the default: a salaried job two years old.
+    if (data['version'] >= 10) {
+      final employment = Employment.values.asNameMap()[data['employment']];
+      if (employment == null) {
+        throw const FormatException('Invalid employment');
+      }
+      s.employment = employment;
+      s.jobStart = number('jobStart', max: s.day);
+    } else {
+      s.startJob(24);
     }
     if (data['appointmentDay'] != null) {
       s.appointmentDay = number('appointmentDay', min: 1);

@@ -98,6 +98,8 @@ class CountryScreen extends StatelessWidget {
             game.toward(route),
             score: route.id == game.route.id ? null : 100,
           ),
+          const SizedBox(height: 10),
+          ConditionCard(game.toward(route)),
           if (route.id != game.route.id)
             Text(
               l.chanceByCountryNote,

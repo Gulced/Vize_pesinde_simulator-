@@ -80,6 +80,10 @@ class LifeTab extends StatelessWidget {
               ),
               const Divider(height: 22, color: Color(0x553a2a14)),
               for (final field in [
+                l.tenureLine(
+                  employmentName(l, s.employment),
+                  v.game.tenureMonths,
+                ),
                 '${l.incomeLabel}: ${s.monthlyIncome}',
                 '${l.expensesLabel}: ${v.game.expenses}',
                 '${l.difficulty}: ${difficultyName(l, s.difficulty)}',
@@ -91,6 +95,11 @@ class LifeTab extends StatelessWidget {
                 ),
             ],
           ),
+        ),
+        const SizedBox(height: 8),
+        Text(
+          employmentHint(l, s.employment),
+          style: const TextStyle(color: muted),
         ),
         sectionTitle(l.chanceByCountry),
         Text(l.chanceByCountryNote, style: const TextStyle(color: muted)),

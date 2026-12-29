@@ -2,7 +2,9 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 
+import '../engine/characters.dart';
 import '../engine/game.dart';
+import '../engine/routes.dart';
 import '../l10n/app_localizations.dart';
 import 'theme.dart';
 
@@ -80,6 +82,9 @@ class _DialPainter extends CustomPainter {
 String factorName(AppLocalizations l, Factor factor) => switch (factor) {
   Factor.file => l.fileStrength,
   Factor.country => l.factorCountry,
+  Factor.condition => l.factorCondition,
+  Factor.profession => l.factorProfession,
+  Factor.seniority => l.factorSeniority,
   Factor.savings => l.factorSavings,
   Factor.surplus => l.factorSurplus,
   Factor.work => l.factorWork,
@@ -144,10 +149,84 @@ class ChancePanel extends StatelessWidget {
                 ),
             ],
           ),
+          if (score == null && game.route.condition != null) ...[
+            const SizedBox(height: 8),
+            // The route's own demand, ticked or crossed.
+            Text(
+              '${game.conditionMet ? '✓' : '✗'} '
+              '${conditionText(l, game.route.condition!)}',
+              style: TextStyle(
+                fontSize: 13,
+                color: game.conditionMet ? good : bad,
+              ),
+            ),
+          ],
           const SizedBox(height: 8),
           Text(
             l.chanceNote,
             style: const TextStyle(color: muted, fontSize: 12),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+String employmentName(AppLocalizations l, Employment e) => switch (e) {
+  Employment.salaried => l.employmentSalaried,
+  Employment.owner => l.employmentOwner,
+  Employment.student => l.employmentStudent,
+};
+
+String employmentHint(AppLocalizations l, Employment e) => switch (e) {
+  Employment.salaried => l.professionSalaried,
+  Employment.owner => l.professionOwner,
+  Employment.student => l.professionStudent,
+};
+
+String conditionText(AppLocalizations l, RouteCondition c) => switch (c) {
+  RouteCondition.cushion => l.conditionCushion,
+  RouteCondition.steady => l.conditionSteady,
+  RouteCondition.freshBank => l.conditionFreshBank,
+  RouteCondition.cleanRecord => l.conditionCleanRecord,
+  RouteCondition.homeTies => l.conditionHomeTies,
+};
+
+/// The route's own condition and whether the player meets it today.
+class ConditionCard extends StatelessWidget {
+  const ConditionCard(this.game, {super.key});
+  final GameEngine game;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
+    final condition = game.route.condition;
+    if (condition == null) return const SizedBox();
+    final met = game.conditionMet;
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(14),
+      decoration: card(panel, radius: 12, by: 2),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            l.routeCondition,
+            style: const TextStyle(
+              fontFamily: displayFont,
+              fontWeight: FontWeight.w700,
+              fontSize: 18,
+            ),
+          ),
+          const SizedBox(height: 4),
+          Text(conditionText(l, condition)),
+          const SizedBox(height: 6),
+          Text(
+            met ? l.conditionMet : l.conditionMissed,
+            style: TextStyle(
+              fontWeight: FontWeight.w700,
+              color: met ? good : bad,
+            ),
           ),
         ],
       ),

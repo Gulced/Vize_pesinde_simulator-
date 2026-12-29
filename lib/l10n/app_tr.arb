@@ -560,5 +560,33 @@
         "type": "int"
       }
     }
+  },
+  "factorCondition": "Rota şartı",
+  "factorProfession": "Meslek durumu",
+  "factorSeniority": "İş kıdemi",
+  "routeCondition": "Bu rotanın şartı",
+  "conditionMet": "Sağlanıyor",
+  "conditionMissed": "Sağlanmıyor",
+  "conditionCushion": "Randevu ücretinin en az beş katı birikim.",
+  "conditionSteady": "En az 24 aydır aynı işte olmak; öğrenciysen güçlü aile desteği (60+).",
+  "conditionFreshBank": "Son 14 gün içinde alınmış hesap dökümü.",
+  "conditionCleanRecord": "Hiç ret almamış olmak ve düzenli bir dosya (Organizasyon 2+).",
+  "conditionHomeTies": "Dönüş için güçlü aile bağı (60+).",
+  "employmentSalaried": "Maaşlı",
+  "employmentOwner": "Kendi işi",
+  "employmentStudent": "Öğrenci",
+  "tenureLine": "{kind} · {months} aydır",
+  "professionSalaried": "Maaşlı: kıdem arttıkça şans artar.",
+  "professionOwner": "Kendi işi: birikim ve işin yaşı önemli.",
+  "professionStudent": "Öğrenci: aile desteği önemli.",
+  "@tenureLine": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "months": {
+        "type": "int"
+      }
+    }
   }
 }

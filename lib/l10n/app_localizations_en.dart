@@ -944,4 +944,66 @@ class AppLocalizationsEn extends AppLocalizations {
   String chancePercent(int value) {
     return '$value%';
   }
+
+  @override
+  String get factorCondition => 'Route condition';
+
+  @override
+  String get factorProfession => 'Work situation';
+
+  @override
+  String get factorSeniority => 'Time in the job';
+
+  @override
+  String get routeCondition => 'What this route looks for';
+
+  @override
+  String get conditionMet => 'Met';
+
+  @override
+  String get conditionMissed => 'Not met';
+
+  @override
+  String get conditionCushion =>
+      'Savings of at least five times the appointment fee.';
+
+  @override
+  String get conditionSteady =>
+      'At least 24 months in the same job; a student needs strong family support (60+).';
+
+  @override
+  String get conditionFreshBank =>
+      'An account statement issued in the last 14 days.';
+
+  @override
+  String get conditionCleanRecord =>
+      'No refusal on record and an orderly file (Organisation 2+).';
+
+  @override
+  String get conditionHomeTies => 'Strong family ties to come back to (60+).';
+
+  @override
+  String get employmentSalaried => 'Salaried';
+
+  @override
+  String get employmentOwner => 'Own business';
+
+  @override
+  String get employmentStudent => 'Student';
+
+  @override
+  String tenureLine(String kind, int months) {
+    return '$kind · $months months';
+  }
+
+  @override
+  String get professionSalaried =>
+      'Salaried: the longer in the job, the better.';
+
+  @override
+  String get professionOwner =>
+      'Own business: savings and the age of the business count.';
+
+  @override
+  String get professionStudent => 'Student: family support counts.';
 }

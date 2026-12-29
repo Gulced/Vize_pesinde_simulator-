@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'characters.dart';
 import 'difficulty.dart';
 import 'documents.dart';
 import 'events.dart';
@@ -60,6 +61,13 @@ class GameState {
   String characterId = 'deniz';
   String characterName = 'Deniz';
   int monthlyIncome = 1000;
+  Employment employment = Employment.salaried;
+
+  /// The day the current job or business began; before day 1 for old ones.
+  int jobStart = 1 - 2 * yearDays;
+
+  /// Sets the job to have begun [months] before today.
+  void startJob(int months) => jobStart = day - months * 30;
   int monthlyExpenses = 650;
   int day = 1;
   int balance = 1800;
@@ -115,7 +123,17 @@ const maxSamples = 200;
 
 /// What a visa chance is made of. The file sets the base; the rest nudges it.
 /// Nothing about looks, names or nationality is ever a factor.
-enum Factor { file, country, savings, surplus, work, record }
+enum Factor {
+  file,
+  country,
+  condition,
+  profession,
+  seniority,
+  savings,
+  surplus,
+  work,
+  record,
+}
 
 /// No application is a sure thing.
 const maxChance = 97;
@@ -501,6 +519,8 @@ class GameEngine {
     final choice = events.find(id).choice(choiceId)!;
     state.activeEvent = null;
     _apply(choice.effects);
+    // A new job is a new start, whatever it pays.
+    if (id == 'job_offer' && choiceId == 'move') state.startJob(0);
     state.history.add(HistoryEntry(state.day, 'event:$id:$choiceId', 0));
     final later = choice.later;
     if (later != null) {
@@ -798,6 +818,9 @@ class GameEngine {
     int count(String key) => state.history.where((e) => e.key == key).length;
     int metric(String key) => route.metrics[key] ?? 50;
     final surplus = state.monthlyIncome - state.monthlyExpenses;
+    // A thin file cannot be carried, or sunk, by the rest of one's life.
+    int weighed(int points) =>
+        points * min(score, rules.retryAt) ~/ rules.retryAt;
     final parts = <(Factor, int)>[
       (Factor.file, min(maxChance, _fileChance(score))),
       // Where the route is predictable and has room, the same file goes
@@ -811,6 +834,12 @@ class GameEngine {
             score ~/
             200,
       ),
+      (
+        Factor.condition,
+        route.condition == null ? 0 : weighed(conditionMet ? 5 : -5),
+      ),
+      (Factor.profession, weighed(_professionPoints)),
+      (Factor.seniority, weighed(_seniorityPoints)),
       (
         Factor.savings,
         state.balance >= fee * 4
@@ -849,6 +878,43 @@ class GameEngine {
         if (i == 0 || part.$2 != 0) part,
     ];
   }
+
+  /// Whole months in the current job or business.
+  int get tenureMonths => (state.day - state.jobStart) ~/ 30;
+
+  /// Whether this route's own condition holds today.
+  bool get conditionMet {
+    int refusals() => state.history.where((e) => e.key == 'rejected').length;
+    final bank = state.papers['bank'];
+    return switch (route.condition) {
+      null => false,
+      RouteCondition.cushion => state.balance >= fee * 5,
+      RouteCondition.steady =>
+        state.employment == Employment.student
+            ? state.family >= 60
+            : tenureMonths >= 24,
+      RouteCondition.freshBank =>
+        bank != null && state.day - bank <= 14 && isValid('bank'),
+      RouteCondition.cleanRecord =>
+        refusals() == 0 && _trait('organisation') >= 2,
+      RouteCondition.homeTies => state.family >= 60,
+    };
+  }
+
+  /// What the way someone earns says about a settled life.
+  int get _professionPoints => switch (state.employment) {
+    Employment.salaried => 0,
+    Employment.owner => state.balance >= fee * 6 ? 5 : -2,
+    Employment.student => state.family >= 60 ? 4 : -3,
+  };
+
+  int get _seniorityPoints => state.employment == Employment.student
+      ? 0
+      : tenureMonths >= 36
+      ? 4
+      : tenureMonths < 12
+      ? -5
+      : 0;
 
   int chanceFor({required int score}) =>
       factors(score: score).fold(0, (sum, part) => sum + part.$2);

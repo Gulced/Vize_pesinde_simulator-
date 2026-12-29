@@ -1771,6 +1771,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{value}%'**
   String chancePercent(int value);
+
+  /// No description provided for @factorCondition.
+  ///
+  /// In en, this message translates to:
+  /// **'Route condition'**
+  String get factorCondition;
+
+  /// No description provided for @factorProfession.
+  ///
+  /// In en, this message translates to:
+  /// **'Work situation'**
+  String get factorProfession;
+
+  /// No description provided for @factorSeniority.
+  ///
+  /// In en, this message translates to:
+  /// **'Time in the job'**
+  String get factorSeniority;
+
+  /// No description provided for @routeCondition.
+  ///
+  /// In en, this message translates to:
+  /// **'What this route looks for'**
+  String get routeCondition;
+
+  /// No description provided for @conditionMet.
+  ///
+  /// In en, this message translates to:
+  /// **'Met'**
+  String get conditionMet;
+
+  /// No description provided for @conditionMissed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not met'**
+  String get conditionMissed;
+
+  /// No description provided for @conditionCushion.
+  ///
+  /// In en, this message translates to:
+  /// **'Savings of at least five times the appointment fee.'**
+  String get conditionCushion;
+
+  /// No description provided for @conditionSteady.
+  ///
+  /// In en, this message translates to:
+  /// **'At least 24 months in the same job; a student needs strong family support (60+).'**
+  String get conditionSteady;
+
+  /// No description provided for @conditionFreshBank.
+  ///
+  /// In en, this message translates to:
+  /// **'An account statement issued in the last 14 days.'**
+  String get conditionFreshBank;
+
+  /// No description provided for @conditionCleanRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'No refusal on record and an orderly file (Organisation 2+).'**
+  String get conditionCleanRecord;
+
+  /// No description provided for @conditionHomeTies.
+  ///
+  /// In en, this message translates to:
+  /// **'Strong family ties to come back to (60+).'**
+  String get conditionHomeTies;
+
+  /// No description provided for @employmentSalaried.
+  ///
+  /// In en, this message translates to:
+  /// **'Salaried'**
+  String get employmentSalaried;
+
+  /// No description provided for @employmentOwner.
+  ///
+  /// In en, this message translates to:
+  /// **'Own business'**
+  String get employmentOwner;
+
+  /// No description provided for @employmentStudent.
+  ///
+  /// In en, this message translates to:
+  /// **'Student'**
+  String get employmentStudent;
+
+  /// No description provided for @tenureLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind} · {months} months'**
+  String tenureLine(String kind, int months);
+
+  /// No description provided for @professionSalaried.
+  ///
+  /// In en, this message translates to:
+  /// **'Salaried: the longer in the job, the better.'**
+  String get professionSalaried;
+
+  /// No description provided for @professionOwner.
+  ///
+  /// In en, this message translates to:
+  /// **'Own business: savings and the age of the business count.'**
+  String get professionOwner;
+
+  /// No description provided for @professionStudent.
+  ///
+  /// In en, this message translates to:
+  /// **'Student: family support counts.'**
+  String get professionStudent;
 }
 
 class _AppLocalizationsDelegate

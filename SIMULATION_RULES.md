@@ -44,10 +44,21 @@ predicts nothing. Never a factor: looks, name, nationality.
 - File: score at or above the approval mark 68 plus the surplus points; between
   the two marks 30 to 65; below the second mark 0 to 25. A score of 0 is 0.
 - Country: (predictability + capacity − complexity − density) × score / 200.
+- Route condition: +5 met, −5 missed. Italy: savings of five fees. Germany: 24
+  months in the job (student: family 60). France: statement issued within 14
+  days. Japan: no refusal and organisation 2. Canada: family 60.
+- Work situation: salaried 0; owner +5 with six fees saved, else −2; student +4
+  with family 60, else −3.
+- Time in job (not students): +4 from 36 months, −5 under 12. Accepting the job
+  offer restarts it.
 - Savings: +5 with four fees or more, −5 below one fee.
 - Money left monthly: +3 from 400, −3 at 150 or less.
 - Work performance: +4 from 70, −4 below 35.
 - Record: +3 per approval (max 9), −6 per refusal (max 12).
+
+Condition, work situation and time in job are scaled down when the score is
+below the second mark, so they cannot carry or sink a thin file. Saves before
+version 10 load as salaried with 24 months.
 
 Capped at 0 to 97. The draw uses the career seed and the day, so reloading does
 not change it. Missed draw: more documents if the score reaches the second mark,

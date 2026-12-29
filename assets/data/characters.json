@@ -18,7 +18,9 @@
    "outfit": 0,
    "facial": 0,
    "build": 1
-  }
+  },
+  "employment": "salaried",
+  "years": 4
  },
  {
   "id": "priya",
@@ -39,7 +41,9 @@
    "outfit": 1,
    "facial": 0,
    "build": 0
-  }
+  },
+  "employment": "salaried",
+  "years": 1
  },
  {
   "id": "lin",
@@ -60,7 +64,9 @@
    "outfit": 5,
    "facial": 0,
    "build": 1
-  }
+  },
+  "employment": "student",
+  "years": 0
  },
  {
   "id": "aziz",
@@ -81,7 +87,9 @@
    "outfit": 8,
    "facial": 2,
    "build": 2
-  }
+  },
+  "employment": "owner",
+  "years": 6
  },
  {
   "id": "maryam",
@@ -102,6 +110,8 @@
    "outfit": 6,
    "facial": 0,
    "build": 1
-  }
+  },
+  "employment": "salaried",
+  "years": 2
  }
 ]

@@ -514,9 +514,9 @@ class _DashboardState extends State<Dashboard> {
       ),
     );
     if (yes != true || !mounted) return;
-    final selected = await selectRoute();
+    final selected = await selectRoute(newCareer: true);
     if (selected == null || !mounted) return;
-    final person = await selectCharacter();
+    final person = await selectCharacter(selected);
     if (person == null || !mounted) return;
     final defaults = GameState();
     final custom = await Navigator.of(context).push<CreatorResult>(
@@ -538,7 +538,9 @@ class _DashboardState extends State<Dashboard> {
         ..balance = custom.difficulty.startingBalance(person.balance)
         ..leave = custom.difficulty.startingLeave
         ..monthlyIncome = person.income
-        ..monthlyExpenses = person.expenses;
+        ..monthlyExpenses = person.expenses
+        ..employment = person.employment
+        ..startJob(person.years * 12);
       state.look.addAll(custom.look);
       state.traits.addAll(custom.traits);
       setState(() {
@@ -550,17 +552,19 @@ class _DashboardState extends State<Dashboard> {
     }
   }
 
-  Future<CharacterDefinition?> selectCharacter() =>
+  Future<CharacterDefinition?> selectCharacter(RouteDefinition route) =>
       showDialog<CharacterDefinition>(
         context: context,
         builder: (context) => CharacterPicker(
           characters!.characters,
           turkish: Localizations.localeOf(context).languageCode == 'tr',
-          route: game.route,
+          route: route,
         ),
       );
 
-  Future<RouteDefinition?> selectRoute() async {
+  /// For a new career no one is chosen yet, so each route shows what it looks
+  /// for instead of a percentage.
+  Future<RouteDefinition?> selectRoute({bool newCareer = false}) async {
     final l = AppLocalizations.of(context)!;
     return showDialog<RouteDefinition>(
       context: context,
@@ -585,9 +589,16 @@ class _DashboardState extends State<Dashboard> {
                 const SizedBox(height: 8),
                 for (final route in catalog!.routes)
                   ListTile(
-                    leading: RouteFlag(route.id),
-                    title: Text(
-                      '${route.name(Localizations.localeOf(context).languageCode == 'tr')} · ${route.city(Localizations.localeOf(context).languageCode == 'tr')}',
+                    title: Row(
+                      children: [
+                        RouteFlag(route.id),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            '${route.name(Localizations.localeOf(context).languageCode == 'tr')} · ${route.city(Localizations.localeOf(context).languageCode == 'tr')}',
+                          ),
+                        ),
+                      ],
                     ),
                     trailing: Row(
                       mainAxisSize: MainAxisSize.min,
@@ -606,18 +617,21 @@ class _DashboardState extends State<Dashboard> {
                         Text(
                           '${l.fee}: ${route.fee} · ${l.wait}: ${route.waitDays} ${l.days}',
                         ),
-                        () {
-                          final percent = game
-                              .toward(route)
-                              .chanceFor(score: 100);
-                          return Text(
-                            l.withFullFile(percent),
-                            style: TextStyle(
-                              fontWeight: FontWeight.w700,
-                              color: chanceColor(percent),
-                            ),
-                          );
-                        }(),
+                        if (newCareer && route.condition != null)
+                          Text(conditionText(l, route.condition!))
+                        else if (!newCareer)
+                          () {
+                            final percent = game
+                                .toward(route)
+                                .chanceFor(score: 100);
+                            return Text(
+                              l.withFullFile(percent),
+                              style: TextStyle(
+                                fontWeight: FontWeight.w700,
+                                color: chanceColor(percent),
+                              ),
+                            );
+                          }(),
                       ],
                     ),
                     onTap: () => Navigator.pop(context, route),

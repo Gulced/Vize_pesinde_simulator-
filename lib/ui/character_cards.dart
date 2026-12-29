@@ -24,7 +24,9 @@ class CharacterPicker extends StatelessWidget {
     GameState()
       ..balance = Difficulty.balanced.startingBalance(person.balance)
       ..monthlyIncome = person.income
-      ..monthlyExpenses = person.expenses,
+      ..monthlyExpenses = person.expenses
+      ..employment = person.employment
+      ..startJob(person.years * 12),
     route,
   ).chanceFor(score: 100);
   final List<CharacterDefinition> people;

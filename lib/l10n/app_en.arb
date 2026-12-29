@@ -560,5 +560,33 @@
         "type": "int"
       }
     }
+  },
+  "factorCondition": "Route condition",
+  "factorProfession": "Work situation",
+  "factorSeniority": "Time in the job",
+  "routeCondition": "What this route looks for",
+  "conditionMet": "Met",
+  "conditionMissed": "Not met",
+  "conditionCushion": "Savings of at least five times the appointment fee.",
+  "conditionSteady": "At least 24 months in the same job; a student needs strong family support (60+).",
+  "conditionFreshBank": "An account statement issued in the last 14 days.",
+  "conditionCleanRecord": "No refusal on record and an orderly file (Organisation 2+).",
+  "conditionHomeTies": "Strong family ties to come back to (60+).",
+  "employmentSalaried": "Salaried",
+  "employmentOwner": "Own business",
+  "employmentStudent": "Student",
+  "tenureLine": "{kind} · {months} months",
+  "professionSalaried": "Salaried: the longer in the job, the better.",
+  "professionOwner": "Own business: savings and the age of the business count.",
+  "professionStudent": "Student: family support counts.",
+  "@tenureLine": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "months": {
+        "type": "int"
+      }
+    }
   }
 }
