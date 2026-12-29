@@ -29,11 +29,7 @@ class InterviewCard extends StatelessWidget {
     final guided = game.rules.index == 0;
     return Container(
       width: double.infinity,
-      decoration: BoxDecoration(
-        color: panelDark,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: teal),
-      ),
+      decoration: card(panel, radius: 18, by: 4),
       clipBehavior: Clip.antiAlias,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -41,18 +37,19 @@ class InterviewCard extends StatelessWidget {
           Stack(
             alignment: Alignment.bottomCenter,
             children: [
-              const SceneArt(SceneKind.counter, height: 120),
+              const SceneArt(SceneKind.counter, height: 170),
               Padding(
-                padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
+                padding: const EdgeInsets.fromLTRB(16, 0, 16, 9),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
-                    Portrait(_officer, size: 96, label: l.officer),
+                    Portrait(_officer, size: 128, bare: true, label: l.officer),
                     Portrait(
                       game.state.look,
                       mood: v.mood,
-                      size: 80,
+                      size: 112,
+                      bare: true,
                       label: game.state.characterName,
                     ),
                   ],

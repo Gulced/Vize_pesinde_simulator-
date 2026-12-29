@@ -44,11 +44,7 @@ class EventCard extends StatelessWidget {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: butter,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: ink),
-      ),
+      decoration: card(butter, radius: 18, by: 4),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

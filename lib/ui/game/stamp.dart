@@ -71,7 +71,7 @@ class _ConfettiPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final random = Random(7);
-    const colors = [teal, gold, good, bad, Color(0xff7d8fc9)];
+    const colors = [teal, butter, coral, sky, lime];
     final center = size.center(Offset.zero);
     for (var i = 0; i < 50; i++) {
       final angle = random.nextDouble() * 2 * pi;
@@ -82,7 +82,7 @@ class _ConfettiPainter extends CustomPainter {
       canvas.drawCircle(
         at,
         2 + random.nextDouble() * 2,
-        Paint()..color = colors[i % 5].withValues(alpha: 1 - t * .6),
+        Paint()..color = colors[i % 5].withValues(alpha: 1 - t),
       );
     }
   }

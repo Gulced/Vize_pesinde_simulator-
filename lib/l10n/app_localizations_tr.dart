@@ -806,4 +806,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get startStrain => 'Başlangıç zorluğu';
+
+  @override
+  String get talkLater => 'Önce önündeki işi bitir.';
 }

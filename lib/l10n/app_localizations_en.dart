@@ -810,4 +810,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get startStrain => 'Starting strain';
+
+  @override
+  String get talkLater => 'Deal with what is in front of you first.';
 }

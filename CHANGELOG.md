@@ -1,5 +1,7 @@
 # Changelog
 ## Unreleased
+Card, interview counter and confetti fixes in the new look; unavailable people now say why.
+
 New printed paper-and-ink look: hand-inked characters with facial hair and new hair styles, character cards, own icon set, animated room, world map, action cards, result stamp and app icon. First verified iOS simulator build and save.
 
 Scene backdrops, sound effects and a sound setting.

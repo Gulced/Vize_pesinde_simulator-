@@ -1,7 +1,7 @@
 # Test report — 2026-12-29
-`flutter analyze`: no issues. `flutter test`: 93 passed. `flutter build ios --simulator --debug`: successful. `flutter build web`: successful (not viewed in the new look).
+`flutter analyze`: no issues. `flutter test`: 94 passed. `flutter build ios --simulator --debug`: successful. `flutter build web`: successful (not viewed in the new look).
 
-Redesign: checked by eye on the iPhone 18 Pro simulator (overview, documents, calendar, route and character choice, creator). Interview, trip, people tab and result stamp not viewed in the new look. No human playtest.
+Redesign: checked by eye on the iPhone 18 Pro simulator (overview, documents, calendar, route and character choice, creator). Then, from prepared saves (`tool/make_saves_test.dart`): interview, approval stamp, trip planner, first trip moment, event card, people tab and one dialogue; fixed thin card borders, officer and player in round badges at the counter, confetti left over the text, a hard-to-read appointment line and no reason shown for unavailable people. Refusal and more-documents stamps, later trip moments and the career-end card were not viewed. No human playtest.
 
 Covered: actions, documents and expiry, approval/second chance/refusal, new journey, raises and fading ties, traits, appearance not affecting results, events (conditions, chains, routes, pacing, determinism, save/reload), save migration v1–v4, slot recovery and write failure, every tab in TR/EN at 320x568 and 1024x768, character creator, and a player that follows the on-screen hint reaching 3 approvals on all 5 characters x 5 routes x 10 seeds.
 

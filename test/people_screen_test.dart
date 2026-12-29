@@ -52,4 +52,27 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   }
+
+  testWidgets('people say why they cannot talk during an event', (
+    tester,
+  ) async {
+    final events = EventCatalog.fromJson(_read('events'));
+    final store = MemoryStore();
+    store.values['visa_quest.slot.1'] = SaveCodec.encode(
+      GameState()..activeEvent = events.events.first.id,
+    );
+    await tester.pumpWidget(
+      VisaQuest(
+        store: store,
+        catalog: RouteCatalog.fromJson(_read('routes')),
+        characters: CharacterCatalog.fromJson(_read('characters')),
+        events: events,
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Çevre'));
+    await tester.pumpAndSettle();
+    expect(find.text('Konuşmak ister'), findsNothing);
+    expect(find.text('Önce önündeki işi bitir.'), findsWidgets);
+  });
 }

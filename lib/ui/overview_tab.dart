@@ -149,10 +149,7 @@ class OverviewContent {
             if (s.appointmentDay != null && !s.applied)
               Text(
                 '${l.appointmentOn} ${s.appointmentDay}',
-                style: const TextStyle(
-                  color: gold,
-                  fontWeight: FontWeight.bold,
-                ),
+                style: const TextStyle(color: ink, fontWeight: FontWeight.bold),
               ),
           ],
         ),

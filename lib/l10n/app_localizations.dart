@@ -1525,6 +1525,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Starting strain'**
   String get startStrain;
+
+  /// No description provided for @talkLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Deal with what is in front of you first.'**
+  String get talkLater;
 }
 
 class _AppLocalizationsDelegate

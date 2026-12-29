@@ -72,11 +72,7 @@ class _TripPlannerState extends State<TripPlanner> {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: panelDark,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: gold),
-      ),
+      decoration: card(panel, radius: 18, by: 4),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -146,11 +142,7 @@ class TripCard extends StatelessWidget {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: panelDark,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: teal),
-      ),
+      decoration: card(panel, radius: 18, by: 4),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

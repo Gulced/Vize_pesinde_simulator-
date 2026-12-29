@@ -495,5 +495,6 @@
   "stampMore": "MORE",
   "stampRejected": "REFUSED",
   "lookFacial": "Moustache / beard",
-  "startStrain": "Starting strain"
+  "startStrain": "Starting strain",
+  "talkLater": "Deal with what is in front of you first."
 }

@@ -57,9 +57,12 @@ class PeopleTab extends StatelessWidget {
           Card(
             color: panel,
             child: ListTile(
-              leading: Portrait(person.look, size: 44, label: person.firstName),
+              leading: Portrait(person.look, size: 56, label: person.firstName),
               title: Text('${person.firstName} · ${person.role.of(v.turkish)}'),
-              subtitle: Text(status(person) ?? l.wantsToTalk),
+              subtitle: Text(
+                status(person) ??
+                    (v.game.canTalk(person) ? l.wantsToTalk : l.talkLater),
+              ),
               enabled: !v.locked && v.game.canTalk(person),
               onTap: !v.locked && v.game.canTalk(person)
                   ? () => talk(context, person)
