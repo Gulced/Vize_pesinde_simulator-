@@ -1,5 +1,7 @@
 # Changelog
 ## Unreleased
+Relaxed is now clearly easier: 16 leave days at the start and shorter appointment waits. Careers already under way keep their leave.
+
 Background music made in code, with its own switch; a launch screen and a short opening page.
 
 A five-step tutorial for a new career, skippable and replayable from the help screen.

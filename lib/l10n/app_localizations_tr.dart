@@ -563,7 +563,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get relaxedHint =>
-      'Bir belge eksikse de onay çıkabilir. Birikimin tam, randevular geç, belgeler uzun süre geçerli.';
+      'Bir belge eksikse de onay çıkabilir. Birikimin tam, izin bol, randevu erken gelir, belgeler uzun süre geçerli.';
 
   @override
   String get balancedHint =>

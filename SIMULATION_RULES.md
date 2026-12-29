@@ -15,7 +15,9 @@ The numbers above are the base values; each level overrides or scales them.
 | | Relaxed | Balanced | Realistic |
 |---|---|---|---|
 | Approval / second chance | 75 / 50 | 90 / 65 | 95 / 75 |
+| Wait for a first appointment | 60% of route | 100% | 100% |
 | Days to second appointment | 10 | 7 | 5 |
+| Leave days at the start | 16 | 8 | 8 |
 | Starting savings | 100% | 65% | 45% |
 | Fees and documents | 80% | 100% | 125% |
 | Living costs | 90% | 110% | 140% |

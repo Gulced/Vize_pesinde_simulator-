@@ -295,6 +295,7 @@ class _DashboardState extends State<Dashboard> {
       final state = result.state ?? (GameState()..seed = newSeed());
       if (result.state == null) {
         state.balance = state.difficulty.startingBalance(state.balance);
+        state.leave = state.difficulty.startingLeave;
       }
       final route = routes.find(state.routeId);
       people.find(state.characterId);
@@ -532,6 +533,7 @@ class _DashboardState extends State<Dashboard> {
         ..characterName = custom.name
         ..difficulty = custom.difficulty
         ..balance = custom.difficulty.startingBalance(person.balance)
+        ..leave = custom.difficulty.startingLeave
         ..monthlyIncome = person.income
         ..monthlyExpenses = person.expenses;
       state.look.addAll(custom.look);

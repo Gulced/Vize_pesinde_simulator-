@@ -567,7 +567,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get relaxedHint =>
-      'A file with one gap can still pass. Full savings, later appointments, longer-lasting documents.';
+      'A file with one gap can still pass. Full savings, plenty of leave, earlier appointments, longer-lasting documents.';
 
   @override
   String get balancedHint =>

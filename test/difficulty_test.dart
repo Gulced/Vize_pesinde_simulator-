@@ -31,6 +31,12 @@ void main() {
     expect(_attendWithOneMissing(Difficulty.realistic), 'moreDocuments');
   });
 
+  test('relaxed starts with more leave and waits less', () {
+    expect([for (final d in Difficulty.values) d.startingLeave], [16, 8, 8]);
+    final waits = [for (final d in Difficulty.values) _at(d).waitDays];
+    expect(waits, [8, 14, 14]);
+  });
+
   test('money and validity tighten with difficulty', () {
     final levels = Difficulty.values.map(_at).toList();
     expect([for (final g in levels) g.fee], [200, 250, 312]);

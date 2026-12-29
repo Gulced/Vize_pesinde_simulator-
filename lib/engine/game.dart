@@ -122,7 +122,8 @@ class GameEngine {
   Difficulty get rules => state.difficulty;
   int _scaledCost(int base) => base * rules.costPercent ~/ 100;
   int get fee => _scaledCost(route.fee) * news.feePercent ~/ 100;
-  int get waitDays => route.waitDays + news.waitDelta;
+  int get waitDays =>
+      (route.waitDays + news.waitDelta) * rules.waitPercent ~/ 100;
   int get overtimePay => rules.overtimePay * news.payPercent ~/ 100;
   int get expenses => state.monthlyExpenses * rules.expensePercent ~/ 100;
   int validDays(DocumentDefinition paper) =>

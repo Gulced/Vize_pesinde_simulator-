@@ -1121,7 +1121,7 @@ abstract class AppLocalizations {
   /// No description provided for @relaxedHint.
   ///
   /// In en, this message translates to:
-  /// **'A file with one gap can still pass. Full savings, later appointments, longer-lasting documents.'**
+  /// **'A file with one gap can still pass. Full savings, plenty of leave, earlier appointments, longer-lasting documents.'**
   String get relaxedHint;
 
   /// No description provided for @balancedHint.

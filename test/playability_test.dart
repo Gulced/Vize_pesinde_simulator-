@@ -88,6 +88,7 @@ void main() {
             ..difficulty = difficulty
             ..seed = seed * 7919
             ..routeId = route.id
+            ..leave = difficulty.startingLeave
             ..balance = difficulty.startingBalance(person.balance)
             ..monthlyIncome = person.income
             ..monthlyExpenses = person.expenses;
@@ -118,11 +119,12 @@ void main() {
     ];
     // ignore: avoid_print
     print('average days to three approvals: $average');
-    expect(average[1], greaterThan(average[0] * 1.1));
+    expect(average[1], greaterThan(average[0] * 1.3));
     expect(average[2], greaterThan(average[1] * 1.05));
   });
 
   test('a whole career takes one to three years on every level', () {
+    final length = <double>[];
     for (final difficulty in Difficulty.values) {
       final days = <int>[];
       var lost = 0;
@@ -131,6 +133,7 @@ void main() {
           final state = GameState()
             ..difficulty = difficulty
             ..seed = seed * 7919
+            ..leave = difficulty.startingLeave
             ..balance = difficulty.startingBalance(person.balance)
             ..monthlyIncome = person.income
             ..monthlyExpenses = person.expenses;
@@ -146,8 +149,12 @@ void main() {
       final average = days.fold(0, (a, b) => a + b) / days.length;
       // ignore: avoid_print
       print('${difficulty.name}: won ${days.length}, lost $lost, day $average');
+      length.add(average);
       expect(average, greaterThan(yearDays));
       expect(days.length, greaterThanOrEqualTo(difficulty.index < 2 ? 90 : 60));
     }
+    // Relaxed and balanced have to feel like different games.
+    expect(length[1], greaterThan(length[0] * 1.15));
+    expect(length[2], greaterThan(length[1] * 1.1));
   });
 }
